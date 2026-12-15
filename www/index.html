@@ -168,14 +168,179 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 .opts.ballon .opt.right{background:#c9f2da;border-color:var(--green)}
 @keyframes bob2{50%{transform:translateY(-10px)}}
 .g-test .tile{background:#fde4d0}.tag.test{background:#fde4d0}
+/* ---------- uiltjes, nest, pad, badges, herhaling ---------- */
+.fea{width:1em;height:1em;vertical-align:-.14em;display:inline-block}
+.owlsvg{display:block}.owlsvg.mini{width:46px;height:46px}.owlsvg.card{width:110px;height:110px}.owlsvg.mid{width:90px;height:90px}.owlsvg.big{width:150px;height:150px}
+.owls{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.owlcard{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 var(--line)}
+.owlcard:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.owlcard .nm{font-size:20px}.owlcard .sub{font-size:16px;color:var(--soft)}
+.owls.many{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.owls.many .owlcard{padding:8px 4px;border-radius:20px}
+.owls.many .owlsvg.card{width:78px;height:78px}
+.owls.many .owlcard .nm{font-size:14px;max-width:100%;overflow-wrap:anywhere;hyphens:auto;line-height:1.1;text-align:center}.owls.many .owlcard .sub{font-size:13px}
+.owls.many .owlcard.add{min-height:120px}.owls.many .owlcard.add .plus{font-size:40px}
+#printSheet{display:none}
+/* eigen vraagvenster (de pop-ups van de browser worden in sommige vensters geblokkeerd) */
+.dlg{position:fixed;inset:0;z-index:80;background:rgba(58,46,40,.45);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlgbox{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:20px 18px 10px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:pop .3s}
+.dlgimg .owlsvg{width:110px;height:110px;margin:0 auto}
+.dlgtx{font-size:19px;margin:8px 0 6px}
+.dlgbox .bigbtn.danger{background:#e5533d;box-shadow:0 6px 0 #a83524;color:#fff}
+@media print{body>*:not(#printSheet){display:none!important}#printSheet{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px}
+  .pcard{border:2px dashed #999;border-radius:14px;padding:10px;text-align:center;break-inside:avoid}.pcard .owlsvg{width:110px;height:110px;margin:0 auto}
+  .pcard .ln{margin-top:14px;border-bottom:1.5px solid #555;height:22px;text-align:left;font-size:12px;color:#555}}
+.owlcard.add{border-style:dashed;justify-content:center;min-height:170px}.owlcard.add .plus{font-size:60px;line-height:1}
+.mebtn{padding:0;overflow:hidden;background:#fff0c9}
+.mebtn .owlsvg{width:56px;height:56px}
+.hero .owlbtn{border-radius:24px;padding:2px;animation:bob 3s ease-in-out infinite}
+.hero .owlbtn .owlsvg{width:76px;height:76px}
+.viewsw .lvbtn{font-size:20px;padding:6px 12px}
+.review{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff7e0;border:3px dashed var(--yellow);border-radius:24px;padding:12px 14px;margin:12px 0 4px}
+.review .rtx{flex:1;min-width:170px;font-size:19px}
+.review .rtiles{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.review .tile{min-width:130px;flex:0 1 160px;background:#fff;padding:10px 8px}
+.review .tile .ico{font-size:40px}
+.pad{position:relative;margin:8px auto 30px;max-width:620px;width:100%}
+.pad svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stop{position:absolute;transform:translate(-50%,-50%);width:118px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.stop .bub{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:var(--paper);border:4px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.stop:active .bub{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.stop .nm{font-size:15px;text-align:center;line-height:1.1;background:rgba(255,244,220,.9);border-radius:8px;padding:0 4px}
+.stop .st{font-size:17px;letter-spacing:1px;color:#d8c7a8}.stop .st b{color:var(--yellow);text-shadow:0 1px 0 #c79500}
+.stop.a-wis .bub{background:var(--wis)}.stop.a-ned .bub{background:var(--ned)}.stop.a-ruimte .bub{background:var(--ruimte)}
+.stop.a-fr .bub{background:#e8e6ff}.stop.a-en .bub{background:#ffe6ef}.stop.a-de .bub{background:#fff1c7}.stop.a-test .bub{background:#fde4d0}
+.stop.done .bub{border-color:var(--green);box-shadow:0 5px 0 #1f8a56}
+.stop.next .bub{border-color:var(--orange);box-shadow:0 5px 0 #c8553a;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 5px 0 #c8553a,0 0 0 10px rgba(255,122,89,.25)}}
+.stop .here{position:absolute;left:-36px;top:18px;animation:bob 2.4s ease-in-out infinite}
+.stop .rev{position:absolute;right:6px;top:-6px;font-size:24px}
+
+/* ---------- tocht naar de volgende klas ---------- */
+#journey{position:fixed;inset:0;z-index:50;background:linear-gradient(#cfe9ff 0%,#eaf6ff 55%,#bfe3a5 55%,#9fd08a 100%);overflow:hidden;font-weight:800}
+#journey .jtop{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px;z-index:3}
+#journey .jtitle{text-align:center;font-size:clamp(24px,5vw,40px);line-height:1.15}
+#journey .jtrack{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#journey .jtrack span{font-size:24px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.55);opacity:.55}
+#journey .jtrack span.past{opacity:1;background:#fff}
+#journey .jtrack span.to{opacity:1;background:var(--yellow);box-shadow:0 0 0 4px #fff7d6;animation:pop .6s 4.2s}
+#journey .jsun{position:absolute;right:8%;top:24%;font-size:64px;animation:bob 4s ease-in-out infinite}
+#journey .jcloud{position:absolute;left:-20%;font-size:72px;opacity:.9;animation:drift linear infinite}
+@keyframes drift{to{transform:translateX(140vw)}}
+#journey .jowl.arrived .jstep svg{animation:growpop .9s ease-out}
+@keyframes growpop{40%{transform:scale(1.18)}100%{transform:scale(1)}}
+#journey .jroad{position:absolute;left:-5%;right:-5%;bottom:24%;height:46px;background:#d9b884;border-top:4px solid #b48c55;border-bottom:4px solid #b48c55}
+#journey .jroad::after{content:'';position:absolute;left:0;right:0;top:19px;border-top:5px dashed #fff3d6}
+#journey .jsign{position:absolute;bottom:calc(24% + 46px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:15px;text-align:center;width:120px}
+#journey .jsign span{font-size:46px;width:84px;height:84px;display:grid;place-items:center;background:var(--paper);border:4px solid #b48c55;border-radius:18px}
+#journey .jsign::after{content:'';width:8px;height:40px;background:#b48c55}
+#journey .jsign.pop span{animation:pop .6s;border-color:var(--yellow);box-shadow:0 0 0 6px #fff7d6}
+#journey .jowl{position:absolute;bottom:calc(24% + 20px);transform:translateX(-50%) scale(var(--s));transform-origin:bottom center;transition:left 4s ease-in-out,transform 4s ease-in-out;z-index:2}
+#journey .jstep{animation:waddle .45s ease-in-out infinite;transform-origin:bottom center}
+#journey .jowl.arrived .jstep{animation:hop .5s ease-in-out 4}
+@keyframes waddle{25%{transform:rotate(-7deg) translateY(-8px)}50%{transform:rotate(0)}75%{transform:rotate(7deg) translateY(-8px)}}
+#journey .jbottom{position:absolute;left:0;right:0;bottom:calc(5% + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px}
+#journey .jbonus{font-size:24px;min-height:30px}
+#journey .confetti{z-index:60}
+.pad .flag .wins.go{bottom:auto;top:-30px}
+.pad .flag{position:absolute;transform:translate(-50%,-50%);font-size:44px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:4px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.pad .flag.win{border-color:var(--yellow);box-shadow:0 5px 0 #c79500;animation:glow2 1.6s ease-in-out infinite}
+.pad .flag .wins{position:absolute;bottom:-26px;font-size:15px;white-space:nowrap;background:rgba(255,244,220,.9);border-radius:8px;padding:0 6px}
+.pad .flag .here{position:absolute;left:-40px;top:20px;animation:bob 2.4s ease-in-out infinite}
+@keyframes glow2{50%{box-shadow:0 5px 0 #c79500,0 0 0 12px rgba(255,201,60,.35)}}
+.gain{font-size:34px;margin-top:4px}
+.prog{width:min(360px,80vw);height:18px;background:var(--paper);border:3px solid var(--line);border-radius:99px;overflow:hidden;margin:8px auto 2px}
+.prog i{display:block;height:100%;background:var(--yellow)}
+.news{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.newscard{background:var(--paper);border:3px solid var(--yellow);border-radius:22px;padding:8px 14px;display:flex;flex-direction:column;align-items:center;font-size:17px;min-width:130px;animation:pop .6s}
+.newscard .emo{font-size:60px}
+/* nest: kleine foto met de veertjes ernaast, badges en stickers hoger in beeld */
+.nesttop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:6px}
+#nestScene svg{width:100%;display:block;border-radius:20px}
+.nestinfo{text-align:center;font-size:16px;line-height:1.25}
+.nestinfo .fcount{font-size:30px}
+.nestinfo .prog{width:100%;height:14px;margin:6px 0 2px}
+#nest .group h2{margin:14px 0 4px;font-size:21px}
+#nest .badges{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px}
+#nest .badge .medal{width:60px;height:60px;font-size:28px;border-width:4px}
+#nest .badge .bn{font-size:14px;line-height:1.1}
+#nest .badge .bl{font-size:12px}
+#nest .badges + .small{margin:6px 0 2px}
+#nest .stickers{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+#nest .stickers span{font-size:32px;border-radius:14px}
+@media (min-width:860px){
+  .nestwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+  .nesttop{grid-template-columns:1fr}
+  .nestinfo{font-size:18px}
+}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:6px 0}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:14px}
+.badge .medal{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:#eee6d6;border:5px solid #d8c7a8;filter:grayscale(1);opacity:.55}
+.badge.l1 .medal{background:#ffe9d1;border-color:#cd8b4e;filter:none;opacity:1}
+.badge.l2 .medal{background:#fff3b8;border-color:#e3a900;filter:none;opacity:1;box-shadow:0 0 0 4px #fff7d6}
+.badge .bn{font-size:16px}.badge .bl{color:var(--soft);font-size:13px}
+.adminrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.adminrow .owlsvg{width:44px;height:44px}
+
+/* ---------- tijdrace, combo, uitdaging, dansjes, stickers ---------- */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.chips .formchip{margin-top:0}
+.formchip.race{color:var(--ink);font-variant-numeric:tabular-nums}
+.formchip.combo{color:#fff;background:var(--orange);border-color:#c8553a;animation:pop .4s}
+.formchip:empty{display:none}
+.bonus{font-size:17px;margin:2px 0}
+.gem{font-size:15px;margin-left:2px}
+.stop .gem{position:absolute;left:4px;top:-6px;font-size:22px}
+#rewardOwl{display:flex;justify-content:center}
+#rewardOwl.d-hop .owlsvg{animation:hop .5s ease-in-out 4}
+#rewardOwl.d-spin .owlsvg{animation:spin 1s ease-in-out 2}
+#rewardOwl.d-wiggle .owlsvg{animation:wiggle .4s ease-in-out 5}
+#rewardOwl.d-flap .owlsvg{animation:flap .45s ease-in-out 4}
+@keyframes hop{50%{transform:translateY(-26px)}}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes flap{25%{transform:scale(1.12,.9)}75%{transform:scale(.92,1.1)}}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:6px 0 10px}
+.stickers span{aspect-ratio:1;display:grid;place-items:center;font-size:40px;background:var(--paper);border:3px solid var(--line);border-radius:18px}
+.mutebtn{width:52px;height:52px;font-size:26px}
+.mutebtn.off{background:#ffe2d6;border-color:var(--orange);box-shadow:0 4px 0 #c8553a}
+.hero .mutebtn{margin-left:auto;align-self:flex-start}
+.stickers span.no{font-size:24px;color:#d8c7a8;border-style:dashed}
+@media (max-width:560px){.menuhead h1{flex:1;min-width:0}.menuhead .mebtn{order:2}.menuhead .lv{order:3;width:auto;margin-left:0}.menuhead .viewsw{margin-left:auto}}
 </style>
 </head>
 <body>
 
-<section id="home" class="screen on">
+<section id="who" class="screen on">
   <div class="hero">
     <div class="owl">🦉</div>
+    <div><h1>Uilenschool</h1><p>Wie speelt er? Tik op jouw uil.</p></div>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit"></button>
+  </div>
+  <div class="owls" id="owlList"></div>
+  <div class="foot"><button class="linkbtn" data-grown>Voor juf, meester en ouders ⚙️</button></div>
+</section>
+
+<section id="nest" class="screen">
+  <div class="bar"><button class="round" id="nestBack" aria-label="Terug">↩️</button><h2 id="nestTitle" style="margin:0 8px;flex:1"></h2><button class="round mutebtn" data-mute aria-label="Geluid uit"></button><button class="round say" id="nestSay" aria-label="Nog eens horen">🔊</button></div>
+  <div class="nestwrap">
+    <div class="nesttop"><div id="nestScene"></div><div class="nestinfo" id="nestInfo"></div></div>
+    <div>
+      <div class="group"><h2>🏅 Mijn badges</h2></div>
+      <div id="badgeList"></div>
+      <div class="group"><h2>📒 Mijn stickers</h2></div>
+      <div id="stickerList"></div>
+    </div>
+  </div>
+  <div class="btnrow"><button class="bigbtn alt" id="switchOwl">🔄 Ander uiltje</button></div>
+</section>
+
+<section id="home" class="screen">
+  <div class="hero">
+    <button class="owlbtn mebtn2" data-nest aria-label="Mijn nest" id="homeOwl"></button>
     <div><h1>Uilenschool</h1><p>Kies je klas</p></div>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit"></button>
   </div>
   <div id="classList"></div>
   <div class="foot"><button class="linkbtn" data-grown>Voor juf, meester en ouders ⚙️</button></div>
@@ -186,6 +351,9 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
     <button class="round" id="toClasses" aria-label="Andere klas">↩️</button>
     <h1 id="menuTitle"></h1>
     <div class="lv" id="lvSwitch"></div>
+    <div class="lv viewsw" id="viewSw"></div>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit"></button>
+    <button class="round mebtn" data-nest id="menuOwl" aria-label="Mijn nest"></button>
   </div>
   <div id="groups"></div>
   <div class="foot"><button class="linkbtn" data-grown>Voor juf, meester en ouders ⚙️</button></div>
@@ -195,21 +363,26 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <div class="bar">
     <button class="round" id="homeBtn" aria-label="Terug naar de spelletjes">🏠</button>
     <div class="dots" id="dots"></div>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit"></button>
     <button class="round say" id="sayBtn" aria-label="Nog eens horen">🔊</button>
   </div>
-  <div class="formchip" id="formChip"></div>
+  <div class="chips"><div class="formchip" id="formChip"></div><div class="formchip race" id="raceChip"></div><div class="formchip combo" id="comboChip"></div></div>
   <div class="prompt" id="prompt"></div>
   <div class="stage" id="stage"></div>
   <div class="opts" id="opts"></div>
 </section>
 
 <section id="reward" class="screen">
-  <div class="big">🦉</div>
+  <div id="rewardOwl"></div>
   <h2>Goed gedaan!</h2>
   <div class="stars" id="rewardStars"></div>
+  <div id="rewardExtra"></div>
   <div class="btnrow">
     <button class="bigbtn" id="againBtn">🔁 Nog eens</button>
-    <button class="bigbtn alt" id="rewardHome">🏠 Andere spelletjes</button>
+    <button class="bigbtn alt" id="rewardNext"></button>
+    <button class="bigbtn alt" data-nest>🪺 Mijn nest</button>
+    <button class="round" id="rewardHome" aria-label="Naar het menu" title="Naar het menu" style="align-self:center">🏠</button>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit" style="align-self:center"></button>
   </div>
 </section>
 
@@ -223,8 +396,34 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
     <label for="rate">Spreektempo</label>
     <input id="rate" type="range" min="0.6" max="1.2" step="0.05">
     <label><input type="checkbox" id="sfx"> Geluidjes bij goed/fout</label>
-    <p><button class="linkbtn" id="testVoice">🔊 Test de stem</button> &nbsp; <button class="linkbtn" id="resetStars">Sterren wissen</button></p>
+    <label><input type="checkbox" id="muteAll"> Alle geluid uit (ook het voorlezen)</label>
+    <p class="small" style="margin:2px 0 0">Kinderen kunnen het geluid ook zelf uit- en weer aanzetten met de knop 🔈/🔇 bovenaan. Staat het uit, dan wordt er niets vanzelf voorgelezen; de gele knop 🔊 en het aantikken van een prent lezen wel nog voor. Bij luisteroefeningen is dat nodig.</p>
+    <p><button class="linkbtn" id="testVoice">🔊 Test de stem</button></p>
     <p class="small">Het niveau kies je bovenaan in het spelmenu van elke klas: ⭐ = begin van het schooljaar, ⭐⭐ = einde van het schooljaar, ⭐⭐⭐ = uitdaging (in de hoogste klas van een spel een extra moeilijke versie, anders een opstap naar de volgende klas).</p>
+  </div>
+
+  <h3>Uiltjes en voortgang</h3>
+  <p class="small">Elk kind kiest bij het opstarten zijn eigen uiltje: een kleur én een prentje (tractor, ijsje, beertje, trein, …). Zo kunnen er tot 32 uiltjes op één toestel, genoeg voor een hele klas. Het uiltje zelf groeit mee; het prentje is het kenteken waaraan het kind zijn uiltje herkent. Er worden geen namen gevraagd. Per uiltje worden de sterren, het gekozen leerjaar en het niveau apart bewaard.</p>
+  <p class="small"><b>Veertjes en nest.</b> Elke ster levert een veertje op. Met veertjes groeit de uil (ei → kuikentje → jonge uil → uil → wijze uil → meesteruil) en komen er spulletjes in het nest. Er is niets te koop en kinderen worden niet met elkaar vergeleken.<br>
+  <b>Avonturenpad.</b> In het spelmenu staan de spelletjes als haltes op een pad; de volgende halte licht op. Met 🔲 schakel je naar de gewone tegels per domein.<br>
+  <b>Badges per leerdomein.</b> <i>Ontdekker</i> (brons): elk spel van dat domein in die klas minstens één keer gespeeld. <i>Kampioen</i> (goud): elk spel 3 sterren op niveau ⭐⭐ of ⭐⭐⭐ (einde schooljaar). De domeinen volgen de tabel met minimumdoelen hieronder.<br>
+  <b>Uitdaging.</b> Wie op niveau ⭐⭐⭐ 3 sterren haalt, krijgt 2 extra veertjes en een 💎 op dat spel.<br>
+  <b>Verrassingen.</b> De uil doet telkens een ander dansje en geeft af en toe (ongeveer één reeks op vier) een sticker voor het stickerboek in het nest. Er zijn 24 stickers.<br>
+  <b>Naar de volgende klas.</b> Wie het avonturenpad van een klas op de drie niveaus heeft uitgespeeld, tikt op de beker en ziet zijn uiltje naar de volgende klas wandelen. Het uiltje wordt in elke klas groter en krijgt 10 veertjes klasbonus. <button class="linkbtn" id="previewJourney">🎬 Tocht bekijken</button><br>
+  <b>Nog eens oefenen.</b> Een spel met maar 1 ster komt na twee dagen terug bovenaan het menu. Wie het dan opnieuw speelt en 2 of 3 sterren haalt, krijgt 2 extra veertjes.</p>
+  <div class="panel"><b>Klasmodus</b>
+    <p class="small" style="margin:4px 0 8px">Maak in één keer een uiltje voor elke leerling: elk uiltje krijgt een eigen prentje en een kleur. Druk daarna de kaartjes af en schrijf er de naam van het kind op; zo vindt elk kind zijn uiltje terug. De namen staan alleen op papier, niet in het spel.</p>
+    <label>Aantal leerlingen <input type="number" id="classN" min="1" max="32" value="20" style="width:80px;font:inherit;padding:6px;border-radius:10px;border:2px solid var(--line)"></label>
+    <label>Klas <select id="classGrade"></select></label>
+    <div class="btnrow" style="justify-content:flex-start;margin-top:8px"><button class="bigbtn" id="makeClass">🦉 Uiltjes aanmaken</button><button class="bigbtn alt" id="printCards">🖨️ Kaartjes afdrukken</button></div>
+    <p class="small" style="margin-top:8px"><button class="linkbtn" id="clearAll">Alle uiltjes wissen (nieuw schooljaar)</button></p>
+  </div>
+  <div class="panel"><label><input type="checkbox" id="race"> Tijdrace en combo's vanaf het 4de leerjaar</label>
+    <p class="small" style="margin:4px 0 8px">In het 4de, 5de en 6de leerjaar loopt er een klokje mee. Een reeks zonder fouten wordt een tijd; wie zijn eigen record verbetert, krijgt een extra veertje. Er wordt nooit met andere kinderen vergeleken. Drie of meer juiste antwoorden na elkaar bij de eerste poging geven een combo-veertje. Vinkje uit: geen klokje en geen combo's.</p>
+    <div id="profAdmin"></div>
+    <label for="progProf">Voortgang bekijken</label>
+    <select id="progProf"></select> <select id="progGrade"></select>
+    <table class="goals" id="progTable"></table>
   </div>
 
   <h3>Spelvormen</h3>
@@ -247,8 +446,13 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   </div>
 
   <h3>Privacy</h3>
-  <p class="small">Alles draait lokaal. Er wordt niets naar het internet gestuurd; de sterren en instellingen worden enkel op dit toestel bewaard.</p>
+  <p class="small">Alles draait lokaal. Er wordt niets naar het internet gestuurd; de uiltjes, sterren, veertjes, badges en instellingen worden enkel op dit toestel bewaard. Let op: in Safari op iPhone of iPad kan de browser die gegevens wissen als de website een week niet gebruikt wordt. Zet Uilenschool daarom op het beginscherm of gebruik de app.</p>
 </section>
+<div id="dlg" class="dlg" hidden><div class="dlgbox" role="dialog" aria-modal="true" aria-labelledby="dlgTx">
+  <div class="dlgimg" id="dlgImg"></div><p class="dlgtx" id="dlgTx"></p>
+  <div class="btnrow"><button class="bigbtn alt" id="dlgNo">Annuleren</button><button class="bigbtn" id="dlgYes">Ja</button></div>
+</div></div>
+<div id="printSheet"></div>
 
 <script>
 "use strict";
@@ -298,6 +502,16 @@ const settings = Object.assign({ grade: null, levels: {}, rate: 0.9, voiceURI: '
 settings.langs = Object.assign({ fr: true, en: true, de: true }, settings.langs || {});
 settings.tests = Object.assign({ koala: true, toeter: true }, settings.tests || {});
 if (settings.vary === undefined) settings.vary = true;
+if (settings.mute === undefined) settings.mute = false;
+function updateMute() {
+  document.querySelectorAll('[data-mute]').forEach(b => { b.textContent = settings.mute ? '🔇' : '🔈'; b.classList.toggle('off', !!settings.mute);
+    b.setAttribute('aria-label', settings.mute ? 'Geluid aan' : 'Geluid uit'); b.title = settings.mute ? 'Geluid aanzetten' : 'Geluid uitzetten'; });
+  const c = document.getElementById('muteAll'); if (c) c.checked = !!settings.mute;
+}
+function toggleMute() {
+  settings.mute = !settings.mute; save(); updateMute();
+  if (settings.mute) stopSpeech(); else say('Het geluid staat weer aan.');
+}
 let best = store.get('best', {});
 
 /* ---------- voorlezen ---------- */
@@ -359,8 +573,8 @@ function voiceFor(lang) {
 /* stem beschikbaar? Is de stemlijst (nog) leeg, zoals op iPad vaak gebeurt, dan gaan we ervan uit dat het toestel de taal kan uitspreken. */
 const hasVoice = lang => { refreshVoices(); return !voices.length || !!voiceFor(lang); };
 /* say(tekst) of say([[tekst, taal], …]) – vreemde taal zonder stem wordt overgeslagen (het spel toont dan de tekst) */
-function say(text, queue) {
-  if (!text) return;
+function say(text, queue, force) {
+  if (!text || (settings.mute && !force)) return;
   if (Array.isArray(text)) { text.forEach((seg, i) => sayOne(seg[0], seg[1] || 'nl', queue || i > 0)); return; }
   sayOne(text, 'nl', queue);
 }
@@ -401,7 +615,7 @@ function tone(f, t0, dur, type) {
   o.connect(g).connect(actx.destination); o.start(actx.currentTime + t0); o.stop(actx.currentTime + t0 + dur + 0.05);
 }
 function sfx(kind) {
-  if (!settings.sfx) return;
+  if (!settings.sfx || settings.mute) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (kind === 'good') { tone(660, 0, .15); tone(880, .12, .25); }
@@ -1333,8 +1547,10 @@ G('waar', 'ruimte', '📦', 'Waar is de bal?', 'Ruimte', {
   K3: ['Op, onder, naast (niveau 1), ook boven en voor (niveau 2).', { set: ['op', 'onder', 'naast'] }, { set: ['op', 'onder', 'naast', 'boven', 'voor'], k: 4 }]
 }, p => {
   const set = p.k ? sample(p.set, p.k) : p.set, t = pick(set);
-  const [obj, nm] = pick([[null, 'de bal'], ['🧸', 'de beer'], ['🐱', 'de poes'], ['🍎', 'de appel'], ['🐶', 'de hond'], ['📚', 'de boeken']]);
-  return { text: `Tik op ${nm} ${t} de tafel.`, stage: '', cols: set.length === 4 ? 4 : set.length, options: shuffle(set).map(x => ({ html: scene(x, obj), correct: x === t })) };
+  const [obj, nm, vb] = pick([[null, 'de bal', 'Ligt'], ['🧸', 'de beer', 'Zit'], ['🐱', 'de poes', 'Zit'], ['🍎', 'de appel', 'Ligt'], ['🐶', 'de hond', 'Zit'], ['📚', 'de boeken', 'Liggen']]);
+  /* juist/fout: natuurlijke ja/nee-vraag met het passende werkwoord */
+  const tf = `${t === 'boven' ? (vb === 'Liggen' ? 'Zijn' : 'Is') : vb} ${nm} hier ${t} de tafel?`;
+  return { text: `Tik op ${nm} ${t} de tafel.`, tf, stage: '', cols: set.length === 4 ? 4 : set.length, options: shuffle(set).map(x => ({ html: scene(x, obj), correct: x === t })) };
 });
 
 G('patronen', 'ruimte', '🧩', 'Patronen', 'Patronen', {
@@ -2088,23 +2304,330 @@ let cur = null;
 
 const levelOf = gid => settings.levels[gid] || 1;
 const gamesFor = gid => GAMES.filter(x => x.grades[gid] && (!x.lang || settings.langs[x.lang] !== false) && (!x.test || settings.tests[x.test] !== false));
-const save = () => store.set('settings', settings);
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+const save = () => { store.set('settings', settings); if (P) { P.grade = settings.grade; P.levels = settings.levels; saveP(); } };
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0);
+  /* avonturenpad: meteen naar de halte waar het uiltje staat (tenzij de uil eerst iets wil herhalen) */
+  if (id === 'menu' && !document.querySelector('#groups .review')) {
+    const st = document.querySelector('#groups .stop.next') || (cur && document.querySelector(`#groups .stop[data-game="${cur.game.id}"]`));
+    if (st) { const r = st.getBoundingClientRect(); if (r.bottom > innerHeight - 20) window.scrollTo(0, Math.max(0, r.top + scrollY - innerHeight / 2 + r.height / 2)); }
+  }
+}
 function starHTML(n) { return [0, 1, 2].map(i => i < n ? '<b>★</b>' : '★').join(''); }
+
+/* =====================================================================
+   Uiltjes: één profiel per kind (geen namen), veertjes, nest, badges, herhaling
+   ===================================================================== */
+const OWLS = [
+  { id: 'oranje', c: '#ff9f68', d: '#d9703f', n: 'oranje' }, { id: 'blauw', c: '#6aa9f0', d: '#3f7fc9', n: 'blauwe' },
+  { id: 'groen', c: '#63c27a', d: '#3d9a55', n: 'groene' }, { id: 'paars', c: '#a98be0', d: '#7d5fc0', n: 'paarse' },
+  { id: 'roze', c: '#f28bb5', d: '#cf5f8d', n: 'roze' }, { id: 'geel', c: '#f2c94c', d: '#c49a1c', n: 'gele' }];
+/* prentjes: zo kan een hele klas elk een eigen uiltje hebben (kleur + prentje); het uiltje zelf blijft groeien */
+const SYMS = [['🚜', 'de tractor'], ['🍦', 'het ijsje'], ['🧸', 'het beertje'], ['🚂', 'de trein'], ['⚽', 'de bal'], ['🚀', 'de raket'],
+  ['🌈', 'de regenboog'], ['🐞', 'het lieveheersbeestje'], ['🍓', 'de aardbei'], ['🦋', 'de vlinder'], ['🌻', 'de zonnebloem'], ['🐟', 'de vis'],
+  ['🎈', 'de ballon'], ['🍎', 'de appel'], ['🚲', 'de fiets'], ['⭐', 'de ster'], ['🦕', 'de dino'], ['🐢', 'de schildpad'],
+  ['🍉', 'de watermeloen'], ['🎸', 'de gitaar'], ['🚒', 'de brandweerwagen'], ['🐸', 'de kikker'], ['🌙', 'de maan'], ['🍄', 'de paddenstoel'],
+  ['🐝', 'de bij'], ['🐳', 'de walvis'], ['🍒', 'de kersen'], ['🦊', 'de vos'], ['🐧', 'de pinguïn'], ['🎨', 'het verfpalet'], ['🚁', 'de helikopter'], ['🍩', 'de donut']];
+const profOf = pid => (typeof profiles !== 'undefined' && profiles ? profiles : []).find(p => p.id === pid);
+const colOf = pid => { const p = profOf(pid); return (p && p.col) || pid; };
+const symOf = pid => { const p = profOf(pid); return p && p.sym ? SYMS.find(x => x[0] === p.sym) || null : null; };
+const OWL = id => OWLS.find(o => o.id === colOf(id)) || OWLS[0];
+const owlName = id => cap(OWL(id).n) + ' uil' + (symOf(id) ? ' ' + symOf(id)[0] : '');
+const owlSpeak = id => OWL(id).n + ' uil' + (symOf(id) ? ' met ' + symOf(id)[1] : '');
+const freeSyms = () => SYMS.filter(x => !profiles.some(p => p.sym === x[0]));
+const MAX_OWLS = SYMS.length;
+let profiles = store.get('profiles', null);
+if (!Array.isArray(profiles) || !profiles.length) {
+  /* eerste keer met uiltjes: de bestaande sterren gaan naar het oranje uiltje */
+  profiles = [{ id: 'oranje' }]; store.set('profiles', profiles);
+  if (!store.get('p_oranje', null)) store.set('p_oranje', { best, grade: settings.grade, levels: settings.levels || {} });
+}
+let P = null;
+const blankP = () => ({ best: {}, feathers: 0, badges: {}, review: {}, grade: null, levels: {}, view: null, rec: {}, stickers: [] });
+const loadP = id => Object.assign(blankP(), store.get('p_' + id, {}), { id });
+function saveP() { if (P) store.set('p_' + P.id, P); }
+function selectProfile(id) {
+  P = loadP(id); best = P.best; settings.grade = P.grade && GR(P.grade) ? P.grade : null; settings.levels = P.levels;
+  store.set('cur', id); save();
+}
+/* dagnummer in lokale tijd */
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+
+/* groei en nest */
+const STAGES = [[0, 'een ei'], [5, 'een kuikentje'], [20, 'een jonge uil'], [50, 'een echte uil'], [100, 'een wijze uil'], [200, 'een meesteruil']];
+const NEST = [[3, '🍂', 'herfstblaadjes'], [10, '🍄', 'een paddenstoel'], [18, '🌸', 'een bloem'], [27, '🏮', 'een lampje'], [37, '📚', 'boekjes'],
+  [48, '🐞', 'een lieveheersbeestje'], [60, '🎈', 'een ballon'], [73, '🔭', 'een verrekijker'], [87, '🌙', 'de maan'], [102, '⭐', 'een ster'],
+  [118, '🦋', 'een vlinder'], [135, '🎀', 'een strik'], [153, '🍎', 'een appel'], [172, '🌈', 'een regenboog']];
+const NEST_POS = [[45, 240, 30], [332, 236, 34], [92, 242, 28], [300, 128, 34], [372, 240, 30], [258, 230, 22], [66, 120, 40], [352, 182, 30],
+  [292, 72, 36], [236, 40, 26], [112, 66, 30], [200, 244, 22], [150, 244, 24], [160, 50, 44]];
+const stageOf = f => STAGES.filter(x => f >= x[0]).length - 1;
+const itemsOf = f => NEST.filter(x => f >= x[0]).length;
+function nextGoal(f) {
+  const g = STAGES.find(x => x[0] > f), it = NEST.find(x => x[0] > f);
+  if (!g && !it) return null;
+  const grow = g && (!it || g[0] <= it[0]), to = grow ? g[0] : it[0];
+  const all = [0, ...STAGES.map(x => x[0]), ...NEST.map(x => x[0])].filter(x => x <= f);
+  return { need: to - f, from: Math.max(...all), to, grow };
+}
+const FEATHER = '<svg class="fea" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 2.5C12 3.5 6 9 5 17l-2 4 1 1 4-2c8-1 12.5-7 12.5-17.5z" fill="#ffc93c" stroke="#3a2e28" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.5 19.5 16 8" stroke="#3a2e28" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const veer = n => n === 1 ? 'één veertje' : nw(n) + ' veertjes';
+function goalText(f) {
+  const ng = nextGoal(f);
+  if (!ng) return ['Je uil is helemaal volgroeid. Het nest is vol!', 'Je uil is helemaal volgroeid en je nest is vol. Knap!'];
+  const w = ng.grow ? 'je uil groeit' : 'er komt iets nieuws in je nest';
+  return [`Nog ${ng.need} ${ng.need === 1 ? 'veertje' : 'veertjes'} en ${w}.`, `Nog ${veer(ng.need)} en ${w}.`];
+}
+function progHTML(f) {
+  const ng = nextGoal(f), pct = ng ? Math.round(100 * (f - ng.from) / (ng.to - ng.from)) : 100;
+  return `<div class="prog" role="img" aria-label="${goalText(f)[0]}"><i style="width:${pct}%"></i></div><div class="small">${goalText(f)[0]}</div>`;
+}
+
+/* de uil zelf: getekend in SVG, groeit mee */
+function owlSVG(id, st, cls, symE) {
+  const sym = symE || (symOf(id) || [])[0], ink = '#3a2e28';
+  const badge = sym ? `<circle cx="97" cy="97" r="20" fill="#fff" stroke="${ink}" stroke-width="2.5"/><text x="97" y="105.5" font-size="23" text-anchor="middle">${sym}</text>` : '';
+  /* keuzekaartjes: kleiner uiltje, groot prentje, zodat kinderen hun uiltje snel herkennen */
+  if (sym && /\bcard\b/.test(cls || '')) {
+    const inner = owlBody(id, st).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+    return `<svg class="owlsvg ${cls}" viewBox="0 0 120 120" aria-hidden="true"><svg x="0" y="4" width="80" height="80" viewBox="0 0 120 120">${inner}</svg>` +
+      `<circle cx="84" cy="84" r="33" fill="#fff" stroke="${ink}" stroke-width="3"/><text x="84" y="98" font-size="40" text-anchor="middle">${sym}</text></svg>`;
+  }
+  return owlBody(id, st, cls).replace(/<\/svg>$/, badge + '</svg>');
+}
+function owlBody(id, st, cls) {
+  const o = OWL(id), ink = '#3a2e28';
+  if (st <= 0) return `<svg class="owlsvg ${cls || ''}" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="42" fill="#fff8e8" stroke="${ink}" stroke-width="3"/>` +
+    `<circle cx="46" cy="58" r="7" fill="${o.c}"/><circle cx="72" cy="80" r="9" fill="${o.c}"/><circle cx="52" cy="96" r="5" fill="${o.c}"/><circle cx="76" cy="50" r="4" fill="${o.c}"/>` +
+    `<path d="M38 70 l8 -6 l7 7 l8 -7 l7 6" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+  const sc = [0, .62, .76, .88, 1, 1][st];
+  let g = '';
+  if (st >= 2) g += `<polygon points="28,40 30,12 48,32" fill="${o.d}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><polygon points="92,40 90,12 72,32" fill="${o.d}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`;
+  else g += `<path d="M52 30 q4 -12 8 0 q4 -12 8 0" fill="${o.c}" stroke="${ink}" stroke-width="2.5"/>`;
+  g += `<ellipse cx="60" cy="68" rx="40" ry="44" fill="${o.c}" stroke="${ink}" stroke-width="3"/>`;
+  g += `<ellipse cx="22" cy="78" rx="9" ry="22" fill="${o.d}" stroke="${ink}" stroke-width="2.5" transform="rotate(12 22 78)"/><ellipse cx="98" cy="78" rx="9" ry="22" fill="${o.d}" stroke="${ink}" stroke-width="2.5" transform="rotate(-12 98 78)"/>`;
+  g += `<ellipse cx="60" cy="84" rx="25" ry="25" fill="#fff3e0" stroke="${ink}" stroke-width="2"/>`;
+  if (st >= 3) g += `<path d="M50 80 q4 4 8 0 M62 80 q4 4 8 0 M56 92 q4 4 8 0" fill="none" stroke="${o.d}" stroke-width="2.4" stroke-linecap="round"/>`;
+  g += `<circle cx="44" cy="54" r="14" fill="#fff" stroke="${ink}" stroke-width="2.5"/><circle cx="76" cy="54" r="14" fill="#fff" stroke="${ink}" stroke-width="2.5"/>`;
+  g += `<circle cx="46" cy="56" r="6.5" fill="${ink}"/><circle cx="74" cy="56" r="6.5" fill="${ink}"/><circle cx="48" cy="53" r="2.2" fill="#fff"/><circle cx="76" cy="53" r="2.2" fill="#fff"/>`;
+  if (st >= 4) g += `<circle cx="44" cy="54" r="17" fill="none" stroke="${ink}" stroke-width="3"/><circle cx="76" cy="54" r="17" fill="none" stroke="${ink}" stroke-width="3"/><path d="M59 52 q1 -3 2 0" stroke="${ink}" stroke-width="3" fill="none"/>`;
+  g += `<polygon points="53,66 67,66 60,77" fill="#ffb020" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`;
+  g += `<ellipse cx="48" cy="111" rx="7" ry="4" fill="#ffb020" stroke="${ink}" stroke-width="2"/><ellipse cx="72" cy="111" rx="7" ry="4" fill="#ffb020" stroke="${ink}" stroke-width="2"/>`;
+  if (st >= 5) g += `<polygon points="60,4 92,16 60,28 28,16" fill="${ink}"/><rect x="44" y="18" width="32" height="12" fill="${ink}"/><path d="M90 16 v14" stroke="#ffc93c" stroke-width="3"/><circle cx="90" cy="32" r="3.5" fill="#ffc93c"/>`;
+  return `<svg class="owlsvg ${cls || ''}" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(60 116) scale(${sc}) translate(-60 -116)">${g}</g></svg>`;
+}
+const myOwl = cls => owlSVG(P.id, stageOf(P.feathers), cls);
+
+/* badges per leerdomein en klas */
+const BADGE_NAME = { wis: 'Rekenuil', ruimte: 'Meetuil', ned: 'Taaluil', fr: 'Franse uil', en: 'Engelse uil', de: 'Duitse uil', test: 'Schoolklare uil' };
+const badgeName = (a, g) => a === 'ruimte' && g.k ? 'Vormenuil' : BADGE_NAME[a];
+const AREA = id => AREAS.find(a => a.id === id);
+function badgeState(gid, area, b) {
+  b = b || best;
+  const list = gamesFor(gid).filter(x => x.area === area); if (!list.length) return null;
+  const mx = (x, ls) => Math.max(0, ...ls.map(L => b[x.id + '_' + gid + '_' + L] || 0));
+  const played = list.filter(x => mx(x, [1, 2, 3]) > 0).length, gold = list.filter(x => mx(x, [2, 3]) >= 3).length;
+  return { total: list.length, played, gold, lvl: gold === list.length ? 2 : played === list.length ? 1 : 0 };
+}
+function newBadges(gid) {
+  const out = [];
+  AREAS.forEach(a => { const st = badgeState(gid, a.id), k = gid + '_' + a.id;
+    if (st && st.lvl > (P.badges[k] || 0)) { P.badges[k] = st.lvl; out.push([a.id, st.lvl]); } });
+  return out;
+}
+function badgeHTML(gid, area, lvl, noGrade) {
+  const g = GR(gid);
+  return `<div class="badge l${lvl}"><span class="medal">${AREA(area).ico}</span><span class="bn">${badgeName(area, g)}</span><span class="bl">${lvl === 2 ? '🏆 Kampioen' : lvl === 1 ? 'Ontdekker' : 'nog niet'}${noGrade ? '' : ' · ' + g.name}</span></div>`;
+}
+
+/* tijdrace en combo's (4de–6de leerjaar), stickers */
+const raceOn = g => ['L4', 'L5', 'L6'].includes(g.id) && settings.race !== false;
+const mmss = ms => { const t = Math.round(ms / 1000); return Math.floor(t / 60) + ':' + pad2(t % 60); };
+const tijdSay = ms => { const t = Math.round(ms / 1000), m = Math.floor(t / 60), x = t % 60; return (m ? (m === 1 ? 'één minuut' : nw(m) + ' minuten') + (x ? ' en ' : '') : '') + (x || !m ? (x === 1 ? 'één seconde' : nw(x) + ' seconden') : ''); };
+let raceTimer = null;
+function stopRace() { if (raceTimer) clearInterval(raceTimer); raceTimer = null; }
+function tickRace() { const c = $('#raceChip'); if (c && cur) c.textContent = '⏱️ ' + mmss(Date.now() - cur.t0); }
+function showCombo() { const c = $('#comboChip'); if (!c) return; const n = cur && cur.race ? cur.combo : 0;
+  c.textContent = n >= 2 ? `🔥 ${n} op rij` : ''; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
+const STICKERS = [['🐬', 'een dolfijn'], ['🦊', 'een vos'], ['🐢', 'een schildpad'], ['🦄', 'een eenhoorn'], ['🚀', 'een raket'], ['🌻', 'een zonnebloem'],
+  ['🐙', 'een octopus'], ['🦖', 'een dinosaurus'], ['🍩', 'een donut'], ['🎸', 'een gitaar'], ['🐝', 'een bij'], ['🦔', 'een egel'],
+  ['🐧', 'een pinguïn'], ['🍉', 'een watermeloen'], ['🦒', 'een giraf'], ['🐳', 'een walvis'], ['🏰', 'een kasteel'], ['🦁', 'een leeuw'],
+  ['🐿️', 'een eekhoorn'], ['🌵', 'een cactus'], ['⚽', 'een voetbal'], ['🧁', 'een cupcake'], ['🐸', 'een kikker'], ['🐼', 'een panda']];
+const STICKER_CHANCE = 0.25;
+const DANCES = ['d-hop', 'd-spin', 'd-wiggle', 'd-flap'];
+const gemHTML = (x, gid) => best[x.id + '_' + gid + '_3'] === 3 ? '<span class="gem" title="Uitdaging gehaald">💎</span>' : '';
+
+/* nog eens oefenen: spelletjes met 1 ster komen na twee dagen terug */
+const REVIEW_DAYS = 2;
+const dueReviews = gid => Object.values(P.review).filter(r => r.grade === gid && r.due <= today() && gamesFor(gid).some(x => x.id === r.game));
+function reviewHTML(g) {
+  const due = dueReviews(g.id).slice(0, 3); if (!due.length) return '';
+  return `<div class="review"><button class="round say" data-say="De uil wil nog eens oefenen. Tik op een spelletje en verdien extra veertjes." aria-label="Voorlezen">🦉</button>` +
+    `<div class="rtx">De uil wil nog eens oefenen!<div class="small">Speel opnieuw en verdien extra veertjes ${FEATHER}</div></div><div class="rtiles">` +
+    due.map(r => { const x = GAMES.find(y => y.id === r.game);
+      return `<button class="tile" data-game="${x.id}" data-lvl="${r.L}"><span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="small">niveau ${'⭐'.repeat(r.L)}</span></button>`; }).join('') + '</div></div>';
+}
+
+/* avonturenpad: volgorde van de haltes, en de halte na een spel */
+const padList = gid => { const all = []; AREAS.forEach(a => all.push(...gamesFor(gid).filter(x => x.area === a.id))); return all; };
+function nextOnPad(game, gid) { const l = padList(gid), i = l.findIndex(x => x.id === game.id); return i >= 0 && i < l.length - 1 ? l[i + 1] : null; }
+
+/* ronde op het pad: welke haltes zijn in deze ronde al gespeeld */
+const runKey = (gid, L) => gid + '_' + L;
+function padRun(gid, L) {
+  P.run = P.run || {}; const k = runKey(gid, L);
+  if (!P.run[k]) P.run[k] = padList(gid).filter(x => best[x.id + '_' + gid + '_' + L] > 0).map(x => x.id);
+  return P.run[k];
+}
+const LVNAME = ['', 'niveau één', 'niveau twee', 'niveau drie'];
+const padComplete = (gid, L) => { const run = padRun(gid, L); return padList(gid).every(x => run.includes(x.id)); };
+/* waar brengt de beker je heen? eerst een niveau dat nog niet uitgespeeld is, daarna de volgende klas */
+function trophyTarget(gid, L) {
+  for (const l of [L + 1, L + 2, 1, 2, 3]) if (l >= 1 && l <= 3 && l !== L && !padComplete(gid, l)) return { lv: l };
+  const nx = GRADES[GRADES.findIndex(x => x.id === gid) + 1];
+  return nx ? { gr: nx } : { round: true };
+}
+
+/* tocht naar de volgende klas: het uiltje wandelt verder en wordt groter */
+const CLASS_BONUS = 10;
+const deHet = g => g.k ? 'de' : 'het';  /* de kleuterklas, het leerjaar */
+const classScale = i => (0.45 + i * 0.09).toFixed(2);
+function journeyTo(nx, preview, from) {
+  const g0 = from || GR(settings.grade), i0 = GRADES.indexOf(g0), i1 = GRADES.indexOf(nx);
+  const f0 = P.feathers, st0 = stageOf(f0), st1 = stageOf(f0 + (preview ? 0 : CLASS_BONUS));
+  if (!preview) { P.feathers += CLASS_BONUS; settings.grade = nx.id; if (!settings.levels[nx.id]) settings.levels[nx.id] = 1; save(); }
+  /* start- en eindpunt in pixels: het uiltje stopt net vóór het bordje, ook als het groot is */
+  const W = innerWidth, h0 = 75 * classScale(i0), h1 = 75 * classScale(i1);
+  const jx0 = Math.max(0.16 * W, h0 + 6), jx1 = Math.max(jx0 + 40, Math.min(0.70 * W, 0.84 * W - 48 - h1));
+  const ov = document.createElement('div'); ov.id = 'journey';
+  ov.innerHTML = `<div class="jtop"><div class="jtitle">Op weg naar ${deHet(nx)} ${nx.name}!</div>` +
+    `<div class="jtrack">${GRADES.map((x, i) => `<span class="${i <= i0 ? 'past' : ''} ${i === i1 ? 'to' : ''}" title="${x.name}">${x.ico}</span>`).join('')}</div></div>` +
+    `<div class="jsun">☀️</div><div class="jcloud" style="top:30%;animation-duration:26s">☁️</div><div class="jcloud" style="top:40%;animation-duration:34s;animation-delay:-14s;font-size:54px">☁️</div>` +
+    `<div class="jroad"></div>` +
+    `<div class="jsign" style="left:16%"><span>${g0.ico}</span>${g0.name}</div>` +
+    `<div class="jsign next" style="left:84%"><span>${nx.ico}</span>${nx.name}</div>` +
+    `<div class="jowl" style="left:${jx0}px;--s:${classScale(i0)}"><div class="jstep">${owlSVG(P.id, st0, 'big')}</div></div>` +
+    `<div class="jbottom"><div class="jbonus"></div><button class="bigbtn" id="jGo" style="visibility:hidden">▶️ Verder</button></div>`;
+  document.body.appendChild(ov);
+  stopSpeech(); say(`Op weg naar ${deHet(nx)} ${nx.name}!`);
+  const owl = ov.querySelector('.jowl');
+  requestAnimationFrame(() => requestAnimationFrame(() => { owl.style.left = jx1 + 'px'; owl.style.setProperty('--s', classScale(i1)); }));
+  if (st1 > st0) setTimeout(() => { owl.querySelector('.jstep').innerHTML = owlSVG(P.id, st1, 'big'); }, 2000);
+  const arrive = setTimeout(() => {
+    if (!ov.isConnected) return;
+    owl.classList.add('arrived'); ov.querySelector('.jsign.next').classList.add('pop');
+    ov.querySelector('.jtitle').textContent = `Welkom in ${deHet(nx)} ${nx.name}!`;
+    ov.querySelector('.jbonus').innerHTML = preview ? 'Voorbeeld: er is niets veranderd.' : `+${CLASS_BONUS} ${FEATHER} klasbonus`;
+    ov.querySelector('#jGo').style.visibility = 'visible'; sfx('win');
+    const bits = ['⭐', '🎉', '🪶', nx.ico, '✨'];
+    for (let i = 0; i < 40; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(bits);
+      c.style.left = rnd(100) + 'vw'; c.style.animationDuration = (2 + Math.random() * 2) + 's'; c.style.animationDelay = Math.random() + 's'; ov.appendChild(c); }
+    say(`Welkom in ${deHet(nx)} ${nx.name}! Je uil is weer wat groter geworden.${st1 > st0 ? ' Hij is nu ' + STAGES[st1][1] + '.' : ''} Tien extra veertjes!`);
+  }, 4300);
+  ov.querySelector('#jGo').onclick = () => { clearTimeout(arrive); ov.remove(); stopSpeech(); if (preview) return; renderMenu(); show('menu');
+    say(`Dit is het avonturenpad van ${deHet(nx)} ${nx.name}. Begin bij de eerste halte.`); };
+}
+
+/* avonturenpad */
+function padHTML(g, L, list) {
+  const H = 156, xs = [24, 50, 76, 50], n = list.length + 1;
+  const pts = Array.from({ length: n }, (_, i) => [xs[i % 4], i * H + 80]);
+  const run = padRun(g.id, L), nextI = list.findIndex(x => !run.includes(x.id)), wins = (P.wins || {})[runKey(g.id, L)] || 0;
+  const due = new Set(dueReviews(g.id).filter(r => r.L === L).map(r => r.game));
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+  return `<div class="pad" style="height:${n * H}px"><svg viewBox="0 0 100 ${n * H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#e3cc9f" stroke-width="12" stroke-dasharray="1 18" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>` +
+    list.map((x, i) => { const s = best[x.id + '_' + g.id + '_' + L] || 0;
+      return `<button class="stop a-${x.area} ${run.includes(x.id) ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-game="${x.id}" style="left:${pts[i][0]}%;top:${pts[i][1]}px" aria-label="${x.name}">` +
+        `${i === nextI ? `<span class="here">${myOwl('mini')}</span>` : ''}${due.has(x.id) ? '<span class="rev">🔁</span>' : ''}${gemHTML(x, g.id)}<span class="bub">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(s)}</span></button>`; }).join('') +
+    `<button class="flag ${nextI < 0 ? 'win' : ''}" data-flag style="left:${pts[n - 1][0]}%;top:${pts[n - 1][1]}px" aria-label="${nextI < 0 ? (L < 3 ? 'Beker: naar het volgende niveau' : 'Beker: opnieuw beginnen') : 'Finish'}">` +
+    `${nextI < 0 ? `<span class="here">${myOwl('mini')}</span>🏆${(t => t.lv ? `<span class="wins go">▶️ ${'⭐'.repeat(t.lv)}</span>` : t.gr ? `<span class="wins go">▶️ ${t.gr.ico} ${t.gr.name}</span>` : '')(trophyTarget(g.id, L))}` : '🏁'}${wins ? `<span class="wins">🏆 × ${wins}</span>` : ''}</button></div>`;
+}
+
+/* schermen: wie speelt er, nest */
+let whoMode = 'list', newCol = 'oranje';
+const newId = () => 'u' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+function renderWho() {
+  const box = $('#owlList');
+  box.classList.toggle('many', whoMode === 'sym' || profiles.length > 8);
+  if (whoMode === 'add') {
+    box.innerHTML = OWLS.map(o => `<button class="owlcard" data-newowl="${o.id}">${owlBody(o.id, 3, 'card')}<span class="nm">${cap(o.n)} uil</span></button>`).join('') +
+      `<button class="owlcard add" id="addBack"><span class="plus">↩️</span><span class="nm">Terug</span></button>`;
+    return;
+  }
+  if (whoMode === 'sym') {
+    box.innerHTML = freeSyms().map(x => `<button class="owlcard" data-newsym="${x[0]}">${owlSVG(newCol, 3, 'card', x[0])}<span class="nm">${cap(x[1].replace(/^(de|het) /, ''))}</span></button>`).join('') +
+      `<button class="owlcard add" id="addBack"><span class="plus">↩️</span><span class="nm">Terug</span></button>`;
+    return;
+  }
+  box.innerHTML = profiles.map(p => { const q = loadP(p.id);
+    return `<button class="owlcard" data-prof="${p.id}">${owlSVG(p.id, stageOf(q.feathers), 'card')}<span class="nm">${owlName(p.id)}</span><span class="sub">${FEATHER} ${q.feathers}${q.grade && GR(q.grade) ? ' · ' + GR(q.grade).name : ''}</span></button>`; }).join('') +
+    (profiles.length < MAX_OWLS && freeSyms().length ? `<button class="owlcard add" id="addOwl"><span class="plus">➕</span><span class="nm">Nieuw uiltje</span></button>` : '');
+}
+function chooseProfile(id) {
+  selectProfile(id);
+  say(`Dag ${owlSpeak(id)}!`);
+  if (settings.grade) { renderMenu(); show('menu'); } else { renderHome(); show('home'); }
+}
+let nestBack = 'menu';
+function nestSpeech() {
+  const f = P.feathers;
+  return `Dit is het nest van de ${owlSpeak(P.id)}. Je uil is ${STAGES[stageOf(f)][1]}. Je hebt ${veer(f)}. ${goalText(f)[1]}`;
+}
+function renderNest() {
+  const f = P.feathers, st = stageOf(f), its = itemsOf(f);
+  $('#nestTitle').textContent = 'Het nest van de ' + OWL(P.id).n + ' uil' + (symOf(P.id) ? ' ' + symOf(P.id)[0] : '');
+  const items = NEST.slice(0, its).map((x, i) => { const p = NEST_POS[i]; return `<text x="${p[0]}" y="${p[1]}" font-size="${p[2]}" text-anchor="middle">${x[1]}</text>`; }).join('');
+  $('#nestScene').innerHTML = `<svg viewBox="0 0 400 280" role="img" aria-label="Het nest van je uil">` +
+    `<rect width="400" height="280" fill="#dff0ff"/><circle cx="60" cy="40" r="80" fill="#eef7ff"/>` +
+    `<path d="M-10 250 Q120 236 200 240 T410 232 L410 262 Q260 262 200 266 T-10 276 Z" fill="#a0703f" stroke="#7a5230" stroke-width="3"/>` +
+    `<path d="M300 240 q30 -40 70 -50" stroke="#a0703f" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="372" cy="186" rx="14" ry="8" fill="#7cc576"/>` +
+    `<ellipse cx="200" cy="226" rx="86" ry="26" fill="#b98550" stroke="#7a5230" stroke-width="3"/>` +
+    `<svg x="135" y="92" width="130" height="130" viewBox="0 0 120 120">${owlBody(P.id, st).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>` +
+    (symOf(P.id) ? `<circle cx="358" cy="46" r="34" fill="#fff" stroke="#3a2e28" stroke-width="3"/><text x="358" y="61" font-size="42" text-anchor="middle">${symOf(P.id)[0]}</text>` : '') +
+    `<path d="M118 224 q82 32 164 0 q-6 22 -82 26 q-76 -4 -82 -26z" fill="#c9965e" stroke="#7a5230" stroke-width="3"/>` +
+    `<path d="M135 236 l30 -6 M180 244 l34 -8 M230 240 l32 -10 M150 246 l24 2" stroke="#7a5230" stroke-width="2.5" stroke-linecap="round"/>` +
+    items + '</svg>';
+  $('#nestInfo').innerHTML = `<div class="fcount">${FEATHER} ${f}</div><div>Je uil is ${STAGES[st][1]}.</div>${progHTML(f)}`;
+  const g = settings.grade && GR(settings.grade);
+  let h = '';
+  if (g) h += `<div class="badges">${AREAS.map(a => { const s2 = badgeState(g.id, a.id); return s2 ? badgeHTML(g.id, a.id, Math.max(s2.lvl, P.badges[g.id + '_' + a.id] || 0), true) : ''; }).join('')}</div>`;
+  const other = Object.entries(P.badges).filter(([k, v]) => v > 0 && (!g || !k.startsWith(g.id + '_')));
+  if (other.length) h += `<p class="small">Uit andere klassen:</p><div class="badges">${other.map(([k, v]) => { const [gid, a] = k.split('_'); return GR(gid) && AREA(a) ? badgeHTML(gid, a, v) : ''; }).join('')}</div>`;
+  if (!h) h = '<p class="small">Kies eerst een klas. Speel elk spelletje van een domein en verdien een badge.</p>';
+  const gems = Object.entries(P.best).filter(([k, v]) => k.endsWith('_3') && v === 3).length;
+  if (gems) h += `<p class="nestinfo">💎 ${gems} ${gems === 1 ? 'uitdaging' : 'uitdagingen'} gehaald</p>`;
+  $('#badgeList').innerHTML = h;
+  const got = P.stickers || [];
+  $('#stickerList').innerHTML = `<div class="small">${got.length} van de ${STICKERS.length} stickers</div><div class="stickers">` +
+    STICKERS.map(x => got.includes(x[0]) ? `<span title="${x[1]}">${x[0]}</span>` : '<span class="no">?</span>').join('') + '</div>';
+}
+function openNest() {
+  if (!P) return;
+  nestBack = document.querySelector('.screen.on').id; if (nestBack === 'nest') nestBack = 'menu';
+  renderNest(); show('nest'); say(nestSpeech());
+}
 
 function renderHome() {
   const band = (title, list) => `<div class="band"><h2>${title}</h2><div class="classes">` + list.map(g =>
     `<button class="cls ${g.k ? 'k' : 'l'}" data-grade="${g.id}"><span class="ico">${g.ico}</span><span class="nm">${g.name}</span><span class="sub">${gamesFor(g.id).length} spelletjes</span></button>`).join('') + '</div></div>';
   $('#classList').innerHTML = band('Kleuterschool', GRADES.filter(g => g.k)) + band('Lagere school', GRADES.filter(g => !g.k));
+  $('#homeOwl').innerHTML = myOwl();
 }
 function renderMenu() {
   const g = GR(settings.grade), L = levelOf(g.id);
   $('#menuTitle').textContent = g.ico + ' ' + g.name;
   $('#lvSwitch').innerHTML = [1, 2, 3].map(n => `<button class="lvbtn ${n === L ? 'on' : ''}" data-level="${n}" aria-label="Niveau ${n}" title="${['', 'Begin schooljaar', 'Einde schooljaar', 'Uitdaging'][n]}">${'⭐'.repeat(n)}</button>`).join('');
-  $('#groups').innerHTML = AREAS.map(a => {
+  const view = P.view || (g.k || g.id === 'L1' ? 'pad' : 'tegels');
+  $('#viewSw').innerHTML = [['pad', '🗺️', 'Avonturenpad'], ['tegels', '🔲', 'Alle spelletjes per domein']].map(v =>
+    `<button class="lvbtn ${v[0] === view ? 'on' : ''}" data-view="${v[0]}" aria-label="${v[2]}" title="${v[2]}">${v[1]}</button>`).join('');
+  $('#menuOwl').innerHTML = myOwl();
+  if (view === 'pad') {
+    $('#groups').innerHTML = reviewHTML(g) + padHTML(g, L, padList(g.id));
+    return;
+  }
+  $('#groups').innerHTML = reviewHTML(g) + AREAS.map(a => {
     const list = gamesFor(g.id).filter(x => x.area === a.id); if (!list.length) return '';
     return `<div class="group g-${a.id}"><h2>${a.ico} ${(g.k && AREAS_K[a.id]) || a.title}</h2><div class="tiles">` +
-      list.map(x => `<button class="tile" data-game="${x.id}"><span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(best[x.id + '_' + g.id + '_' + L] || 0)}</span></button>`).join('') + '</div></div>';
+      list.map(x => `<button class="tile" data-game="${x.id}"><span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(best[x.id + '_' + g.id + '_' + L] || 0)}${gemHTML(x, g.id)}</span></button>`).join('') + '</div></div>';
   }).join('');
 }
 function openGrade(id) { settings.grade = id; save(); renderMenu(); show('menu'); }
@@ -2122,13 +2645,105 @@ function formsFor(game, g, L) {
   if (g.read >= 1 && qs.every(typAble)) f.push('typ');
   return f;
 }
+/* juist/fout: maak van de vraag een echte ja/nee-vraag over de getoonde prent */
+const tfPlural = x => { const w = x.split(' ').find(v => !/e$/.test(v)) || x; return /'s$/.test(w) || (/en$/.test(w) && !/^(kussen|deken|keuken|teken|wagen|molen|oven|regen|ijzeren)$/.test(w)); };
+const TF_RULES = [
+  [/Waar is het ((?:[^?]* )?(?:uur|half|kwart)(?: [^?]*)?)\?$/, 'Is het hier $1?'],
+  [/Waar zijn (?:de )?([^?]+)\?$/, 'Zijn dit $1?'],
+  [/Waar is (?:de|het) ([^?]+)\?$/, 'Is dit een $1?'],
+  [/Hoeveel ([^?]+) zie je\?$/, 'Zie je zoveel $1?'],
+  [/Hoeveel zijn het er nu\?$/, 'Zijn het er nu zoveel?'],
+  [/Hoeveel blijven er over\?$/, 'Blijven er zoveel over?'],
+  [/^(\S+) is (\S+) en hoeveel\?$/, '$1 is $2 en ... Past dit getal?'],
+  [/Welk getal hoort op de plaats van het vraagteken\?$/, 'Hoort dit getal op de plaats van het vraagteken?'],
+  [/Hoe laat is het over ([^?]+)\?$/, 'Is het zo laat over $1?'],
+  [/Hoe laat is het\?$/, 'Is het zo laat?'],
+  [/Welke digitale klok toont dezelfde tijd\?$/, 'Toont deze digitale klok dezelfde tijd?'],
+  [/Hoeveel hoeken heeft deze figuur\?$/, 'Heeft deze figuur zoveel hoeken?'],
+  [/Welke (dag|maand) komt (.*?)(na|vóór) ([^?]+)\?$/, 'Komt deze $1 $2$3 $4?'],
+  [/Wat betekent deze zin in het Nederlands\?$/, 'Is dit de juiste vertaling?'],
+  [/Welk woord hoort er niet bij\?$/, 'Hoort dit woord er niet bij?'],
+  [/Welk woord betekent hetzelfde als ([^?]+)\?$/, 'Betekent dit woord hetzelfde als $1?'],
+  [/Welke zin is juist geschreven\?$/, 'Is deze zin juist geschreven?'],
+  [/Welke titel past het best bij de tekst\?$/, 'Past deze titel het best bij de tekst?'],
+  [/Welke breuk is gelijk aan ([^?]+)\?$/, 'Is deze breuk gelijk aan $1?'],
+  [/Welk kommagetal is gelijk aan ([^?]+)\?$/, 'Is dit kommagetal gelijk aan $1?'],
+  [/Welke komt er nu\?$/, 'Komt deze er nu?'],
+  [/Welke prent hoort bij deze groep\?$/, 'Hoort deze prent bij deze groep?'],
+  [/Welke rij is precies hetzelfde als de bovenste\?$/, 'Is deze rij precies hetzelfde als de bovenste?'],
+  [/Welke prent heb je NIET gehoord\?$/, 'Is dit de prent die je NIET gehoord hebt?'],
+  [/Welke prent heb je gehoord\?$/, 'Heb je deze prent gehoord?'],
+  [/Hoe zeg je dit in het (\S+)\?$/, 'Zeg je het zo in het $1?'],
+  [/Luister naar de vraag en kies het beste antwoord\.$/, 'Luister naar de vraag. Is dit het beste antwoord?'],
+  [/Kies het beste antwoord op de vraag\.$/, 'Is dit het beste antwoord op de vraag?'],
+  [/Waar zie je ([^?]+)\?$/, 'Zie je hier $1?'],
+  [/Luister en tik op de juiste figuur\.$/, 'Luister. Is dit de juiste figuur?'],
+  [/Tik op (de|het) ([^.?]+)\.$/, (m, a, x) => `${tfPlural(x) ? 'Zijn' : 'Is'} dit ${a} ${x}?`],
+  [/Welke prent past (bij het woord|erbij)\?$/, 'Past deze prent $1?'],
+  [/Welk getal hoor je\?$/, 'Hoor je dit getal?'],
+  [/Wat rijmt op ([^?]+)\?.*$/, 'Rijmt dit op $1?'],
+  [/Welk woord begint met dezelfde klank als ([^?]+)\?.*$/, 'Begint dit met dezelfde klank als $1?'],
+  [/Wat begint zoals ([^?]+)\?$/, 'Begint dit zoals $1?'],
+  [/Met welke letter begint ([^?]+)\?$/, 'Begint $1 met deze letter?'],
+  [/Welke letter hoor je op het einde van ([^?]+)\?$/, 'Hoor je deze letter op het einde van $1?'],
+  [/Hoe schrijf je ([^?]+)\?/, 'Schrijf je $1 zo?'],
+  [/Wat is het tegenovergestelde van ([^?]+)\?$/, 'Is dit het tegenovergestelde van $1?'],
+  [/Welke dag komt (na|vóór) ([^?]+)\?$/, 'Komt deze dag $1 $2?'],
+  [/Welk getal komt (na|vóór) ([^?]+)\?$/, 'Komt dit getal $1 $2?'],
+  [/Welk getal hoort bij de pijl\?$/, 'Hoort dit getal bij de pijl?'],
+  [/Welk woord is een ([^?]+)\?$/, 'Is dit woord een $1?'],
+  [/Welk woord past op de open plaats\?/, 'Past dit woord op de open plaats?'],
+  [/Welke vorm past op de open plaats\?/, 'Past deze vorm op de open plaats?'],
+  [/Welk leesteken hoort in het vakje\?$/, 'Hoort dit leesteken in het vakje?'],
+  [/Bij welke figuur is de stippellijn een symmetrie-as\?$/, 'Is de stippellijn bij deze figuur een symmetrie-as?'],
+  [/Wat komt er nu\?$/, 'Komt dit er nu?'],
+  [/Welke maat past\?$/, 'Past deze maat?']];
+/* is het getoonde antwoord een getal, zet het dan in de vraag: "Zijn dit drie appels?" */
+const tfNum = (t, v) => /\d/.test(t) ? String(v).replace('.', ',') : nw(v);
+const sgOf = pl => { const it = ITEMS.find(i => i.pl === pl); return it ? it.sg : null; };
+const TF_NUM = [
+  [/Hoeveel ([^?]+) zie je\?$/, (t, m, v) => v === 1 ? (sgOf(m[1]) ? `Is dit één ${sgOf(m[1])}?` : null) : `Zijn dit ${tfNum(t, v)} ${m[1]}?`],
+  [/Hoeveel zijn het er nu\?$/, (t, m, v) => v === 1 ? 'Is het er nu één?' : `Zijn het er nu ${tfNum(t, v)}?`],
+  [/Hoeveel blijven er over\?$/, (t, m, v) => v === 0 ? 'Blijft er niets over?' : v === 1 ? 'Blijft er één over?' : `Blijven er ${tfNum(t, v)} over?`],
+  [/Welk getal komt (na|vóór) ([^?]+)\?$/, (t, m, v) => `Komt ${tfNum(t, v)} ${m[1]} ${m[2]}?`],
+  [/Welk getal hoort op de plaats van het vraagteken\?$/, (t, m, v) => `Hoort ${tfNum(t, v)} op de plaats van het vraagteken?`],
+  [/Welk getal hoort bij de pijl\?$/, (t, m, v) => `Hoort ${tfNum(t, v)} bij de pijl?`],
+  [/^(\S+) is (\S+) en hoeveel\?$/, (t, m, v) => `Is ${m[1].toLowerCase()} ${m[2]} en ${tfNum(t, v)}?`],
+  [/Hoeveel is ([^?]+)\?$/, (t, m, v) => `Is ${m[1]} gelijk aan ${tfNum(t, v)}?`],
+  [/Wat is de waarde van het oranje cijfer\?$/, (t, m, v) => `Is de waarde van het oranje cijfer ${tfNum(t, v)}?`],
+  [/Hoeveel kinderen meer kozen ([^?]+) dan ([^?]+)\?$/, (t, m, v) => v === 1 ? `Koos er één kind meer ${m[1]} dan ${m[2]}?` : `Kozen er ${tfNum(t, v)} kinderen meer ${m[1]} dan ${m[2]}?`],
+  [/Hoeveel kinderen kozen ([^?]+)\?$/, (t, m, v) => v === 1 ? `Koos één kind ${m[1]}?` : `Kozen ${tfNum(t, v)} kinderen ${m[1]}?`]];
+function tfRewrite(t, cand) {
+  if (cand && typeof cand.val === 'number' && Number.isFinite(cand.val))
+    for (const [re, fn] of TF_NUM) { const m = t.match(re); if (m) { const r = fn(t, m, cand.val); if (r) return t.slice(0, m.index) + r; } }
+  for (const [re, to] of TF_RULES) if (re.test(t)) return t.replace(re, to);
+  return null;
+}
+function tfText(t, cand) {
+  const r = tfRewrite(t, cand); if (r) return r;
+  return t + (/…/.test(t) && !/\?\s*$/.test(t) ? ' Past dit op de open plaats?' : ' Klopt dit?');
+}
+function tfSay(q, text2, cand) {
+  if (q.say === undefined || q.say === q.text) return text2;
+  if (typeof q.say === 'string') return tfText(q.say, cand);
+  const arr = q.say.map(x => x.slice()); const i = arr.findIndex(x => (!x[1] || /^nl/.test(x[1])) && tfRewrite(x[0], cand));
+  if (i >= 0) {
+    /* eerst de inleiding en het woord of de zin in de andere taal, pas daarna de ja/nee-vraag */
+    const r = tfRewrite(arr[i][0], cand), m = r.match(/^(.*?[.!])?\s*([^.!]*\?)$/), lead = m && m[1] ? m[1].trim() : '', ask = m ? m[2].trim() : r;
+    const rest = arr.slice(i + 1);
+    if (!rest.length || !/\?$/.test(r)) { arr[i][0] = r; return arr; }
+    return [...arr.slice(0, i), ...(lead ? [[lead]] : []), ...rest, [ask]];
+  }
+  return [...arr, [/…/.test(q.text) ? 'Past dit op de open plaats?' : 'Klopt dit?']];
+}
 function transformQ(q, form, g) {
   if (form === 'juistfout' && !q.seq && !q.noTF) {
     const cand = Math.random() < .5 ? q.options.find(o => o.correct) : pick(q.options.filter(o => !o.correct));
     /* zinsdelen: de zin bovenaan tonen, één zinsdeel beoordelen */
     if (q.cols === 'flex') q = Object.assign({}, q, { stage: `<div class="sentence">${q.options.map(o => o.html.replace(/<[^>]+>/g, '')).join(' ').replace(' .', '.')}</div>` });
     const lab = (e, w) => `<span class="emo">${e}</span>${g.read >= 2 ? `<span class="txt">&nbsp;${w}</span>` : ''}`;
-    return Object.assign({}, q, { form, text: q.text + ' Is dit juist?', say: Array.isArray(q.say) ? [...q.say, ['Is dit juist?']] : (q.say || q.text) + ' Is dit juist?',
+    const text2 = q.tf || tfText(q.text, cand);
+    return Object.assign({}, q, { form, text: text2, say: q.tf || tfSay(q, text2, cand),
       stage: (q.stage || '') + `<div class="cand">${cand.html}</div>`, cols: 2, tx: 0,
       options: [{ html: lab('✅', 'Ja, juist'), correct: !!cand.correct }, { html: lab('❌', 'Nee, fout'), correct: !cand.correct }] });
   }
@@ -2136,11 +2751,13 @@ function transformQ(q, form, g) {
   if (form === 'tik' && q.tap) return Object.assign({}, q, { form, tapq: true, text: q.tap.text, say: q.tap.text, stage: '' });
   return Object.assign({}, q, { form: form === 'ballon' ? 'ballon' : 'kies' });
 }
-function startGame(id) {
-  const g = GR(settings.grade), game = GAMES.find(x => x.id === id), L = levelOf(g.id);
+function startGame(id, Lover) {
+  const g = GR(settings.grade), game = GAMES.find(x => x.id === id), L = Lover || levelOf(g.id);
   const forms = formsFor(game, g, L), fk = game.id + '_' + g.id, rot = store.get('forms', {}), idx = rot[fk] || 0;
   rot[fk] = idx + 1; store.set('forms', rot);
-  cur = { game, g, L, form: forms[idx % forms.length], idx: 0, score: 0, results: [], seen: new Set() };
+  cur = { game, g, L, form: forms[idx % forms.length], idx: 0, score: 0, results: [], seen: new Set(), race: raceOn(g), combo: 0, maxCombo: 0, t0: Date.now() };
+  stopRace(); $('#raceChip').textContent = ''; showCombo();
+  if (cur.race) { tickRace(); raceTimer = setInterval(tickRace, 1000); }
   show('play'); nextQ();
 }
 /* niveau 3: eigen uitdaging (N3) of opstap naar de volgende klas waarin het spel bestaat */
@@ -2156,7 +2773,7 @@ function paramsFor(game, gid, L) {
 function n3Text(game, gid) {
   if (N3[game.id] && N3[game.id][gid]) return N3[game.id][gid][1];
   const nx = nextGradeOf(game, gid);
-  if (nx) { const c = game.grades[nx.id], lv = JSON.stringify(c[1]) !== JSON.stringify(game.grades[gid][2]) ? 1 : 2; return `opstap: de opdrachten van niveau ${lv} in het ${nx.name}.`; }
+  if (nx) { const c = game.grades[nx.id], lv = JSON.stringify(c[1]) !== JSON.stringify(game.grades[gid][2]) ? 1 : 2; return `opstap: de opdrachten van niveau ${lv} in ${nx.k ? 'de' : 'het'} ${nx.name}.`; }
   return 'zoals niveau 2.';
 }
 function makeQ(game, g, L) {
@@ -2207,7 +2824,7 @@ function answer(i, btn) {
       if (cur.step < cur.q.options.filter(x => x.correct).length) { sfx('good'); return; }
       return result(true, null);
     }
-    cur.first = false; cur.step = 0; btn.classList.add('wrong'); sfx('bad');
+    cur.first = false; cur.combo = 0; showCombo(); cur.step = 0; btn.classList.add('wrong'); sfx('bad');
     document.querySelectorAll('#opts .opt.right').forEach(b => b.classList.remove('right'));
     setTimeout(() => btn.classList.remove('wrong'), 700);
     say('Oei, opnieuw. Luister goed.'); say(cur.q.say || cur.q.text, true); return;
@@ -2218,11 +2835,13 @@ function result(ok, btn) {
   if (ok) {
     cur.locked = true; if (btn) btn.classList.add('right'); sfx('good');
     cur.results[cur.idx] = cur.first ? 2 : 1; if (cur.first) cur.score++;
-    if (Array.isArray(cur.q.right)) say([[pick(PRAISE)], ...cur.q.right]); else say(pick(PRAISE) + ' ' + (cur.q.right || ''));
+    cur.combo = cur.first ? cur.combo + 1 : 0; cur.maxCombo = Math.max(cur.maxCombo, cur.combo); showCombo();
+    const pr = (cur.race && cur.first && cur.combo >= 3 ? cap(nw(cur.combo)) + ' op rij! ' : '') + pick(PRAISE);
+    if (Array.isArray(cur.q.right)) say([[pr], ...cur.q.right]); else say(pr + ' ' + (cur.q.right || ''));
     const me = cur;
     afterSpeech(() => { if (cur !== me || !document.getElementById('play').classList.contains('on')) return; cur.idx++; nextQ(); }, 1300, 25000);
   } else {
-    cur.first = false; if (btn) btn.classList.add('wrong'); sfx('bad');
+    cur.first = false; cur.combo = 0; showCombo(); if (btn) btn.classList.add('wrong'); sfx('bad');
     say(pick(RETRY)); say(cur.q.say || cur.q.text, true);
   }
 }
@@ -2246,13 +2865,64 @@ function tapDone() {
 }
 function finish() {
   const s = cur.score >= 5 ? 3 : cur.score >= 3 ? 2 : 1, key = cur.game.id + '_' + cur.g.id + '_' + cur.L;
-  if (s > (best[key] || 0)) { best[key] = s; store.set('best', best); }
+  if (s > (best[key] || 0)) best[key] = s;
+  /* veertjes, herhaling, groei, nest en badges */
+  const f0 = P.feathers, rv = P.review[key]; let bonus = 0;
+  if (s === 1) { if (!rv) P.review[key] = { game: cur.game.id, grade: cur.g.id, L: cur.L, due: today() + REVIEW_DAYS }; else if (rv.due <= today()) rv.due = today() + REVIEW_DAYS; }
+  else if (rv) { if (rv.due <= today()) bonus = 2; delete P.review[key]; }
+  stopRace();
+  const extra = [];  /* [veertjes, tekst op scherm, voorleestekst] */
+  if (cur.race && cur.maxCombo >= 3) extra.push([1, `🔥 Combo: ${cur.maxCombo} op rij! +1 ${FEATHER}`, `Combo! ${cap(nw(cur.maxCombo))} op rij. Een extra veertje.`]);
+  if (cur.race && cur.score === ROUNDS) {
+    const ms = Date.now() - cur.t0, old = P.rec[key];
+    if (!old) { P.rec[key] = ms; extra.push([0, `⏱️ Je eerste tijd: ${mmss(ms)}. Kan je sneller?`, `Je deed er ${tijdSay(ms)} over. Kan je dat de volgende keer sneller?`]); }
+    else if (ms < old) { P.rec[key] = ms; extra.push([1, `⏱️ ${mmss(ms)} · Nieuw record! (was ${mmss(old)}) +1 ${FEATHER}`, `Nieuw record! ${cap(tijdSay(ms))}.`]); }
+    else extra.push([0, `⏱️ ${mmss(ms)} · Je record: ${mmss(old)}`, '']);
+  } else if (cur.race) extra.push([0, '⏱️ Een reeks zonder fouten telt voor je record.', '']);
+  if (cur.L === 3 && s === 3) extra.push([2, `💎 Uitdaging gehaald! +2 ${FEATHER}`, 'Uitdaging gehaald! Twee extra veertjes.']);
+  const pl = padList(cur.g.id), run = padRun(cur.g.id, cur.L), wasDone = pl.every(x => run.includes(x.id));
+  if (!run.includes(cur.game.id)) run.push(cur.game.id);
+  const padWin = !wasDone && pl.length > 1 && pl.every(x => run.includes(x.id));
+  if (padWin) { P.wins = P.wins || {}; const wk = runKey(cur.g.id, cur.L); P.wins[wk] = (P.wins[wk] || 0) + 1;
+    extra.push([5, `🏆 Het hele avonturenpad uitgespeeld! +5 ${FEATHER}`, 'Je hebt het hele avonturenpad uitgespeeld! Vijf extra veertjes. ' + (t => t.lv ? 'Tik op de beker op het pad en ga naar ' + LVNAME[t.lv] + '.' : t.gr ? 'Tik op de beker op het pad en wandel naar ' + deHet(t.gr) + ' ' + t.gr.name + '!' : 'Je hebt alle klassen uitgespeeld! Tik op de beker om opnieuw te beginnen.')(trophyTarget(cur.g.id, cur.L))]); }
+  let sticker = null;
+  const left = STICKERS.filter(x => !(P.stickers || []).includes(x[0]));
+  if (left.length && (window.__forceSticker || Math.random() < STICKER_CHANCE)) { sticker = pick(left); P.stickers = [...(P.stickers || []), sticker[0]]; }
+  const xb = extra.reduce((a, x) => a + x[0], 0);
+  bonus += xb;
+  P.feathers += s + bonus;
+  const f1 = P.feathers, grew = stageOf(f1) > stageOf(f0), items = NEST.slice(itemsOf(f0), itemsOf(f1)), badges = newBadges(cur.g.id);
+  saveP();
+  $('#rewardOwl').innerHTML = owlSVG(P.id, stageOf(f1), 'big');
   $('#rewardStars').innerHTML = starHTML(s);
+  const news = [];
+  let ex = `<div class="gain">+${s + bonus} ${FEATHER}</div>` + (bonus - xb ? '<div class="small">Extra veertjes omdat je nog eens oefende!</div>' : '') +
+    extra.map(x => `<div class="bonus">${x[1]}</div>`).join('') + progHTML(f1);
+  if (padWin) news.push(`<div class="newscard"><span class="emo">🏆</span><span>Avonturenpad uitgespeeld!</span></div>`);
+  if (sticker) news.push(`<div class="newscard"><span class="emo">${sticker[0]}</span><span>Verrassing! Een sticker</span></div>`);
+  if (grew) news.push(`<div class="newscard">${owlSVG(P.id, stageOf(f1), 'mid')}<span>Je uil is gegroeid!</span></div>`);
+  items.forEach(x => news.push(`<div class="newscard"><span class="emo">${x[1]}</span><span>Nieuw in je nest</span></div>`));
+  badges.forEach(b => news.push(`<div class="newscard">${badgeHTML(cur.g.id, b[0], b[1])}</div>`));
+  $('#rewardExtra').innerHTML = ex + (news.length ? `<div class="news">${news.join('')}</div>` : '');
+  const nx = nextOnPad(cur.game, cur.g.id), nb = $('#rewardNext');
+  nb.dataset.next = nx ? nx.id : '';
+  nb.innerHTML = nx ? `▶️ ${nx.ico} ${nx.name}` : padComplete(cur.g.id, cur.L) ? (t => t.lv ? '🏆 Naar de beker en ' + '⭐'.repeat(t.lv) : t.gr ? `🏆 Naar de beker en ${t.gr.ico} ${t.gr.name}` : '🏆 Naar de beker')(trophyTarget(cur.g.id, cur.L)) : '🏁 Terug naar het pad';
+  $('#reward h2').textContent = padWin ? 'Proficiat!' : 'Goed gedaan!';
+  nb.setAttribute('aria-label', nx ? 'Volgend spelletje: ' + nx.name : 'Terug naar het pad');
   show('reward'); sfx('win');
-  say(`Goed gedaan! Je hebt ${N[s]} ${s === 1 ? 'ster' : 'sterren'}.`);
+  let sp = `${padWin ? 'Proficiat' : 'Goed gedaan'}! Je hebt ${N[s]} ${s === 1 ? 'ster' : 'sterren'} en ${veer(s + bonus)}.`;
+  if (bonus - xb) sp += ' Extra veertjes, omdat je nog eens oefende!';
+  extra.forEach(x => { if (x[2]) sp += ' ' + x[2]; });
+  if (grew) sp += ` Hoera! Je uil is gegroeid. Het is nu ${STAGES[stageOf(f1)][1]}.`;
+  items.forEach(x => sp += ` Er is iets nieuws in je nest: ${x[2]}.`);
+  badges.forEach(b => sp += b[1] === 2 ? ` Je bent kampioen! Gouden badge: ${badgeName(b[0], cur.g)}.` : ` Je hebt een nieuwe badge: ${badgeName(b[0], cur.g)}.`);
+  if (sticker) sp += ` Verrassing! Je krijgt een sticker: ${sticker[1]}.`;
+  say(sp);
+  const ro = $('#rewardOwl'); ro.className = ''; void ro.offsetWidth; ro.className = padWin ? 'd-hop' : pick(DANCES);
+  if (padWin) setTimeout(() => { if (document.getElementById('reward').classList.contains('on')) { ro.className = ''; void ro.offsetWidth; ro.className = 'd-spin'; } }, 2200);
   const bits = ['⭐', '🎉', '🌟', '🎈', '✨'];
-  for (let i = 0; i < 26; i++) {
-    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(bits);
+  for (let i = 0; i < (padWin ? 70 : 26); i++) {
+    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = padWin && i % 4 === 0 ? '🏆' : pick(bits);
     c.style.left = rnd(100) + 'vw'; c.style.animationDuration = (2 + Math.random() * 2) + 's'; c.style.animationDelay = Math.random() + 's';
     document.body.appendChild(c); setTimeout(() => c.remove(), 5000);
   }
@@ -2285,46 +2955,137 @@ function renderLangs() {
       <span class="small">${v ? '✅ stem gevonden: ' + v.name + ' (' + v.lang + ')' : '⚠️ geen ' + LANGS[l].name.toLowerCase().replace('frans', 'Franse').replace('engels', 'Engelse').replace('duits', 'Duitse') + ' stem op dit toestel: de woorden worden dan op het scherm getoond in plaats van voorgelezen.'}</span></div>`; }).join('');
 }
 function renderGrown() {
-  $('#vary').checked = settings.vary !== false; $('#tKoala').checked = settings.tests.koala !== false; $('#tToeter').checked = settings.tests.toeter !== false;
+  $('#vary').checked = settings.vary !== false; $('#race').checked = settings.race !== false; $('#tKoala').checked = settings.tests.koala !== false; $('#tToeter').checked = settings.tests.toeter !== false;
   $('#rate').value = settings.rate; $('#sfx').checked = settings.sfx; fillVoiceSelect(); renderLangs(); $('#voiceHelp').textContent = VOICE_HELP;
   $('#goalGrade').innerHTML = GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
   $('#goalGrade').value = settings.grade || 'K3';
-  renderGoals();
+  renderGoals(); renderProfAdmin(); updateMute();
+  const cg = $('#classGrade'); if (!cg.options.length) { cg.innerHTML = GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join(''); cg.value = settings.grade || 'K3'; }
+}
+function renderProfAdmin() {
+  $('#profAdmin').innerHTML = profiles.map(p => { const q = loadP(p.id);
+    return `<div class="adminrow">${owlSVG(p.id, stageOf(q.feathers))}<b>${owlName(p.id)}</b><span class="small">${q.feathers} veertjes · ${q.grade && GR(q.grade) ? GR(q.grade).name : 'nog geen klas'}</span>` +
+      `<button class="linkbtn" data-reset="${p.id}">Voortgang wissen</button>${profiles.length > 1 ? `<button class="linkbtn" data-del="${p.id}">Uiltje verwijderen</button>` : ''}</div>`; }).join('');
+  const pp = $('#progProf'), keep = pp.value;
+  pp.innerHTML = profiles.map(p => `<option value="${p.id}">${owlName(p.id)}</option>`).join('');
+  pp.value = profiles.some(p => p.id === keep) ? keep : (P ? P.id : profiles[0].id);
+  const q = loadP(pp.value), pg = $('#progGrade');
+  if (!pg.options.length) pg.innerHTML = GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+  if (!pg.dataset.touched) pg.value = q.grade && GR(q.grade) ? q.grade : (settings.grade || 'K3');
+  renderProg();
+}
+function renderProg() {
+  const q = loadP($('#progProf').value), gid = $('#progGrade').value, g = GR(gid);
+  const rows = AREAS.map(a => { const st = badgeState(gid, a.id, q.best); if (!st) return '';
+    const lvl = Math.max(st.lvl, q.badges[gid + '_' + a.id] || 0);
+    const rv = Object.values(q.review).filter(r => r.grade === gid && GAMES.find(x => x.id === r.game && x.area === a.id))
+      .map(r => { const x = GAMES.find(y => y.id === r.game); return `${x.ico} ${x.name} (${'⭐'.repeat(r.L)}${r.due <= today() ? ', nu' : ', over ' + (r.due - today()) + ' d.'})`; });
+    return `<tr><td>${a.ico} ${(g.k && AREAS_K[a.id]) || a.title}</td><td>${lvl === 2 ? '🏆 Kampioen' : lvl === 1 ? '🥉 Ontdekker' : '–'}</td><td>${st.played}/${st.total}</td><td>${st.gold}/${st.total}</td><td class="small">${rv.join('<br>') || '–'}</td></tr>`; }).join('');
+  $('#progTable').innerHTML = `<tr><th>Domein</th><th>Badge</th><th>Gespeeld</th><th>3 sterren op ⭐⭐/⭐⭐⭐</th><th>Nog eens oefenen</th></tr>` + rows;
 }
 let grownBack = 'home';
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const gr = e.target.closest('[data-grade]'); if (gr) return openGrade(gr.dataset.grade);
-  const t = e.target.closest('[data-game]'); if (t) return startGame(t.dataset.game);
+  const pf = e.target.closest('[data-prof]'); if (pf) return chooseProfile(pf.dataset.prof);
+  const no = e.target.closest('[data-newowl]'); if (no) { newCol = no.dataset.newowl; whoMode = 'sym'; renderWho(); return say('Kies nu een prentje voor je uiltje.'); }
+  const ns = e.target.closest('[data-newsym]'); if (ns) { const id = newId(); profiles.push({ id, col: newCol, sym: ns.dataset.newsym }); store.set('profiles', profiles); whoMode = 'list'; return chooseProfile(id); }
+  if (e.target.closest('#addOwl')) { whoMode = 'add'; renderWho(); return say('Kies een kleur voor je nieuwe uiltje.'); }
+  if (e.target.closest('#addBack')) { whoMode = 'list'; return renderWho(); }
+  if (e.target.closest('[data-nest]')) return openNest();
+  if (e.target.closest('[data-flag]')) { const g = GR(settings.grade), L = levelOf(g.id), pl = padList(g.id), run = padRun(g.id, L);
+    if (pl.every(x => run.includes(x.id))) {
+      const t = trophyTarget(g.id, L);
+      if (t.lv) { settings.levels[g.id] = t.lv; save(); renderMenu(); show('menu'); sfx('win');
+        return say(`Knap! Je gaat nu naar ${LVNAME[t.lv]}. Begin bij de eerste halte.`, false, true); }
+      if (t.gr) return journeyTo(t.gr);
+      P.run[runKey(g.id, L)] = []; saveP(); renderMenu(); show('menu'); sfx('win');
+      return say('Je hebt alle klassen uitgespeeld! Een nieuwe ronde op de uitdaging. Je sterren blijven bewaard.', false, true); }
+    const left = pl.filter(x => !run.includes(x.id)).length;
+    return say(`Nog ${left === 1 ? 'één halte' : nw(left) + ' haltes'} tot de beker.`, false, true); }
+  const vw = e.target.closest('[data-view]'); if (vw) { P.view = vw.dataset.view; saveP(); return renderMenu(); }
+  const rs = e.target.closest('[data-reset]'); if (rs) { const id = rs.dataset.reset;
+    ask('Alle sterren, veertjes en badges van de ' + owlSpeak(id) + ' wissen?', 'Ja, wissen', true, id).then(ok => { if (!ok) return;
+      const q = loadP(id), fresh = Object.assign(blankP(), { id: q.id, grade: q.grade, levels: q.levels }); store.set('p_' + q.id, fresh);
+      if (P && P.id === q.id) selectProfile(q.id); renderProfAdmin(); }); return; }
+  const dl = e.target.closest('[data-del]'); if (dl) { const id = dl.dataset.del; if (profiles.length < 2) return;
+    ask('De ' + owlSpeak(id) + ' en al zijn voortgang verwijderen?', 'Ja, verwijderen', true, id).then(ok => { if (!ok) return;
+      profiles = profiles.filter(p => p.id !== id); store.set('profiles', profiles); try { localStorage.removeItem('uil_p_' + id); } catch (x) {}
+      if (P && P.id === id) { P = null; selectProfile(profiles[0].id); grownBack = 'who'; } renderProfAdmin(); }); return; }
+  const t = e.target.closest('[data-game]'); if (t) return startGame(t.dataset.game, t.dataset.lvl ? +t.dataset.lvl : undefined);
   const lv = e.target.closest('[data-level]'); if (lv) { settings.levels[settings.grade] = +lv.dataset.level; save(); return renderMenu(); }
   const o = e.target.closest('.opt'); if (o) return answer(+o.dataset.i, o);
   const ky = e.target.closest('[data-key]'); if (ky) return keyPress(ky.dataset.key);
   const tp = e.target.closest('[data-tap]'); if (tp) { if (cur && !cur.locked) { tp.classList.toggle('on'); sfx('tap'); } return; }
   if (e.target.closest('#tapDone')) return tapDone();
-  const s = e.target.closest('[data-say]'); if (s) return say(s.dataset.sayl ? [[s.dataset.say, s.dataset.sayl]] : s.dataset.say);
+  const s = e.target.closest('[data-say]'); if (s) return say(s.dataset.sayl ? [[s.dataset.say, s.dataset.sayl]] : s.dataset.say, false, true);
+  if (e.target.closest('[data-mute]')) return toggleMute();
   const gw = e.target.closest('[data-grown]'); if (gw) { grownBack = document.querySelector('.screen.on').id; renderGrown(); return show('grown'); }
 });
-$('#sayBtn').onclick = () => cur && say(cur.q.say || cur.q.text);
-$('#homeBtn').onclick = () => { stopSpeech(); renderMenu(); show('menu'); };
+$('#sayBtn').onclick = () => cur && say(cur.q.say || cur.q.text, false, true);
+$('#homeBtn').onclick = () => { stopSpeech(); stopRace(); renderMenu(); show('menu'); };
 $('#toClasses').onclick = () => { renderHome(); show('home'); };
 $('#rewardHome').onclick = () => { renderMenu(); show('menu'); };
-$('#againBtn').onclick = () => startGame(cur.game.id);
-$('#grownHome').onclick = () => { if (grownBack === 'menu') renderMenu(); else renderHome(); show(grownBack === 'menu' ? 'menu' : 'home'); };
+$('#againBtn').onclick = () => startGame(cur.game.id, cur.L);
+$('#rewardNext').onclick = e => { const id = e.currentTarget.dataset.next; if (id) return startGame(id); renderMenu(); show('menu'); };
+$('#nestBack').onclick = () => { stopSpeech(); if (nestBack === 'reward' || nestBack === 'menu') { if (settings.grade) { renderMenu(); return show('menu'); } } if (nestBack === 'home' || !settings.grade) { renderHome(); return show('home'); } renderMenu(); show('menu'); };
+/* vraagvenster: ask(tekst, knop, gevaarlijk, uiltje) geeft true of false terug; tell(tekst) toont enkel een bericht */
+function ask(text, yes = 'Ja', danger = false, pid = null, noBtn = true) {
+  return new Promise(res => {
+    const d = $('#dlg'), y = $('#dlgYes'), n = $('#dlgNo');
+    $('#dlgTx').textContent = text; $('#dlgImg').innerHTML = pid ? owlSVG(pid, stageOf(loadP(pid).feathers), 'card') : '';
+    y.textContent = yes; y.classList.toggle('danger', danger); n.hidden = !noBtn; d.hidden = false; y.focus();
+    const done = v => { d.hidden = true; y.onclick = n.onclick = d.onclick = null; document.removeEventListener('keydown', key); res(v); };
+    const key = e => { if (e.key === 'Escape') done(false); };
+    y.onclick = () => done(true); n.onclick = () => done(false); d.onclick = e => { if (e.target === d) done(false); };
+    document.addEventListener('keydown', key);
+  });
+}
+const tell = text => ask(text, 'OK', false, null, false);
+$('#makeClass').onclick = async () => {
+  const free = freeSyms(), gid = $('#classGrade').value;
+  if (!free.length) return tell('Alle 32 prentjes zijn al in gebruik. Verwijder eerst uiltjes die niet meer nodig zijn.');
+  const n = Math.max(1, Math.min(+$('#classN').value || 0, free.length));
+  if (!await ask(`${n} nieuwe uiltjes maken voor ${deHet(GR(gid))} ${GR(gid).name}?`, 'Ja, maak ze')) return;
+  for (let i = 0; i < n; i++) { const id = newId() + 'k' + i; profiles.push({ id, col: OWLS[profiles.length % OWLS.length].id, sym: free[i][0] });
+    store.set('p_' + id, Object.assign(blankP(), { id, grade: gid, levels: {} })); }
+  store.set('profiles', profiles); renderProfAdmin(); tell(`${n} uiltjes gemaakt. Druk nu de kaartjes af en schrijf er de namen op.`);
+};
+$('#printCards').onclick = () => {
+  $('#printSheet').innerHTML = profiles.map(p => { const q = loadP(p.id);
+    return `<div class="pcard">${owlSVG(p.id, stageOf(q.feathers), 'card')}<b>${owlName(p.id)}</b><div class="ln">Naam:</div></div>`; }).join('');
+  try { window.print(); } catch (e) { tell('Afdrukken lukt hier niet. Open Uilenschool in een gewone browser of in de app.'); }
+};
+$('#clearAll').onclick = async () => {
+  if (!await ask('Alle uiltjes en al hun voortgang wissen? Dit kan niet ongedaan gemaakt worden.', 'Ja, alles wissen', true)) return;
+  profiles.forEach(p => { try { localStorage.removeItem('uil_p_' + p.id); } catch (x) {} });
+  profiles = [{ id: 'oranje' }]; store.set('profiles', profiles); store.set('p_oranje', blankP()); P = null; selectProfile('oranje'); grownBack = 'who'; renderProfAdmin();
+};
+$('#previewJourney').onclick = () => { if (!P) return; const g0 = GR(settings.grade) || GRADES[0], i = GRADES.indexOf(g0), nx = GRADES[Math.min(i + 1, GRADES.length - 1)]; journeyTo(nx, true, nx === g0 ? GRADES[i - 1] : g0); };
+$('#nestSay').onclick = () => say(nestSpeech(), false, true);
+$('#switchOwl').onclick = () => { stopSpeech(); whoMode = 'list'; renderWho(); show('who'); say('Wie speelt er? Tik op jouw uil.'); };
+$('#progProf').onchange = () => { $('#progGrade').dataset.touched = ''; delete $('#progGrade').dataset.touched; renderProfAdmin(); };
+$('#progGrade').onchange = () => { $('#progGrade').dataset.touched = '1'; renderProg(); };
+$('#grownHome').onclick = () => { const b = P ? grownBack : 'who';
+  if (b === 'menu' && settings.grade) { renderMenu(); return show('menu'); }
+  if (b === 'nest') { renderNest(); return show('nest'); }
+  if (b === 'home') { renderHome(); return show('home'); }
+  whoMode = 'list'; renderWho(); show('who'); };
 $('#goalGrade').onchange = renderGoals;
 $('#vary').onchange = e => { settings.vary = e.target.checked; save(); };
+$('#race').onchange = e => { settings.race = e.target.checked; save(); };
 $('#tKoala').onchange = e => { settings.tests.koala = e.target.checked; save(); renderGoals(); };
 $('#tToeter').onchange = e => { settings.tests.toeter = e.target.checked; save(); renderGoals(); };
 $('#langList').onchange = e => { const c = e.target.closest('[data-lang]'); if (!c) return; settings.langs[c.dataset.lang] = c.checked; save(); renderGoals(); };
 $('#rate').oninput = e => { settings.rate = +e.target.value; save(); };
 $('#voice').onchange = e => { settings.voiceURI = e.target.value; save(); };
 $('#sfx').onchange = e => { settings.sfx = e.target.checked; save(); };
-$('#testVoice').onclick = () => say('Hallo! Ik ben de uil van de Uilenschool. Zullen we samen spelen?');
-$('#resetStars').onclick = () => { if (confirm('Alle sterren op dit toestel wissen?')) { best = {}; store.set('best', best); } };
+$('#muteAll').onchange = e => { if (!!settings.mute !== e.target.checked) toggleMute(); };
+$('#testVoice').onclick = () => say('Hallo! Ik ben de uil van de Uilenschool. Zullen we samen spelen?', false, true);
 
-renderHome();
-if (settings.grade && GR(settings.grade)) { renderMenu(); show('menu'); }
-window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble };
+renderWho(); updateMute();
+window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble, owlSVG, badgeState, today, STAGES, NEST, getP: () => P, STICKERS, journeyTo, trophyTarget };
 </script>
 <script>
 // Offline-ondersteuning als web-app (niet nodig in de Android/iPhone-app zelf).

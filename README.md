@@ -6,6 +6,15 @@ Educatieve game voor de **kleuterschool (1ste–3de kleuterklas)** en de **lager
 - Elk spel: 5 vragen, alles wordt **voorgelezen**, 1–3 sterren, drie niveaus (⭐ begin / ⭐⭐ einde schooljaar / ⭐⭐⭐ uitdaging).
 - **Afwisselende spelvormen**: bij elke nieuwe reeks een andere vorm (kiezen, ballonnen, juist of fout, zelf intypen, zelf aantikken).
 - **Optionele oefentesten in de 3de kleuterklas**: luisteren in KOALA-stijl en taal- en rekenvoorwaarden in TOETER-stijl (geen officiële testitems, aan/uit te zetten).
+- **Uiltjes per kind** (kleur + prentje, tot 32 per toestel, geen namen): elk kind heeft eigen sterren, klas en niveau. **Klasmodus**: een uiltje voor elke leerling in één keer, kaartjes afdrukken om de namen op te schrijven, alles wissen voor een nieuw schooljaar.
+- **Veertjes en uilennest**: elke ster is een veertje; de uil groeit van ei tot meesteruil en het nest krijgt spulletjes.
+- **Avonturenpad**: de spelletjes van een klas als haltes op een pad (of de gewone tegels per domein).
+- **Badges per leerdomein**: Ontdekker (alles gespeeld) en Kampioen (alles 3 sterren op niveau ⭐⭐/⭐⭐⭐).
+- **Nog eens oefenen**: een spel met 1 ster komt na twee dagen terug, met extra veertjes.
+- **Tijdrace en combo's (4de–6de leerjaar)**: een klokje en een eigen record per spel, extra veertjes voor een nieuw record en voor 3+ juist op rij. Nooit vergelijken met anderen; uit te zetten.
+- **Uitdaging**: 3 sterren op niveau ⭐⭐⭐ geeft 💎 en 2 extra veertjes.
+- **Naar de volgende klas**: wie een klas op de drie niveaus uitspeelt, ziet zijn uiltje naar de volgende klas wandelen en groter worden (+10 veertjes).
+- **Verrassingen**: telkens een ander uilendansje en af en toe een sticker voor het stickerboek (24 stickers).
 - Volledig **offline**: één HTML-bestand, geen externe bibliotheken, geen tracking.
 
 Eén spel, vier manieren om het te gebruiken. Ze delen allemaal dezelfde map `www/`.
