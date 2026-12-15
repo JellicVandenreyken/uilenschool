@@ -2516,7 +2516,33 @@ function formsFor(game, g, L) {
 const tfPlural = x => { const w = x.split(' ').find(v => !/e$/.test(v)) || x; return /'s$/.test(w) || (/en$/.test(w) && !/^(kussen|deken|keuken|teken|wagen|molen|oven|regen|ijzeren)$/.test(w)); };
 const TF_RULES = [
   [/Waar is het ((?:[^?]* )?(?:uur|half|kwart)(?: [^?]*)?)\?$/, 'Is het hier $1?'],
+  [/Waar zijn (?:de )?([^?]+)\?$/, 'Zijn dit $1?'],
   [/Waar is (?:de|het) ([^?]+)\?$/, 'Is dit een $1?'],
+  [/Hoeveel ([^?]+) zie je\?$/, 'Zie je zoveel $1?'],
+  [/Hoeveel zijn het er nu\?$/, 'Zijn het er nu zoveel?'],
+  [/Hoeveel blijven er over\?$/, 'Blijven er zoveel over?'],
+  [/^(\S+) is (\S+) en hoeveel\?$/, '$1 is $2 en ... Past dit getal?'],
+  [/Welk getal hoort op de plaats van het vraagteken\?$/, 'Hoort dit getal op de plaats van het vraagteken?'],
+  [/Hoe laat is het over ([^?]+)\?$/, 'Is het zo laat over $1?'],
+  [/Hoe laat is het\?$/, 'Is het zo laat?'],
+  [/Welke digitale klok toont dezelfde tijd\?$/, 'Toont deze digitale klok dezelfde tijd?'],
+  [/Hoeveel hoeken heeft deze figuur\?$/, 'Heeft deze figuur zoveel hoeken?'],
+  [/Welke (dag|maand) komt (.*?)(na|vóór) ([^?]+)\?$/, 'Komt deze $1 $2$3 $4?'],
+  [/Wat betekent deze zin in het Nederlands\?$/, 'Is dit de juiste vertaling?'],
+  [/Welk woord hoort er niet bij\?$/, 'Hoort dit woord er niet bij?'],
+  [/Welk woord betekent hetzelfde als ([^?]+)\?$/, 'Betekent dit woord hetzelfde als $1?'],
+  [/Welke zin is juist geschreven\?$/, 'Is deze zin juist geschreven?'],
+  [/Welke titel past het best bij de tekst\?$/, 'Past deze titel het best bij de tekst?'],
+  [/Welke breuk is gelijk aan ([^?]+)\?$/, 'Is deze breuk gelijk aan $1?'],
+  [/Welk kommagetal is gelijk aan ([^?]+)\?$/, 'Is dit kommagetal gelijk aan $1?'],
+  [/Welke komt er nu\?$/, 'Komt deze er nu?'],
+  [/Welke prent hoort bij deze groep\?$/, 'Hoort deze prent bij deze groep?'],
+  [/Welke rij is precies hetzelfde als de bovenste\?$/, 'Is deze rij precies hetzelfde als de bovenste?'],
+  [/Welke prent heb je NIET gehoord\?$/, 'Is dit de prent die je NIET gehoord hebt?'],
+  [/Welke prent heb je gehoord\?$/, 'Heb je deze prent gehoord?'],
+  [/Hoe zeg je dit in het (\S+)\?$/, 'Zeg je het zo in het $1?'],
+  [/Luister naar de vraag en kies het beste antwoord\.$/, 'Luister naar de vraag. Is dit het beste antwoord?'],
+  [/Kies het beste antwoord op de vraag\.$/, 'Is dit het beste antwoord op de vraag?'],
   [/Waar zie je ([^?]+)\?$/, 'Zie je hier $1?'],
   [/Luister en tik op de juiste figuur\.$/, 'Luister. Is dit de juiste figuur?'],
   [/Tik op (de|het) ([^.?]+)\.$/, (m, a, x) => `${tfPlural(x) ? 'Zijn' : 'Is'} dit ${a} ${x}?`],
@@ -2545,14 +2571,20 @@ function tfRewrite(t) {
 }
 function tfText(t) {
   const r = tfRewrite(t); if (r) return r;
-  return t + (/…/.test(t) && !/\?\s*$/.test(t) ? ' Past dit op de open plaats?' : ' Is dit het juiste antwoord?');
+  return t + (/…/.test(t) && !/\?\s*$/.test(t) ? ' Past dit op de open plaats?' : ' Klopt dit?');
 }
 function tfSay(q, text2) {
   if (q.say === undefined || q.say === q.text) return text2;
   if (typeof q.say === 'string') return tfText(q.say);
   const arr = q.say.map(x => x.slice()); const i = arr.findIndex(x => (!x[1] || /^nl/.test(x[1])) && tfRewrite(x[0]));
-  if (i >= 0) { arr[i][0] = tfRewrite(arr[i][0]); return arr; }
-  return [...arr, [/…/.test(q.text) ? 'Past dit op de open plaats?' : 'Is dit het juiste antwoord?']];
+  if (i >= 0) {
+    /* eerst de inleiding en het woord of de zin in de andere taal, pas daarna de ja/nee-vraag */
+    const r = tfRewrite(arr[i][0]), m = r.match(/^(.*?[.!])?\s*([^.!]*\?)$/), lead = m && m[1] ? m[1].trim() : '', ask = m ? m[2].trim() : r;
+    const rest = arr.slice(i + 1);
+    if (!rest.length || !/\?$/.test(r)) { arr[i][0] = r; return arr; }
+    return [...arr.slice(0, i), ...(lead ? [[lead]] : []), ...rest, [ask]];
+  }
+  return [...arr, [/…/.test(q.text) ? 'Past dit op de open plaats?' : 'Klopt dit?']];
 }
 function transformQ(q, form, g) {
   if (form === 'juistfout' && !q.seq && !q.noTF) {
