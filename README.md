@@ -13,6 +13,7 @@ Educatieve game voor de **kleuterschool (1ste–3de kleuterklas)** en de **lager
 - **Nog eens oefenen**: een spel met 1 ster komt na twee dagen terug, met extra veertjes.
 - **Tijdrace en combo's (4de–6de leerjaar)**: een klokje en een eigen record per spel, extra veertjes voor een nieuw record en voor 3+ juist op rij. Nooit vergelijken met anderen; uit te zetten.
 - **Uitdaging**: 3 sterren op niveau ⭐⭐⭐ geeft 💎 en 2 extra veertjes.
+- **Naar de volgende klas**: wie een klas op de drie niveaus uitspeelt, ziet zijn uiltje naar de volgende klas wandelen en groter worden (+10 veertjes).
 - **Verrassingen**: telkens een ander uilendansje en af en toe een sticker voor het stickerboek (24 stickers).
 - Volledig **offline**: één HTML-bestand, geen externe bibliotheken, geen tracking.
 
