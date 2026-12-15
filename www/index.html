@@ -312,8 +312,9 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <div id="rewardExtra"></div>
   <div class="btnrow">
     <button class="bigbtn" id="againBtn">🔁 Nog eens</button>
-    <button class="bigbtn alt" id="rewardHome">🏠 Andere spelletjes</button>
+    <button class="bigbtn alt" id="rewardNext"></button>
     <button class="bigbtn alt" data-nest>🪺 Mijn nest</button>
+    <button class="round" id="rewardHome" aria-label="Naar het menu" title="Naar het menu" style="align-self:center">🏠</button>
     <button class="round mutebtn" data-mute aria-label="Geluid uit" style="align-self:center"></button>
   </div>
 </section>
@@ -2361,6 +2362,10 @@ function reviewHTML(g) {
       return `<button class="tile" data-game="${x.id}" data-lvl="${r.L}"><span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="small">niveau ${'⭐'.repeat(r.L)}</span></button>`; }).join('') + '</div></div>';
 }
 
+/* avonturenpad: volgorde van de haltes, en de halte na een spel */
+const padList = gid => { const all = []; AREAS.forEach(a => all.push(...gamesFor(gid).filter(x => x.area === a.id))); return all; };
+function nextOnPad(game, gid) { const l = padList(gid), i = l.findIndex(x => x.id === game.id); return i >= 0 && i < l.length - 1 ? l[i + 1] : null; }
+
 /* avonturenpad */
 function padHTML(g, L, list) {
   const H = 156, xs = [24, 50, 76, 50], n = list.length + 1;
@@ -2447,8 +2452,7 @@ function renderMenu() {
     `<button class="lvbtn ${v[0] === view ? 'on' : ''}" data-view="${v[0]}" aria-label="${v[2]}" title="${v[2]}">${v[1]}</button>`).join('');
   $('#menuOwl').innerHTML = myOwl();
   if (view === 'pad') {
-    const all = []; AREAS.forEach(a => all.push(...gamesFor(g.id).filter(x => x.area === a.id)));
-    $('#groups').innerHTML = reviewHTML(g) + padHTML(g, L, all);
+    $('#groups').innerHTML = reviewHTML(g) + padHTML(g, L, padList(g.id));
     return;
   }
   $('#groups').innerHTML = reviewHTML(g) + AREAS.map(a => {
@@ -2633,6 +2637,10 @@ function finish() {
   items.forEach(x => news.push(`<div class="newscard"><span class="emo">${x[1]}</span><span>Nieuw in je nest</span></div>`));
   badges.forEach(b => news.push(`<div class="newscard">${badgeHTML(cur.g.id, b[0], b[1])}</div>`));
   $('#rewardExtra').innerHTML = ex + (news.length ? `<div class="news">${news.join('')}</div>` : '');
+  const nx = nextOnPad(cur.game, cur.g.id), nb = $('#rewardNext');
+  nb.dataset.next = nx ? nx.id : '';
+  nb.innerHTML = nx ? `▶️ ${nx.ico} ${nx.name}` : '🏁 Terug naar het pad';
+  nb.setAttribute('aria-label', nx ? 'Volgend spelletje: ' + nx.name : 'Terug naar het pad');
   show('reward'); sfx('win');
   let sp = `Goed gedaan! Je hebt ${N[s]} ${s === 1 ? 'ster' : 'sterren'} en ${veer(s + bonus)}.`;
   if (bonus - xb) sp += ' Extra veertjes, omdat je nog eens oefende!';
@@ -2737,6 +2745,7 @@ $('#homeBtn').onclick = () => { stopSpeech(); stopRace(); renderMenu(); show('me
 $('#toClasses').onclick = () => { renderHome(); show('home'); };
 $('#rewardHome').onclick = () => { renderMenu(); show('menu'); };
 $('#againBtn').onclick = () => startGame(cur.game.id, cur.L);
+$('#rewardNext').onclick = e => { const id = e.currentTarget.dataset.next; if (id) return startGame(id); renderMenu(); show('menu'); };
 $('#nestBack').onclick = () => { stopSpeech(); if (nestBack === 'reward' || nestBack === 'menu') { if (settings.grade) { renderMenu(); return show('menu'); } } if (nestBack === 'home' || !settings.grade) { renderHome(); return show('home'); } renderMenu(); show('menu'); };
 $('#nestSay').onclick = () => say(nestSpeech(), false, true);
 $('#switchOwl').onclick = () => { stopSpeech(); whoMode = 'list'; renderWho(); show('who'); say('Wie speelt er? Tik op jouw uil.'); };
