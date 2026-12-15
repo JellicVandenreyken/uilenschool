@@ -181,6 +181,13 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 .owls.many .owlcard .nm{font-size:14px;max-width:100%;overflow-wrap:anywhere;hyphens:auto;line-height:1.1;text-align:center}.owls.many .owlcard .sub{font-size:13px}
 .owls.many .owlcard.add{min-height:120px}.owls.many .owlcard.add .plus{font-size:40px}
 #printSheet{display:none}
+/* eigen vraagvenster (de pop-ups van de browser worden in sommige vensters geblokkeerd) */
+.dlg{position:fixed;inset:0;z-index:80;background:rgba(58,46,40,.45);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlgbox{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:20px 18px 10px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:pop .3s}
+.dlgimg .owlsvg{width:110px;height:110px;margin:0 auto}
+.dlgtx{font-size:19px;margin:8px 0 6px}
+.dlgbox .bigbtn.danger{background:#e5533d;box-shadow:0 6px 0 #a83524;color:#fff}
 @media print{body>*:not(#printSheet){display:none!important}#printSheet{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px}
   .pcard{border:2px dashed #999;border-radius:14px;padding:10px;text-align:center;break-inside:avoid}.pcard .owlsvg{width:110px;height:110px;margin:0 auto}
   .pcard .ln{margin-top:14px;border-bottom:1.5px solid #555;height:22px;text-align:left;font-size:12px;color:#555}}
@@ -441,6 +448,10 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <h3>Privacy</h3>
   <p class="small">Alles draait lokaal. Er wordt niets naar het internet gestuurd; de uiltjes, sterren, veertjes, badges en instellingen worden enkel op dit toestel bewaard. Let op: in Safari op iPhone of iPad kan de browser die gegevens wissen als de website een week niet gebruikt wordt. Zet Uilenschool daarom op het beginscherm of gebruik de app.</p>
 </section>
+<div id="dlg" class="dlg" hidden><div class="dlgbox" role="dialog" aria-modal="true" aria-labelledby="dlgTx">
+  <div class="dlgimg" id="dlgImg"></div><p class="dlgtx" id="dlgTx"></p>
+  <div class="btnrow"><button class="bigbtn alt" id="dlgNo">Annuleren</button><button class="bigbtn" id="dlgYes">Ja</button></div>
+</div></div>
 <div id="printSheet"></div>
 
 <script>
@@ -2977,12 +2988,14 @@ document.addEventListener('click', e => {
     const left = pl.filter(x => !run.includes(x.id)).length;
     return say(`Nog ${left === 1 ? 'één halte' : nw(left) + ' haltes'} tot de beker.`, false, true); }
   const vw = e.target.closest('[data-view]'); if (vw) { P.view = vw.dataset.view; saveP(); return renderMenu(); }
-  const rs = e.target.closest('[data-reset]'); if (rs) { if (confirm('Alle sterren, veertjes en badges van de ' + owlSpeak(rs.dataset.reset) + ' wissen?')) {
-      const q = loadP(rs.dataset.reset), fresh = Object.assign(blankP(), { id: q.id, grade: q.grade, levels: q.levels }); store.set('p_' + q.id, fresh);
-      if (P && P.id === q.id) selectProfile(q.id); renderProfAdmin(); } return; }
-  const dl = e.target.closest('[data-del]'); if (dl) { const id = dl.dataset.del; if (profiles.length > 1 && confirm('De ' + owlSpeak(id) + ' en al zijn voortgang verwijderen?')) {
+  const rs = e.target.closest('[data-reset]'); if (rs) { const id = rs.dataset.reset;
+    ask('Alle sterren, veertjes en badges van de ' + owlSpeak(id) + ' wissen?', 'Ja, wissen', true, id).then(ok => { if (!ok) return;
+      const q = loadP(id), fresh = Object.assign(blankP(), { id: q.id, grade: q.grade, levels: q.levels }); store.set('p_' + q.id, fresh);
+      if (P && P.id === q.id) selectProfile(q.id); renderProfAdmin(); }); return; }
+  const dl = e.target.closest('[data-del]'); if (dl) { const id = dl.dataset.del; if (profiles.length < 2) return;
+    ask('De ' + owlSpeak(id) + ' en al zijn voortgang verwijderen?', 'Ja, verwijderen', true, id).then(ok => { if (!ok) return;
       profiles = profiles.filter(p => p.id !== id); store.set('profiles', profiles); try { localStorage.removeItem('uil_p_' + id); } catch (x) {}
-      if (P && P.id === id) { P = null; selectProfile(profiles[0].id); grownBack = 'who'; } renderProfAdmin(); } return; }
+      if (P && P.id === id) { P = null; selectProfile(profiles[0].id); grownBack = 'who'; } renderProfAdmin(); }); return; }
   const t = e.target.closest('[data-game]'); if (t) return startGame(t.dataset.game, t.dataset.lvl ? +t.dataset.lvl : undefined);
   const lv = e.target.closest('[data-level]'); if (lv) { settings.levels[settings.grade] = +lv.dataset.level; save(); return renderMenu(); }
   const o = e.target.closest('.opt'); if (o) return answer(+o.dataset.i, o);
@@ -3000,22 +3013,35 @@ $('#rewardHome').onclick = () => { renderMenu(); show('menu'); };
 $('#againBtn').onclick = () => startGame(cur.game.id, cur.L);
 $('#rewardNext').onclick = e => { const id = e.currentTarget.dataset.next; if (id) return startGame(id); renderMenu(); show('menu'); };
 $('#nestBack').onclick = () => { stopSpeech(); if (nestBack === 'reward' || nestBack === 'menu') { if (settings.grade) { renderMenu(); return show('menu'); } } if (nestBack === 'home' || !settings.grade) { renderHome(); return show('home'); } renderMenu(); show('menu'); };
-$('#makeClass').onclick = () => {
+/* vraagvenster: ask(tekst, knop, gevaarlijk, uiltje) geeft true of false terug; tell(tekst) toont enkel een bericht */
+function ask(text, yes = 'Ja', danger = false, pid = null, noBtn = true) {
+  return new Promise(res => {
+    const d = $('#dlg'), y = $('#dlgYes'), n = $('#dlgNo');
+    $('#dlgTx').textContent = text; $('#dlgImg').innerHTML = pid ? owlSVG(pid, stageOf(loadP(pid).feathers), 'card') : '';
+    y.textContent = yes; y.classList.toggle('danger', danger); n.hidden = !noBtn; d.hidden = false; y.focus();
+    const done = v => { d.hidden = true; y.onclick = n.onclick = d.onclick = null; document.removeEventListener('keydown', key); res(v); };
+    const key = e => { if (e.key === 'Escape') done(false); };
+    y.onclick = () => done(true); n.onclick = () => done(false); d.onclick = e => { if (e.target === d) done(false); };
+    document.addEventListener('keydown', key);
+  });
+}
+const tell = text => ask(text, 'OK', false, null, false);
+$('#makeClass').onclick = async () => {
   const free = freeSyms(), gid = $('#classGrade').value;
-  if (!free.length) return alert('Alle 32 prentjes zijn al in gebruik.');
+  if (!free.length) return tell('Alle 32 prentjes zijn al in gebruik. Verwijder eerst uiltjes die niet meer nodig zijn.');
   const n = Math.max(1, Math.min(+$('#classN').value || 0, free.length));
-  if (!confirm(`${n} nieuwe uiltjes maken voor ${deHet(GR(gid))} ${GR(gid).name}?`)) return;
+  if (!await ask(`${n} nieuwe uiltjes maken voor ${deHet(GR(gid))} ${GR(gid).name}?`, 'Ja, maak ze')) return;
   for (let i = 0; i < n; i++) { const id = newId() + 'k' + i; profiles.push({ id, col: OWLS[profiles.length % OWLS.length].id, sym: free[i][0] });
     store.set('p_' + id, Object.assign(blankP(), { id, grade: gid, levels: {} })); }
-  store.set('profiles', profiles); renderProfAdmin(); alert(`${n} uiltjes gemaakt. Druk nu de kaartjes af en schrijf er de namen op.`);
+  store.set('profiles', profiles); renderProfAdmin(); tell(`${n} uiltjes gemaakt. Druk nu de kaartjes af en schrijf er de namen op.`);
 };
 $('#printCards').onclick = () => {
   $('#printSheet').innerHTML = profiles.map(p => { const q = loadP(p.id);
     return `<div class="pcard">${owlSVG(p.id, stageOf(q.feathers), 'card')}<b>${owlName(p.id)}</b><div class="ln">Naam:</div></div>`; }).join('');
-  try { window.print(); } catch (e) { alert('Afdrukken lukt hier niet. Open Uilenschool in een gewone browser of in de app.'); }
+  try { window.print(); } catch (e) { tell('Afdrukken lukt hier niet. Open Uilenschool in een gewone browser of in de app.'); }
 };
-$('#clearAll').onclick = () => {
-  if (!confirm('Alle uiltjes en al hun voortgang wissen? Dit kan niet ongedaan gemaakt worden.')) return;
+$('#clearAll').onclick = async () => {
+  if (!await ask('Alle uiltjes en al hun voortgang wissen? Dit kan niet ongedaan gemaakt worden.', 'Ja, alles wissen', true)) return;
   profiles.forEach(p => { try { localStorage.removeItem('uil_p_' + p.id); } catch (x) {} });
   profiles = [{ id: 'oranje' }]; store.set('profiles', profiles); store.set('p_oranje', blankP()); P = null; selectProfile('oranje'); grownBack = 'who'; renderProfAdmin();
 };
