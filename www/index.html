@@ -1490,8 +1490,10 @@ G('waar', 'ruimte', '📦', 'Waar is de bal?', 'Ruimte', {
   K3: ['Op, onder, naast (niveau 1), ook boven en voor (niveau 2).', { set: ['op', 'onder', 'naast'] }, { set: ['op', 'onder', 'naast', 'boven', 'voor'], k: 4 }]
 }, p => {
   const set = p.k ? sample(p.set, p.k) : p.set, t = pick(set);
-  const [obj, nm] = pick([[null, 'de bal'], ['🧸', 'de beer'], ['🐱', 'de poes'], ['🍎', 'de appel'], ['🐶', 'de hond'], ['📚', 'de boeken']]);
-  return { text: `Tik op ${nm} ${t} de tafel.`, stage: '', cols: set.length === 4 ? 4 : set.length, options: shuffle(set).map(x => ({ html: scene(x, obj), correct: x === t })) };
+  const [obj, nm, vb] = pick([[null, 'de bal', 'Ligt'], ['🧸', 'de beer', 'Zit'], ['🐱', 'de poes', 'Zit'], ['🍎', 'de appel', 'Ligt'], ['🐶', 'de hond', 'Zit'], ['📚', 'de boeken', 'Liggen']]);
+  /* juist/fout: natuurlijke ja/nee-vraag met het passende werkwoord */
+  const tf = `${t === 'boven' ? (vb === 'Liggen' ? 'Zijn' : 'Is') : vb} ${nm} hier ${t} de tafel?`;
+  return { text: `Tik op ${nm} ${t} de tafel.`, tf, stage: '', cols: set.length === 4 ? 4 : set.length, options: shuffle(set).map(x => ({ html: scene(x, obj), correct: x === t })) };
 });
 
 G('patronen', 'ruimte', '🧩', 'Patronen', 'Patronen', {
@@ -2558,8 +2560,8 @@ function transformQ(q, form, g) {
     /* zinsdelen: de zin bovenaan tonen, één zinsdeel beoordelen */
     if (q.cols === 'flex') q = Object.assign({}, q, { stage: `<div class="sentence">${q.options.map(o => o.html.replace(/<[^>]+>/g, '')).join(' ').replace(' .', '.')}</div>` });
     const lab = (e, w) => `<span class="emo">${e}</span>${g.read >= 2 ? `<span class="txt">&nbsp;${w}</span>` : ''}`;
-    const text2 = tfText(q.text);
-    return Object.assign({}, q, { form, text: text2, say: tfSay(q, text2),
+    const text2 = q.tf || tfText(q.text);
+    return Object.assign({}, q, { form, text: text2, say: q.tf || tfSay(q, text2),
       stage: (q.stage || '') + `<div class="cand">${cand.html}</div>`, cols: 2, tx: 0,
       options: [{ html: lab('✅', 'Ja, juist'), correct: !!cand.correct }, { html: lab('❌', 'Nee, fout'), correct: !cand.correct }] });
   }
