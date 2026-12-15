@@ -239,6 +239,9 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 @keyframes flap{25%{transform:scale(1.12,.9)}75%{transform:scale(.92,1.1)}}
 .stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:6px 0 10px}
 .stickers span{aspect-ratio:1;display:grid;place-items:center;font-size:40px;background:var(--paper);border:3px solid var(--line);border-radius:18px}
+.mutebtn{width:52px;height:52px;font-size:26px}
+.mutebtn.off{background:#ffe2d6;border-color:var(--orange);box-shadow:0 4px 0 #c8553a}
+.hero .mutebtn{margin-left:auto;align-self:flex-start}
 .stickers span.no{font-size:24px;color:#d8c7a8;border-style:dashed}
 @media (max-width:560px){.menuhead h1{flex:1;min-width:0}.menuhead .mebtn{order:2}.menuhead .lv{order:3;width:auto;margin-left:0}.menuhead .viewsw{margin-left:auto}}
 </style>
@@ -249,13 +252,14 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <div class="hero">
     <div class="owl">🦉</div>
     <div><h1>Uilenschool</h1><p>Wie speelt er? Tik op jouw uil.</p></div>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit"></button>
   </div>
   <div class="owls" id="owlList"></div>
   <div class="foot"><button class="linkbtn" data-grown>Voor juf, meester en ouders ⚙️</button></div>
 </section>
 
 <section id="nest" class="screen">
-  <div class="bar"><button class="round" id="nestBack" aria-label="Terug">↩️</button><h2 id="nestTitle" style="margin:0 8px;flex:1"></h2><button class="round say" id="nestSay" aria-label="Nog eens horen">🔊</button></div>
+  <div class="bar"><button class="round" id="nestBack" aria-label="Terug">↩️</button><h2 id="nestTitle" style="margin:0 8px;flex:1"></h2><button class="round mutebtn" data-mute aria-label="Geluid uit"></button><button class="round say" id="nestSay" aria-label="Nog eens horen">🔊</button></div>
   <div id="nestScene"></div>
   <div class="nestinfo" id="nestInfo"></div>
   <div class="group"><h2>🏅 Mijn badges</h2></div>
@@ -269,6 +273,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <div class="hero">
     <button class="owlbtn mebtn2" data-nest aria-label="Mijn nest" id="homeOwl"></button>
     <div><h1>Uilenschool</h1><p>Kies je klas</p></div>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit"></button>
   </div>
   <div id="classList"></div>
   <div class="foot"><button class="linkbtn" data-grown>Voor juf, meester en ouders ⚙️</button></div>
@@ -280,6 +285,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
     <h1 id="menuTitle"></h1>
     <div class="lv" id="lvSwitch"></div>
     <div class="lv viewsw" id="viewSw"></div>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit"></button>
     <button class="round mebtn" data-nest id="menuOwl" aria-label="Mijn nest"></button>
   </div>
   <div id="groups"></div>
@@ -290,6 +296,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <div class="bar">
     <button class="round" id="homeBtn" aria-label="Terug naar de spelletjes">🏠</button>
     <div class="dots" id="dots"></div>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit"></button>
     <button class="round say" id="sayBtn" aria-label="Nog eens horen">🔊</button>
   </div>
   <div class="chips"><div class="formchip" id="formChip"></div><div class="formchip race" id="raceChip"></div><div class="formchip combo" id="comboChip"></div></div>
@@ -307,6 +314,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
     <button class="bigbtn" id="againBtn">🔁 Nog eens</button>
     <button class="bigbtn alt" id="rewardHome">🏠 Andere spelletjes</button>
     <button class="bigbtn alt" data-nest>🪺 Mijn nest</button>
+    <button class="round mutebtn" data-mute aria-label="Geluid uit" style="align-self:center"></button>
   </div>
 </section>
 
@@ -320,6 +328,8 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
     <label for="rate">Spreektempo</label>
     <input id="rate" type="range" min="0.6" max="1.2" step="0.05">
     <label><input type="checkbox" id="sfx"> Geluidjes bij goed/fout</label>
+    <label><input type="checkbox" id="muteAll"> Alle geluid uit (ook het voorlezen)</label>
+    <p class="small" style="margin:2px 0 0">Kinderen kunnen het geluid ook zelf uit- en weer aanzetten met de knop 🔈/🔇 bovenaan. Staat het uit, dan wordt er niets vanzelf voorgelezen; de gele knop 🔊 en het aantikken van een prent lezen wel nog voor. Bij luisteroefeningen is dat nodig.</p>
     <p><button class="linkbtn" id="testVoice">🔊 Test de stem</button></p>
     <p class="small">Het niveau kies je bovenaan in het spelmenu van elke klas: ⭐ = begin van het schooljaar, ⭐⭐ = einde van het schooljaar, ⭐⭐⭐ = uitdaging (in de hoogste klas van een spel een extra moeilijke versie, anders een opstap naar de volgende klas).</p>
   </div>
@@ -411,6 +421,16 @@ const settings = Object.assign({ grade: null, levels: {}, rate: 0.9, voiceURI: '
 settings.langs = Object.assign({ fr: true, en: true, de: true }, settings.langs || {});
 settings.tests = Object.assign({ koala: true, toeter: true }, settings.tests || {});
 if (settings.vary === undefined) settings.vary = true;
+if (settings.mute === undefined) settings.mute = false;
+function updateMute() {
+  document.querySelectorAll('[data-mute]').forEach(b => { b.textContent = settings.mute ? '🔇' : '🔈'; b.classList.toggle('off', !!settings.mute);
+    b.setAttribute('aria-label', settings.mute ? 'Geluid aan' : 'Geluid uit'); b.title = settings.mute ? 'Geluid aanzetten' : 'Geluid uitzetten'; });
+  const c = document.getElementById('muteAll'); if (c) c.checked = !!settings.mute;
+}
+function toggleMute() {
+  settings.mute = !settings.mute; save(); updateMute();
+  if (settings.mute) stopSpeech(); else say('Het geluid staat weer aan.');
+}
 let best = store.get('best', {});
 
 /* ---------- voorlezen ---------- */
@@ -472,8 +492,8 @@ function voiceFor(lang) {
 /* stem beschikbaar? Is de stemlijst (nog) leeg, zoals op iPad vaak gebeurt, dan gaan we ervan uit dat het toestel de taal kan uitspreken. */
 const hasVoice = lang => { refreshVoices(); return !voices.length || !!voiceFor(lang); };
 /* say(tekst) of say([[tekst, taal], …]) – vreemde taal zonder stem wordt overgeslagen (het spel toont dan de tekst) */
-function say(text, queue) {
-  if (!text) return;
+function say(text, queue, force) {
+  if (!text || (settings.mute && !force)) return;
   if (Array.isArray(text)) { text.forEach((seg, i) => sayOne(seg[0], seg[1] || 'nl', queue || i > 0)); return; }
   sayOne(text, 'nl', queue);
 }
@@ -514,7 +534,7 @@ function tone(f, t0, dur, type) {
   o.connect(g).connect(actx.destination); o.start(actx.currentTime + t0); o.stop(actx.currentTime + t0 + dur + 0.05);
 }
 function sfx(kind) {
-  if (!settings.sfx) return;
+  if (!settings.sfx || settings.mute) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (kind === 'good') { tone(660, 0, .15); tone(880, .12, .25); }
@@ -2662,7 +2682,7 @@ function renderGrown() {
   $('#rate').value = settings.rate; $('#sfx').checked = settings.sfx; fillVoiceSelect(); renderLangs(); $('#voiceHelp').textContent = VOICE_HELP;
   $('#goalGrade').innerHTML = GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
   $('#goalGrade').value = settings.grade || 'K3';
-  renderGoals(); renderProfAdmin();
+  renderGoals(); renderProfAdmin(); updateMute();
 }
 function renderProfAdmin() {
   $('#profAdmin').innerHTML = profiles.map(p => { const q = loadP(p.id);
@@ -2708,16 +2728,17 @@ document.addEventListener('click', e => {
   const ky = e.target.closest('[data-key]'); if (ky) return keyPress(ky.dataset.key);
   const tp = e.target.closest('[data-tap]'); if (tp) { if (cur && !cur.locked) { tp.classList.toggle('on'); sfx('tap'); } return; }
   if (e.target.closest('#tapDone')) return tapDone();
-  const s = e.target.closest('[data-say]'); if (s) return say(s.dataset.sayl ? [[s.dataset.say, s.dataset.sayl]] : s.dataset.say);
+  const s = e.target.closest('[data-say]'); if (s) return say(s.dataset.sayl ? [[s.dataset.say, s.dataset.sayl]] : s.dataset.say, false, true);
+  if (e.target.closest('[data-mute]')) return toggleMute();
   const gw = e.target.closest('[data-grown]'); if (gw) { grownBack = document.querySelector('.screen.on').id; renderGrown(); return show('grown'); }
 });
-$('#sayBtn').onclick = () => cur && say(cur.q.say || cur.q.text);
+$('#sayBtn').onclick = () => cur && say(cur.q.say || cur.q.text, false, true);
 $('#homeBtn').onclick = () => { stopSpeech(); stopRace(); renderMenu(); show('menu'); };
 $('#toClasses').onclick = () => { renderHome(); show('home'); };
 $('#rewardHome').onclick = () => { renderMenu(); show('menu'); };
 $('#againBtn').onclick = () => startGame(cur.game.id, cur.L);
 $('#nestBack').onclick = () => { stopSpeech(); if (nestBack === 'reward' || nestBack === 'menu') { if (settings.grade) { renderMenu(); return show('menu'); } } if (nestBack === 'home' || !settings.grade) { renderHome(); return show('home'); } renderMenu(); show('menu'); };
-$('#nestSay').onclick = () => say(nestSpeech());
+$('#nestSay').onclick = () => say(nestSpeech(), false, true);
 $('#switchOwl').onclick = () => { stopSpeech(); whoMode = 'list'; renderWho(); show('who'); say('Wie speelt er? Tik op jouw uil.'); };
 $('#progProf').onchange = () => { $('#progGrade').dataset.touched = ''; delete $('#progGrade').dataset.touched; renderProfAdmin(); };
 $('#progGrade').onchange = () => { $('#progGrade').dataset.touched = '1'; renderProg(); };
@@ -2735,9 +2756,10 @@ $('#langList').onchange = e => { const c = e.target.closest('[data-lang]'); if (
 $('#rate').oninput = e => { settings.rate = +e.target.value; save(); };
 $('#voice').onchange = e => { settings.voiceURI = e.target.value; save(); };
 $('#sfx').onchange = e => { settings.sfx = e.target.checked; save(); };
-$('#testVoice').onclick = () => say('Hallo! Ik ben de uil van de Uilenschool. Zullen we samen spelen?');
+$('#muteAll').onchange = e => { if (!!settings.mute !== e.target.checked) toggleMute(); };
+$('#testVoice').onclick = () => say('Hallo! Ik ben de uil van de Uilenschool. Zullen we samen spelen?', false, true);
 
-renderWho();
+renderWho(); updateMute();
 window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble, owlSVG, badgeState, today, STAGES, NEST, getP: () => P, STICKERS };
 </script>
 <script>
