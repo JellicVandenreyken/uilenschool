@@ -175,6 +175,15 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 .owlcard{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 var(--line)}
 .owlcard:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
 .owlcard .nm{font-size:20px}.owlcard .sub{font-size:16px;color:var(--soft)}
+.owls.many{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.owls.many .owlcard{padding:8px 4px;border-radius:20px}
+.owls.many .owlsvg.card{width:78px;height:78px}
+.owls.many .owlcard .nm{font-size:14px;max-width:100%;overflow-wrap:anywhere;hyphens:auto;line-height:1.1;text-align:center}.owls.many .owlcard .sub{font-size:13px}
+.owls.many .owlcard.add{min-height:120px}.owls.many .owlcard.add .plus{font-size:40px}
+#printSheet{display:none}
+@media print{body>*:not(#printSheet){display:none!important}#printSheet{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px}
+  .pcard{border:2px dashed #999;border-radius:14px;padding:10px;text-align:center;break-inside:avoid}.pcard .owlsvg{width:110px;height:110px;margin:0 auto}
+  .pcard .ln{margin-top:14px;border-bottom:1.5px solid #555;height:22px;text-align:left;font-size:12px;color:#555}}
 .owlcard.add{border-style:dashed;justify-content:center;min-height:170px}.owlcard.add .plus{font-size:60px;line-height:1}
 .mebtn{padding:0;overflow:hidden;background:#fff0c9}
 .mebtn .owlsvg{width:56px;height:56px}
@@ -387,7 +396,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   </div>
 
   <h3>Uiltjes en voortgang</h3>
-  <p class="small">Elk kind kiest bij het opstarten een eigen gekleurd uiltje (tot zes per toestel). Er worden geen namen gevraagd. Per uiltje worden de sterren, het gekozen leerjaar en het niveau apart bewaard.</p>
+  <p class="small">Elk kind kiest bij het opstarten zijn eigen uiltje: een kleur én een prentje (tractor, ijsje, beertje, trein, …). Zo kunnen er tot 32 uiltjes op één toestel, genoeg voor een hele klas. Het uiltje zelf groeit mee; het prentje is het kenteken waaraan het kind zijn uiltje herkent. Er worden geen namen gevraagd. Per uiltje worden de sterren, het gekozen leerjaar en het niveau apart bewaard.</p>
   <p class="small"><b>Veertjes en nest.</b> Elke ster levert een veertje op. Met veertjes groeit de uil (ei → kuikentje → jonge uil → uil → wijze uil → meesteruil) en komen er spulletjes in het nest. Er is niets te koop en kinderen worden niet met elkaar vergeleken.<br>
   <b>Avonturenpad.</b> In het spelmenu staan de spelletjes als haltes op een pad; de volgende halte licht op. Met 🔲 schakel je naar de gewone tegels per domein.<br>
   <b>Badges per leerdomein.</b> <i>Ontdekker</i> (brons): elk spel van dat domein in die klas minstens één keer gespeeld. <i>Kampioen</i> (goud): elk spel 3 sterren op niveau ⭐⭐ of ⭐⭐⭐ (einde schooljaar). De domeinen volgen de tabel met minimumdoelen hieronder.<br>
@@ -395,6 +404,13 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <b>Verrassingen.</b> De uil doet telkens een ander dansje en geeft af en toe (ongeveer één reeks op vier) een sticker voor het stickerboek in het nest. Er zijn 24 stickers.<br>
   <b>Naar de volgende klas.</b> Wie het avonturenpad van een klas op de drie niveaus heeft uitgespeeld, tikt op de beker en ziet zijn uiltje naar de volgende klas wandelen. Het uiltje wordt in elke klas groter en krijgt 10 veertjes klasbonus. <button class="linkbtn" id="previewJourney">🎬 Tocht bekijken</button><br>
   <b>Nog eens oefenen.</b> Een spel met maar 1 ster komt na twee dagen terug bovenaan het menu. Wie het dan opnieuw speelt en 2 of 3 sterren haalt, krijgt 2 extra veertjes.</p>
+  <div class="panel"><b>Klasmodus</b>
+    <p class="small" style="margin:4px 0 8px">Maak in één keer een uiltje voor elke leerling: elk uiltje krijgt een eigen prentje en een kleur. Druk daarna de kaartjes af en schrijf er de naam van het kind op; zo vindt elk kind zijn uiltje terug. De namen staan alleen op papier, niet in het spel.</p>
+    <label>Aantal leerlingen <input type="number" id="classN" min="1" max="32" value="20" style="width:80px;font:inherit;padding:6px;border-radius:10px;border:2px solid var(--line)"></label>
+    <label>Klas <select id="classGrade"></select></label>
+    <div class="btnrow" style="justify-content:flex-start;margin-top:8px"><button class="bigbtn" id="makeClass">🦉 Uiltjes aanmaken</button><button class="bigbtn alt" id="printCards">🖨️ Kaartjes afdrukken</button></div>
+    <p class="small" style="margin-top:8px"><button class="linkbtn" id="clearAll">Alle uiltjes wissen (nieuw schooljaar)</button></p>
+  </div>
   <div class="panel"><label><input type="checkbox" id="race"> Tijdrace en combo's vanaf het 4de leerjaar</label>
     <p class="small" style="margin:4px 0 8px">In het 4de, 5de en 6de leerjaar loopt er een klokje mee. Een reeks zonder fouten wordt een tijd; wie zijn eigen record verbetert, krijgt een extra veertje. Er wordt nooit met andere kinderen vergeleken. Drie of meer juiste antwoorden na elkaar bij de eerste poging geven een combo-veertje. Vinkje uit: geen klokje en geen combo's.</p>
     <div id="profAdmin"></div>
@@ -425,6 +441,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <h3>Privacy</h3>
   <p class="small">Alles draait lokaal. Er wordt niets naar het internet gestuurd; de uiltjes, sterren, veertjes, badges en instellingen worden enkel op dit toestel bewaard. Let op: in Safari op iPhone of iPad kan de browser die gegevens wissen als de website een week niet gebruikt wordt. Zet Uilenschool daarom op het beginscherm of gebruik de app.</p>
 </section>
+<div id="printSheet"></div>
 
 <script>
 "use strict";
@@ -2294,8 +2311,20 @@ const OWLS = [
   { id: 'oranje', c: '#ff9f68', d: '#d9703f', n: 'oranje' }, { id: 'blauw', c: '#6aa9f0', d: '#3f7fc9', n: 'blauwe' },
   { id: 'groen', c: '#63c27a', d: '#3d9a55', n: 'groene' }, { id: 'paars', c: '#a98be0', d: '#7d5fc0', n: 'paarse' },
   { id: 'roze', c: '#f28bb5', d: '#cf5f8d', n: 'roze' }, { id: 'geel', c: '#f2c94c', d: '#c49a1c', n: 'gele' }];
-const OWL = id => OWLS.find(o => o.id === id) || OWLS[0];
-const owlName = id => cap(OWL(id).n) + ' uil';
+/* prentjes: zo kan een hele klas elk een eigen uiltje hebben (kleur + prentje); het uiltje zelf blijft groeien */
+const SYMS = [['🚜', 'de tractor'], ['🍦', 'het ijsje'], ['🧸', 'het beertje'], ['🚂', 'de trein'], ['⚽', 'de bal'], ['🚀', 'de raket'],
+  ['🌈', 'de regenboog'], ['🐞', 'het lieveheersbeestje'], ['🍓', 'de aardbei'], ['🦋', 'de vlinder'], ['🌻', 'de zonnebloem'], ['🐟', 'de vis'],
+  ['🎈', 'de ballon'], ['🍎', 'de appel'], ['🚲', 'de fiets'], ['⭐', 'de ster'], ['🦕', 'de dino'], ['🐢', 'de schildpad'],
+  ['🍉', 'de watermeloen'], ['🎸', 'de gitaar'], ['🚒', 'de brandweerwagen'], ['🐸', 'de kikker'], ['🌙', 'de maan'], ['🍄', 'de paddenstoel'],
+  ['🐝', 'de bij'], ['🐳', 'de walvis'], ['🍒', 'de kersen'], ['🦊', 'de vos'], ['🐧', 'de pinguïn'], ['🎨', 'het verfpalet'], ['🚁', 'de helikopter'], ['🍩', 'de donut']];
+const profOf = pid => (typeof profiles !== 'undefined' && profiles ? profiles : []).find(p => p.id === pid);
+const colOf = pid => { const p = profOf(pid); return (p && p.col) || pid; };
+const symOf = pid => { const p = profOf(pid); return p && p.sym ? SYMS.find(x => x[0] === p.sym) || null : null; };
+const OWL = id => OWLS.find(o => o.id === colOf(id)) || OWLS[0];
+const owlName = id => cap(OWL(id).n) + ' uil' + (symOf(id) ? ' ' + symOf(id)[0] : '');
+const owlSpeak = id => OWL(id).n + ' uil' + (symOf(id) ? ' met ' + symOf(id)[1] : '');
+const freeSyms = () => SYMS.filter(x => !profiles.some(p => p.sym === x[0]));
+const MAX_OWLS = SYMS.length;
 let profiles = store.get('profiles', null);
 if (!Array.isArray(profiles) || !profiles.length) {
   /* eerste keer met uiltjes: de bestaande sterren gaan naar het oranje uiltje */
@@ -2343,7 +2372,12 @@ function progHTML(f) {
 }
 
 /* de uil zelf: getekend in SVG, groeit mee */
-function owlSVG(id, st, cls) {
+function owlSVG(id, st, cls, symE) {
+  const sym = symE || (symOf(id) || [])[0], ink = '#3a2e28';
+  const badge = sym ? `<circle cx="97" cy="97" r="20" fill="#fff" stroke="${ink}" stroke-width="2.5"/><text x="97" y="105.5" font-size="23" text-anchor="middle">${sym}</text>` : '';
+  return owlBody(id, st, cls).replace(/<\/svg>$/, badge + '</svg>');
+}
+function owlBody(id, st, cls) {
   const o = OWL(id), ink = '#3a2e28';
   if (st <= 0) return `<svg class="owlsvg ${cls || ''}" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="42" fill="#fff8e8" stroke="${ink}" stroke-width="3"/>` +
     `<circle cx="46" cy="58" r="7" fill="${o.c}"/><circle cx="72" cy="80" r="9" fill="${o.c}"/><circle cx="52" cy="96" r="5" fill="${o.c}"/><circle cx="76" cy="50" r="4" fill="${o.c}"/>` +
@@ -2492,32 +2526,38 @@ function padHTML(g, L, list) {
 }
 
 /* schermen: wie speelt er, nest */
-let whoMode = 'list';
+let whoMode = 'list', newCol = 'oranje';
+const newId = () => 'u' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
 function renderWho() {
   const box = $('#owlList');
+  box.classList.toggle('many', whoMode === 'sym' || profiles.length > 8);
   if (whoMode === 'add') {
-    const free = OWLS.filter(o => !profiles.some(p => p.id === o.id));
-    box.innerHTML = free.map(o => `<button class="owlcard" data-newowl="${o.id}">${owlSVG(o.id, 3, 'card')}<span class="nm">${owlName(o.id)}</span></button>`).join('') +
+    box.innerHTML = OWLS.map(o => `<button class="owlcard" data-newowl="${o.id}">${owlBody(o.id, 3, 'card')}<span class="nm">${cap(o.n)} uil</span></button>`).join('') +
+      `<button class="owlcard add" id="addBack"><span class="plus">↩️</span><span class="nm">Terug</span></button>`;
+    return;
+  }
+  if (whoMode === 'sym') {
+    box.innerHTML = freeSyms().map(x => `<button class="owlcard" data-newsym="${x[0]}">${owlSVG(newCol, 3, 'card', x[0])}<span class="nm">${cap(x[1].replace(/^(de|het) /, ''))}</span></button>`).join('') +
       `<button class="owlcard add" id="addBack"><span class="plus">↩️</span><span class="nm">Terug</span></button>`;
     return;
   }
   box.innerHTML = profiles.map(p => { const q = loadP(p.id);
     return `<button class="owlcard" data-prof="${p.id}">${owlSVG(p.id, stageOf(q.feathers), 'card')}<span class="nm">${owlName(p.id)}</span><span class="sub">${FEATHER} ${q.feathers}${q.grade && GR(q.grade) ? ' · ' + GR(q.grade).name : ''}</span></button>`; }).join('') +
-    (profiles.length < OWLS.length ? `<button class="owlcard add" id="addOwl"><span class="plus">➕</span><span class="nm">Nieuw uiltje</span></button>` : '');
+    (profiles.length < MAX_OWLS && freeSyms().length ? `<button class="owlcard add" id="addOwl"><span class="plus">➕</span><span class="nm">Nieuw uiltje</span></button>` : '');
 }
 function chooseProfile(id) {
   selectProfile(id);
-  say(`Dag ${OWL(id).n} uil!`);
+  say(`Dag ${owlSpeak(id)}!`);
   if (settings.grade) { renderMenu(); show('menu'); } else { renderHome(); show('home'); }
 }
 let nestBack = 'menu';
 function nestSpeech() {
   const f = P.feathers;
-  return `Dit is het nest van de ${OWL(P.id).n} uil. Je uil is ${STAGES[stageOf(f)][1]}. Je hebt ${veer(f)}. ${goalText(f)[1]}`;
+  return `Dit is het nest van de ${owlSpeak(P.id)}. Je uil is ${STAGES[stageOf(f)][1]}. Je hebt ${veer(f)}. ${goalText(f)[1]}`;
 }
 function renderNest() {
   const f = P.feathers, st = stageOf(f), its = itemsOf(f);
-  $('#nestTitle').textContent = 'Het nest van de ' + OWL(P.id).n + ' uil';
+  $('#nestTitle').textContent = 'Het nest van de ' + OWL(P.id).n + ' uil' + (symOf(P.id) ? ' ' + symOf(P.id)[0] : '');
   const items = NEST.slice(0, its).map((x, i) => { const p = NEST_POS[i]; return `<text x="${p[0]}" y="${p[1]}" font-size="${p[2]}" text-anchor="middle">${x[1]}</text>`; }).join('');
   $('#nestScene').innerHTML = `<svg viewBox="0 0 400 280" role="img" aria-label="Het nest van je uil">` +
     `<rect width="400" height="280" fill="#dff0ff"/><circle cx="60" cy="40" r="80" fill="#eef7ff"/>` +
@@ -2885,6 +2925,7 @@ function renderGrown() {
   $('#goalGrade').innerHTML = GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
   $('#goalGrade').value = settings.grade || 'K3';
   renderGoals(); renderProfAdmin(); updateMute();
+  const cg = $('#classGrade'); if (!cg.options.length) { cg.innerHTML = GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join(''); cg.value = settings.grade || 'K3'; }
 }
 function renderProfAdmin() {
   $('#profAdmin').innerHTML = profiles.map(p => { const q = loadP(p.id);
@@ -2913,7 +2954,8 @@ let grownBack = 'home';
 document.addEventListener('click', e => {
   const gr = e.target.closest('[data-grade]'); if (gr) return openGrade(gr.dataset.grade);
   const pf = e.target.closest('[data-prof]'); if (pf) return chooseProfile(pf.dataset.prof);
-  const no = e.target.closest('[data-newowl]'); if (no) { profiles.push({ id: no.dataset.newowl }); store.set('profiles', profiles); whoMode = 'list'; return chooseProfile(no.dataset.newowl); }
+  const no = e.target.closest('[data-newowl]'); if (no) { newCol = no.dataset.newowl; whoMode = 'sym'; renderWho(); return say('Kies nu een prentje voor je uiltje.'); }
+  const ns = e.target.closest('[data-newsym]'); if (ns) { const id = newId(); profiles.push({ id, col: newCol, sym: ns.dataset.newsym }); store.set('profiles', profiles); whoMode = 'list'; return chooseProfile(id); }
   if (e.target.closest('#addOwl')) { whoMode = 'add'; renderWho(); return say('Kies een kleur voor je nieuwe uiltje.'); }
   if (e.target.closest('#addBack')) { whoMode = 'list'; return renderWho(); }
   if (e.target.closest('[data-nest]')) return openNest();
@@ -2928,10 +2970,10 @@ document.addEventListener('click', e => {
     const left = pl.filter(x => !run.includes(x.id)).length;
     return say(`Nog ${left === 1 ? 'één halte' : nw(left) + ' haltes'} tot de beker.`, false, true); }
   const vw = e.target.closest('[data-view]'); if (vw) { P.view = vw.dataset.view; saveP(); return renderMenu(); }
-  const rs = e.target.closest('[data-reset]'); if (rs) { if (confirm('Alle sterren, veertjes en badges van de ' + OWL(rs.dataset.reset).n + ' uil wissen?')) {
+  const rs = e.target.closest('[data-reset]'); if (rs) { if (confirm('Alle sterren, veertjes en badges van de ' + owlSpeak(rs.dataset.reset) + ' wissen?')) {
       const q = loadP(rs.dataset.reset), fresh = Object.assign(blankP(), { id: q.id, grade: q.grade, levels: q.levels }); store.set('p_' + q.id, fresh);
       if (P && P.id === q.id) selectProfile(q.id); renderProfAdmin(); } return; }
-  const dl = e.target.closest('[data-del]'); if (dl) { const id = dl.dataset.del; if (profiles.length > 1 && confirm('De ' + OWL(id).n + ' uil en al zijn voortgang verwijderen?')) {
+  const dl = e.target.closest('[data-del]'); if (dl) { const id = dl.dataset.del; if (profiles.length > 1 && confirm('De ' + owlSpeak(id) + ' en al zijn voortgang verwijderen?')) {
       profiles = profiles.filter(p => p.id !== id); store.set('profiles', profiles); try { localStorage.removeItem('uil_p_' + id); } catch (x) {}
       if (P && P.id === id) { P = null; selectProfile(profiles[0].id); grownBack = 'who'; } renderProfAdmin(); } return; }
   const t = e.target.closest('[data-game]'); if (t) return startGame(t.dataset.game, t.dataset.lvl ? +t.dataset.lvl : undefined);
@@ -2951,6 +2993,25 @@ $('#rewardHome').onclick = () => { renderMenu(); show('menu'); };
 $('#againBtn').onclick = () => startGame(cur.game.id, cur.L);
 $('#rewardNext').onclick = e => { const id = e.currentTarget.dataset.next; if (id) return startGame(id); renderMenu(); show('menu'); };
 $('#nestBack').onclick = () => { stopSpeech(); if (nestBack === 'reward' || nestBack === 'menu') { if (settings.grade) { renderMenu(); return show('menu'); } } if (nestBack === 'home' || !settings.grade) { renderHome(); return show('home'); } renderMenu(); show('menu'); };
+$('#makeClass').onclick = () => {
+  const free = freeSyms(), gid = $('#classGrade').value;
+  if (!free.length) return alert('Alle 32 prentjes zijn al in gebruik.');
+  const n = Math.max(1, Math.min(+$('#classN').value || 0, free.length));
+  if (!confirm(`${n} nieuwe uiltjes maken voor ${deHet(GR(gid))} ${GR(gid).name}?`)) return;
+  for (let i = 0; i < n; i++) { const id = newId() + 'k' + i; profiles.push({ id, col: OWLS[profiles.length % OWLS.length].id, sym: free[i][0] });
+    store.set('p_' + id, Object.assign(blankP(), { id, grade: gid, levels: {} })); }
+  store.set('profiles', profiles); renderProfAdmin(); alert(`${n} uiltjes gemaakt. Druk nu de kaartjes af en schrijf er de namen op.`);
+};
+$('#printCards').onclick = () => {
+  $('#printSheet').innerHTML = profiles.map(p => { const q = loadP(p.id);
+    return `<div class="pcard">${owlSVG(p.id, stageOf(q.feathers))}<b>${owlName(p.id)}</b><div class="ln">Naam:</div></div>`; }).join('');
+  try { window.print(); } catch (e) { alert('Afdrukken lukt hier niet. Open Uilenschool in een gewone browser of in de app.'); }
+};
+$('#clearAll').onclick = () => {
+  if (!confirm('Alle uiltjes en al hun voortgang wissen? Dit kan niet ongedaan gemaakt worden.')) return;
+  profiles.forEach(p => { try { localStorage.removeItem('uil_p_' + p.id); } catch (x) {} });
+  profiles = [{ id: 'oranje' }]; store.set('profiles', profiles); store.set('p_oranje', blankP()); P = null; selectProfile('oranje'); grownBack = 'who'; renderProfAdmin();
+};
 $('#previewJourney').onclick = () => { if (!P) return; const g0 = GR(settings.grade) || GRADES[0], i = GRADES.indexOf(g0), nx = GRADES[Math.min(i + 1, GRADES.length - 1)]; journeyTo(nx, true, nx === g0 ? GRADES[i - 1] : g0); };
 $('#nestSay').onclick = () => say(nestSpeech(), false, true);
 $('#switchOwl').onclick = () => { stopSpeech(); whoMode = 'list'; renderWho(); show('who'); say('Wie speelt er? Tik op jouw uil.'); };
