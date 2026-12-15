@@ -11,6 +11,9 @@ Educatieve game voor de **kleuterschool (1ste–3de kleuterklas)** en de **lager
 - **Avonturenpad**: de spelletjes van een klas als haltes op een pad (of de gewone tegels per domein).
 - **Badges per leerdomein**: Ontdekker (alles gespeeld) en Kampioen (alles 3 sterren op niveau ⭐⭐/⭐⭐⭐).
 - **Nog eens oefenen**: een spel met 1 ster komt na twee dagen terug, met extra veertjes.
+- **Tijdrace en combo's (4de–6de leerjaar)**: een klokje en een eigen record per spel, extra veertjes voor een nieuw record en voor 3+ juist op rij. Nooit vergelijken met anderen; uit te zetten.
+- **Uitdaging**: 3 sterren op niveau ⭐⭐⭐ geeft 💎 en 2 extra veertjes.
+- **Verrassingen**: telkens een ander uilendansje en af en toe een sticker voor het stickerboek (24 stickers).
 - Volledig **offline**: één HTML-bestand, geen externe bibliotheken, geen tracking.
 
 Eén spel, vier manieren om het te gebruiken. Ze delen allemaal dezelfde map `www/`.

@@ -218,6 +218,28 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 .badge .bn{font-size:16px}.badge .bl{color:var(--soft);font-size:13px}
 .adminrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 0;border-bottom:1px solid var(--line)}
 .adminrow .owlsvg{width:44px;height:44px}
+
+/* ---------- tijdrace, combo, uitdaging, dansjes, stickers ---------- */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.chips .formchip{margin-top:0}
+.formchip.race{color:var(--ink);font-variant-numeric:tabular-nums}
+.formchip.combo{color:#fff;background:var(--orange);border-color:#c8553a;animation:pop .4s}
+.formchip:empty{display:none}
+.bonus{font-size:17px;margin:2px 0}
+.gem{font-size:15px;margin-left:2px}
+.stop .gem{position:absolute;left:4px;top:-6px;font-size:22px}
+#rewardOwl{display:flex;justify-content:center}
+#rewardOwl.d-hop .owlsvg{animation:hop .5s ease-in-out 4}
+#rewardOwl.d-spin .owlsvg{animation:spin 1s ease-in-out 2}
+#rewardOwl.d-wiggle .owlsvg{animation:wiggle .4s ease-in-out 5}
+#rewardOwl.d-flap .owlsvg{animation:flap .45s ease-in-out 4}
+@keyframes hop{50%{transform:translateY(-26px)}}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes flap{25%{transform:scale(1.12,.9)}75%{transform:scale(.92,1.1)}}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:6px 0 10px}
+.stickers span{aspect-ratio:1;display:grid;place-items:center;font-size:40px;background:var(--paper);border:3px solid var(--line);border-radius:18px}
+.stickers span.no{font-size:24px;color:#d8c7a8;border-style:dashed}
 @media (max-width:560px){.menuhead h1{flex:1;min-width:0}.menuhead .mebtn{order:2}.menuhead .lv{order:3;width:auto;margin-left:0}.menuhead .viewsw{margin-left:auto}}
 </style>
 </head>
@@ -238,6 +260,8 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <div class="nestinfo" id="nestInfo"></div>
   <div class="group"><h2>🏅 Mijn badges</h2></div>
   <div id="badgeList"></div>
+  <div class="group"><h2>📒 Mijn stickers</h2></div>
+  <div id="stickerList"></div>
   <div class="btnrow"><button class="bigbtn alt" id="switchOwl">🔄 Ander uiltje</button></div>
 </section>
 
@@ -268,7 +292,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
     <div class="dots" id="dots"></div>
     <button class="round say" id="sayBtn" aria-label="Nog eens horen">🔊</button>
   </div>
-  <div class="formchip" id="formChip"></div>
+  <div class="chips"><div class="formchip" id="formChip"></div><div class="formchip race" id="raceChip"></div><div class="formchip combo" id="comboChip"></div></div>
   <div class="prompt" id="prompt"></div>
   <div class="stage" id="stage"></div>
   <div class="opts" id="opts"></div>
@@ -305,8 +329,12 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <p class="small"><b>Veertjes en nest.</b> Elke ster levert een veertje op. Met veertjes groeit de uil (ei → kuikentje → jonge uil → uil → wijze uil → meesteruil) en komen er spulletjes in het nest. Er is niets te koop en kinderen worden niet met elkaar vergeleken.<br>
   <b>Avonturenpad.</b> In het spelmenu staan de spelletjes als haltes op een pad; de volgende halte licht op. Met 🔲 schakel je naar de gewone tegels per domein.<br>
   <b>Badges per leerdomein.</b> <i>Ontdekker</i> (brons): elk spel van dat domein in die klas minstens één keer gespeeld. <i>Kampioen</i> (goud): elk spel 3 sterren op niveau ⭐⭐ of ⭐⭐⭐ (einde schooljaar). De domeinen volgen de tabel met minimumdoelen hieronder.<br>
+  <b>Uitdaging.</b> Wie op niveau ⭐⭐⭐ 3 sterren haalt, krijgt 2 extra veertjes en een 💎 op dat spel.<br>
+  <b>Verrassingen.</b> De uil doet telkens een ander dansje en geeft af en toe (ongeveer één reeks op vier) een sticker voor het stickerboek in het nest. Er zijn 24 stickers.<br>
   <b>Nog eens oefenen.</b> Een spel met maar 1 ster komt na twee dagen terug bovenaan het menu. Wie het dan opnieuw speelt en 2 of 3 sterren haalt, krijgt 2 extra veertjes.</p>
-  <div class="panel"><div id="profAdmin"></div>
+  <div class="panel"><label><input type="checkbox" id="race"> Tijdrace en combo's vanaf het 4de leerjaar</label>
+    <p class="small" style="margin:4px 0 8px">In het 4de, 5de en 6de leerjaar loopt er een klokje mee. Een reeks zonder fouten wordt een tijd; wie zijn eigen record verbetert, krijgt een extra veertje. Er wordt nooit met andere kinderen vergeleken. Drie of meer juiste antwoorden na elkaar bij de eerste poging geven een combo-veertje. Vinkje uit: geen klokje en geen combo's.</p>
+    <div id="profAdmin"></div>
     <label for="progProf">Voortgang bekijken</label>
     <select id="progProf"></select> <select id="progGrade"></select>
     <table class="goals" id="progTable"></table>
@@ -2200,7 +2228,7 @@ if (!Array.isArray(profiles) || !profiles.length) {
   if (!store.get('p_oranje', null)) store.set('p_oranje', { best, grade: settings.grade, levels: settings.levels || {} });
 }
 let P = null;
-const blankP = () => ({ best: {}, feathers: 0, badges: {}, review: {}, grade: null, levels: {}, view: null });
+const blankP = () => ({ best: {}, feathers: 0, badges: {}, review: {}, grade: null, levels: {}, view: null, rec: {}, stickers: [] });
 const loadP = id => Object.assign(blankP(), store.get('p_' + id, {}), { id });
 function saveP() { if (P) store.set('p_' + P.id, P); }
 function selectProfile(id) {
@@ -2285,6 +2313,23 @@ function badgeHTML(gid, area, lvl) {
   return `<div class="badge l${lvl}"><span class="medal">${AREA(area).ico}</span><span class="bn">${badgeName(area, g)}</span><span class="bl">${lvl === 2 ? '🏆 Kampioen' : lvl === 1 ? 'Ontdekker' : 'nog niet'} · ${g.name}</span></div>`;
 }
 
+/* tijdrace en combo's (4de–6de leerjaar), stickers */
+const raceOn = g => ['L4', 'L5', 'L6'].includes(g.id) && settings.race !== false;
+const mmss = ms => { const t = Math.round(ms / 1000); return Math.floor(t / 60) + ':' + pad2(t % 60); };
+const tijdSay = ms => { const t = Math.round(ms / 1000), m = Math.floor(t / 60), x = t % 60; return (m ? (m === 1 ? 'één minuut' : nw(m) + ' minuten') + (x ? ' en ' : '') : '') + (x || !m ? (x === 1 ? 'één seconde' : nw(x) + ' seconden') : ''); };
+let raceTimer = null;
+function stopRace() { if (raceTimer) clearInterval(raceTimer); raceTimer = null; }
+function tickRace() { const c = $('#raceChip'); if (c && cur) c.textContent = '⏱️ ' + mmss(Date.now() - cur.t0); }
+function showCombo() { const c = $('#comboChip'); if (!c) return; const n = cur && cur.race ? cur.combo : 0;
+  c.textContent = n >= 2 ? `🔥 ${n} op rij` : ''; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
+const STICKERS = [['🐬', 'een dolfijn'], ['🦊', 'een vos'], ['🐢', 'een schildpad'], ['🦄', 'een eenhoorn'], ['🚀', 'een raket'], ['🌻', 'een zonnebloem'],
+  ['🐙', 'een octopus'], ['🦖', 'een dinosaurus'], ['🍩', 'een donut'], ['🎸', 'een gitaar'], ['🐝', 'een bij'], ['🦔', 'een egel'],
+  ['🐧', 'een pinguïn'], ['🍉', 'een watermeloen'], ['🦒', 'een giraf'], ['🐳', 'een walvis'], ['🏰', 'een kasteel'], ['🦁', 'een leeuw'],
+  ['🐿️', 'een eekhoorn'], ['🌵', 'een cactus'], ['⚽', 'een voetbal'], ['🧁', 'een cupcake'], ['🐸', 'een kikker'], ['🐼', 'een panda']];
+const STICKER_CHANCE = 0.25;
+const DANCES = ['d-hop', 'd-spin', 'd-wiggle', 'd-flap'];
+const gemHTML = (x, gid) => best[x.id + '_' + gid + '_3'] === 3 ? '<span class="gem" title="Uitdaging gehaald">💎</span>' : '';
+
 /* nog eens oefenen: spelletjes met 1 ster komen na twee dagen terug */
 const REVIEW_DAYS = 2;
 const dueReviews = gid => Object.values(P.review).filter(r => r.grade === gid && r.due <= today() && gamesFor(gid).some(x => x.id === r.game));
@@ -2306,7 +2351,7 @@ function padHTML(g, L, list) {
   return `<div class="pad" style="height:${n * H}px"><svg viewBox="0 0 100 ${n * H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#e3cc9f" stroke-width="12" stroke-dasharray="1 18" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>` +
     list.map((x, i) => { const s = best[x.id + '_' + g.id + '_' + L] || 0;
       return `<button class="stop a-${x.area} ${s ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-game="${x.id}" style="left:${pts[i][0]}%;top:${pts[i][1]}px" aria-label="${x.name}">` +
-        `${i === nextI ? `<span class="here">${myOwl('mini')}</span>` : ''}${due.has(x.id) ? '<span class="rev">🔁</span>' : ''}<span class="bub">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(s)}</span></button>`; }).join('') +
+        `${i === nextI ? `<span class="here">${myOwl('mini')}</span>` : ''}${due.has(x.id) ? '<span class="rev">🔁</span>' : ''}${gemHTML(x, g.id)}<span class="bub">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(s)}</span></button>`; }).join('') +
     `<div class="flag" style="left:${pts[n - 1][0]}%;top:${pts[n - 1][1]}px">${nextI < 0 ? '🏆' : '🏁'}</div></div>`;
 }
 
@@ -2354,7 +2399,12 @@ function renderNest() {
   const other = Object.entries(P.badges).filter(([k, v]) => v > 0 && (!g || !k.startsWith(g.id + '_')));
   if (other.length) h += `<p class="small">Uit andere klassen:</p><div class="badges">${other.map(([k, v]) => { const [gid, a] = k.split('_'); return GR(gid) && AREA(a) ? badgeHTML(gid, a, v) : ''; }).join('')}</div>`;
   if (!h) h = '<p class="small">Kies eerst een klas. Speel elk spelletje van een domein en verdien een badge.</p>';
+  const gems = Object.entries(P.best).filter(([k, v]) => k.endsWith('_3') && v === 3).length;
+  if (gems) h += `<p class="nestinfo">💎 ${gems} ${gems === 1 ? 'uitdaging' : 'uitdagingen'} gehaald</p>`;
   $('#badgeList').innerHTML = h;
+  const got = P.stickers || [];
+  $('#stickerList').innerHTML = `<div class="small">${got.length} van de ${STICKERS.length} stickers</div><div class="stickers">` +
+    STICKERS.map(x => got.includes(x[0]) ? `<span title="${x[1]}">${x[0]}</span>` : '<span class="no">?</span>').join('') + '</div>';
 }
 function openNest() {
   if (!P) return;
@@ -2384,7 +2434,7 @@ function renderMenu() {
   $('#groups').innerHTML = reviewHTML(g) + AREAS.map(a => {
     const list = gamesFor(g.id).filter(x => x.area === a.id); if (!list.length) return '';
     return `<div class="group g-${a.id}"><h2>${a.ico} ${(g.k && AREAS_K[a.id]) || a.title}</h2><div class="tiles">` +
-      list.map(x => `<button class="tile" data-game="${x.id}"><span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(best[x.id + '_' + g.id + '_' + L] || 0)}</span></button>`).join('') + '</div></div>';
+      list.map(x => `<button class="tile" data-game="${x.id}"><span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(best[x.id + '_' + g.id + '_' + L] || 0)}${gemHTML(x, g.id)}</span></button>`).join('') + '</div></div>';
   }).join('');
 }
 function openGrade(id) { settings.grade = id; save(); renderMenu(); show('menu'); }
@@ -2420,7 +2470,9 @@ function startGame(id, Lover) {
   const g = GR(settings.grade), game = GAMES.find(x => x.id === id), L = Lover || levelOf(g.id);
   const forms = formsFor(game, g, L), fk = game.id + '_' + g.id, rot = store.get('forms', {}), idx = rot[fk] || 0;
   rot[fk] = idx + 1; store.set('forms', rot);
-  cur = { game, g, L, form: forms[idx % forms.length], idx: 0, score: 0, results: [], seen: new Set() };
+  cur = { game, g, L, form: forms[idx % forms.length], idx: 0, score: 0, results: [], seen: new Set(), race: raceOn(g), combo: 0, maxCombo: 0, t0: Date.now() };
+  stopRace(); $('#raceChip').textContent = ''; showCombo();
+  if (cur.race) { tickRace(); raceTimer = setInterval(tickRace, 1000); }
   show('play'); nextQ();
 }
 /* niveau 3: eigen uitdaging (N3) of opstap naar de volgende klas waarin het spel bestaat */
@@ -2487,7 +2539,7 @@ function answer(i, btn) {
       if (cur.step < cur.q.options.filter(x => x.correct).length) { sfx('good'); return; }
       return result(true, null);
     }
-    cur.first = false; cur.step = 0; btn.classList.add('wrong'); sfx('bad');
+    cur.first = false; cur.combo = 0; showCombo(); cur.step = 0; btn.classList.add('wrong'); sfx('bad');
     document.querySelectorAll('#opts .opt.right').forEach(b => b.classList.remove('right'));
     setTimeout(() => btn.classList.remove('wrong'), 700);
     say('Oei, opnieuw. Luister goed.'); say(cur.q.say || cur.q.text, true); return;
@@ -2498,11 +2550,13 @@ function result(ok, btn) {
   if (ok) {
     cur.locked = true; if (btn) btn.classList.add('right'); sfx('good');
     cur.results[cur.idx] = cur.first ? 2 : 1; if (cur.first) cur.score++;
-    if (Array.isArray(cur.q.right)) say([[pick(PRAISE)], ...cur.q.right]); else say(pick(PRAISE) + ' ' + (cur.q.right || ''));
+    cur.combo = cur.first ? cur.combo + 1 : 0; cur.maxCombo = Math.max(cur.maxCombo, cur.combo); showCombo();
+    const pr = (cur.race && cur.first && cur.combo >= 3 ? cap(nw(cur.combo)) + ' op rij! ' : '') + pick(PRAISE);
+    if (Array.isArray(cur.q.right)) say([[pr], ...cur.q.right]); else say(pr + ' ' + (cur.q.right || ''));
     const me = cur;
     afterSpeech(() => { if (cur !== me || !document.getElementById('play').classList.contains('on')) return; cur.idx++; nextQ(); }, 1300, 25000);
   } else {
-    cur.first = false; if (btn) btn.classList.add('wrong'); sfx('bad');
+    cur.first = false; cur.combo = 0; showCombo(); if (btn) btn.classList.add('wrong'); sfx('bad');
     say(pick(RETRY)); say(cur.q.say || cur.q.text, true);
   }
 }
@@ -2531,24 +2585,44 @@ function finish() {
   const f0 = P.feathers, rv = P.review[key]; let bonus = 0;
   if (s === 1) { if (!rv) P.review[key] = { game: cur.game.id, grade: cur.g.id, L: cur.L, due: today() + REVIEW_DAYS }; else if (rv.due <= today()) rv.due = today() + REVIEW_DAYS; }
   else if (rv) { if (rv.due <= today()) bonus = 2; delete P.review[key]; }
+  stopRace();
+  const extra = [];  /* [veertjes, tekst op scherm, voorleestekst] */
+  if (cur.race && cur.maxCombo >= 3) extra.push([1, `🔥 Combo: ${cur.maxCombo} op rij! +1 ${FEATHER}`, `Combo! ${cap(nw(cur.maxCombo))} op rij. Een extra veertje.`]);
+  if (cur.race && cur.score === ROUNDS) {
+    const ms = Date.now() - cur.t0, old = P.rec[key];
+    if (!old) { P.rec[key] = ms; extra.push([0, `⏱️ Je eerste tijd: ${mmss(ms)}. Kan je sneller?`, `Je deed er ${tijdSay(ms)} over. Kan je dat de volgende keer sneller?`]); }
+    else if (ms < old) { P.rec[key] = ms; extra.push([1, `⏱️ ${mmss(ms)} · Nieuw record! (was ${mmss(old)}) +1 ${FEATHER}`, `Nieuw record! ${cap(tijdSay(ms))}.`]); }
+    else extra.push([0, `⏱️ ${mmss(ms)} · Je record: ${mmss(old)}`, '']);
+  } else if (cur.race) extra.push([0, '⏱️ Een reeks zonder fouten telt voor je record.', '']);
+  if (cur.L === 3 && s === 3) extra.push([2, `💎 Uitdaging gehaald! +2 ${FEATHER}`, 'Uitdaging gehaald! Twee extra veertjes.']);
+  let sticker = null;
+  const left = STICKERS.filter(x => !(P.stickers || []).includes(x[0]));
+  if (left.length && (window.__forceSticker || Math.random() < STICKER_CHANCE)) { sticker = pick(left); P.stickers = [...(P.stickers || []), sticker[0]]; }
+  const xb = extra.reduce((a, x) => a + x[0], 0);
+  bonus += xb;
   P.feathers += s + bonus;
   const f1 = P.feathers, grew = stageOf(f1) > stageOf(f0), items = NEST.slice(itemsOf(f0), itemsOf(f1)), badges = newBadges(cur.g.id);
   saveP();
   $('#rewardOwl').innerHTML = owlSVG(P.id, stageOf(f1), 'big');
   $('#rewardStars').innerHTML = starHTML(s);
-  let ex = `<div class="gain">+${s + bonus} ${FEATHER}</div>` + (bonus ? '<div class="small">Extra veertjes omdat je nog eens oefende!</div>' : '') + progHTML(f1);
   const news = [];
+  let ex = `<div class="gain">+${s + bonus} ${FEATHER}</div>` + (bonus - xb ? '<div class="small">Extra veertjes omdat je nog eens oefende!</div>' : '') +
+    extra.map(x => `<div class="bonus">${x[1]}</div>`).join('') + progHTML(f1);
+  if (sticker) news.push(`<div class="newscard"><span class="emo">${sticker[0]}</span><span>Verrassing! Een sticker</span></div>`);
   if (grew) news.push(`<div class="newscard">${owlSVG(P.id, stageOf(f1), 'mid')}<span>Je uil is gegroeid!</span></div>`);
   items.forEach(x => news.push(`<div class="newscard"><span class="emo">${x[1]}</span><span>Nieuw in je nest</span></div>`));
   badges.forEach(b => news.push(`<div class="newscard">${badgeHTML(cur.g.id, b[0], b[1])}</div>`));
   $('#rewardExtra').innerHTML = ex + (news.length ? `<div class="news">${news.join('')}</div>` : '');
   show('reward'); sfx('win');
   let sp = `Goed gedaan! Je hebt ${N[s]} ${s === 1 ? 'ster' : 'sterren'} en ${veer(s + bonus)}.`;
-  if (bonus) sp += ' Extra veertjes, omdat je nog eens oefende!';
+  if (bonus - xb) sp += ' Extra veertjes, omdat je nog eens oefende!';
+  extra.forEach(x => { if (x[2]) sp += ' ' + x[2]; });
   if (grew) sp += ` Hoera! Je uil is gegroeid. Het is nu ${STAGES[stageOf(f1)][1]}.`;
   items.forEach(x => sp += ` Er is iets nieuws in je nest: ${x[2]}.`);
   badges.forEach(b => sp += b[1] === 2 ? ` Je bent kampioen! Gouden badge: ${badgeName(b[0], cur.g)}.` : ` Je hebt een nieuwe badge: ${badgeName(b[0], cur.g)}.`);
+  if (sticker) sp += ` Verrassing! Je krijgt een sticker: ${sticker[1]}.`;
   say(sp);
+  const ro = $('#rewardOwl'); ro.className = ''; void ro.offsetWidth; ro.className = pick(DANCES);
   const bits = ['⭐', '🎉', '🌟', '🎈', '✨'];
   for (let i = 0; i < 26; i++) {
     const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(bits);
@@ -2584,7 +2658,7 @@ function renderLangs() {
       <span class="small">${v ? '✅ stem gevonden: ' + v.name + ' (' + v.lang + ')' : '⚠️ geen ' + LANGS[l].name.toLowerCase().replace('frans', 'Franse').replace('engels', 'Engelse').replace('duits', 'Duitse') + ' stem op dit toestel: de woorden worden dan op het scherm getoond in plaats van voorgelezen.'}</span></div>`; }).join('');
 }
 function renderGrown() {
-  $('#vary').checked = settings.vary !== false; $('#tKoala').checked = settings.tests.koala !== false; $('#tToeter').checked = settings.tests.toeter !== false;
+  $('#vary').checked = settings.vary !== false; $('#race').checked = settings.race !== false; $('#tKoala').checked = settings.tests.koala !== false; $('#tToeter').checked = settings.tests.toeter !== false;
   $('#rate').value = settings.rate; $('#sfx').checked = settings.sfx; fillVoiceSelect(); renderLangs(); $('#voiceHelp').textContent = VOICE_HELP;
   $('#goalGrade').innerHTML = GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
   $('#goalGrade').value = settings.grade || 'K3';
@@ -2638,7 +2712,7 @@ document.addEventListener('click', e => {
   const gw = e.target.closest('[data-grown]'); if (gw) { grownBack = document.querySelector('.screen.on').id; renderGrown(); return show('grown'); }
 });
 $('#sayBtn').onclick = () => cur && say(cur.q.say || cur.q.text);
-$('#homeBtn').onclick = () => { stopSpeech(); renderMenu(); show('menu'); };
+$('#homeBtn').onclick = () => { stopSpeech(); stopRace(); renderMenu(); show('menu'); };
 $('#toClasses').onclick = () => { renderHome(); show('home'); };
 $('#rewardHome').onclick = () => { renderMenu(); show('menu'); };
 $('#againBtn').onclick = () => startGame(cur.game.id, cur.L);
@@ -2654,6 +2728,7 @@ $('#grownHome').onclick = () => { const b = P ? grownBack : 'who';
   whoMode = 'list'; renderWho(); show('who'); };
 $('#goalGrade').onchange = renderGoals;
 $('#vary').onchange = e => { settings.vary = e.target.checked; save(); };
+$('#race').onchange = e => { settings.race = e.target.checked; save(); };
 $('#tKoala').onchange = e => { settings.tests.koala = e.target.checked; save(); renderGoals(); };
 $('#tToeter').onchange = e => { settings.tests.toeter = e.target.checked; save(); renderGoals(); };
 $('#langList').onchange = e => { const c = e.target.closest('[data-lang]'); if (!c) return; settings.langs[c.dataset.lang] = c.checked; save(); renderGoals(); };
@@ -2663,7 +2738,7 @@ $('#sfx').onchange = e => { settings.sfx = e.target.checked; save(); };
 $('#testVoice').onclick = () => say('Hallo! Ik ben de uil van de Uilenschool. Zullen we samen spelen?');
 
 renderWho();
-window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble, owlSVG, badgeState, today, STAGES, NEST, getP: () => P };
+window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble, owlSVG, badgeState, today, STAGES, NEST, getP: () => P, STICKERS };
 </script>
 <script>
 // Offline-ondersteuning als web-app (niet nodig in de Android/iPhone-app zelf).
