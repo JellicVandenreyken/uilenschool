@@ -2375,6 +2375,12 @@ function progHTML(f) {
 function owlSVG(id, st, cls, symE) {
   const sym = symE || (symOf(id) || [])[0], ink = '#3a2e28';
   const badge = sym ? `<circle cx="97" cy="97" r="20" fill="#fff" stroke="${ink}" stroke-width="2.5"/><text x="97" y="105.5" font-size="23" text-anchor="middle">${sym}</text>` : '';
+  /* keuzekaartjes: kleiner uiltje, groot prentje, zodat kinderen hun uiltje snel herkennen */
+  if (sym && /\bcard\b/.test(cls || '')) {
+    const inner = owlBody(id, st).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+    return `<svg class="owlsvg ${cls}" viewBox="0 0 120 120" aria-hidden="true"><svg x="0" y="4" width="80" height="80" viewBox="0 0 120 120">${inner}</svg>` +
+      `<circle cx="84" cy="84" r="33" fill="#fff" stroke="${ink}" stroke-width="3"/><text x="84" y="98" font-size="40" text-anchor="middle">${sym}</text></svg>`;
+  }
   return owlBody(id, st, cls).replace(/<\/svg>$/, badge + '</svg>');
 }
 function owlBody(id, st, cls) {
@@ -3004,7 +3010,7 @@ $('#makeClass').onclick = () => {
 };
 $('#printCards').onclick = () => {
   $('#printSheet').innerHTML = profiles.map(p => { const q = loadP(p.id);
-    return `<div class="pcard">${owlSVG(p.id, stageOf(q.feathers))}<b>${owlName(p.id)}</b><div class="ln">Naam:</div></div>`; }).join('');
+    return `<div class="pcard">${owlSVG(p.id, stageOf(q.feathers), 'card')}<b>${owlName(p.id)}</b><div class="ln">Naam:</div></div>`; }).join('');
   try { window.print(); } catch (e) { alert('Afdrukken lukt hier niet. Open Uilenschool in een gewone browser of in de app.'); }
 };
 $('#clearAll').onclick = () => {
