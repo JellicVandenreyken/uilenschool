@@ -2377,6 +2377,7 @@ function padRun(gid, L) {
   if (!P.run[k]) P.run[k] = padList(gid).filter(x => best[x.id + '_' + gid + '_' + L] > 0).map(x => x.id);
   return P.run[k];
 }
+const LVNAME = ['', 'niveau één, het begin van het schooljaar', 'niveau twee, het einde van het schooljaar', 'niveau drie, de uitdaging'];
 const padComplete = (gid, L) => { const run = padRun(gid, L); return padList(gid).every(x => run.includes(x.id)); };
 
 /* avonturenpad */
@@ -2390,8 +2391,8 @@ function padHTML(g, L, list) {
     list.map((x, i) => { const s = best[x.id + '_' + g.id + '_' + L] || 0;
       return `<button class="stop a-${x.area} ${run.includes(x.id) ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-game="${x.id}" style="left:${pts[i][0]}%;top:${pts[i][1]}px" aria-label="${x.name}">` +
         `${i === nextI ? `<span class="here">${myOwl('mini')}</span>` : ''}${due.has(x.id) ? '<span class="rev">🔁</span>' : ''}${gemHTML(x, g.id)}<span class="bub">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(s)}</span></button>`; }).join('') +
-    `<button class="flag ${nextI < 0 ? 'win' : ''}" data-flag style="left:${pts[n - 1][0]}%;top:${pts[n - 1][1]}px" aria-label="${nextI < 0 ? 'Beker: opnieuw beginnen' : 'Finish'}">` +
-    `${nextI < 0 ? `<span class="here">${myOwl('mini')}</span>🏆` : '🏁'}${wins ? `<span class="wins">🏆 × ${wins}</span>` : ''}</button></div>`;
+    `<button class="flag ${nextI < 0 ? 'win' : ''}" data-flag style="left:${pts[n - 1][0]}%;top:${pts[n - 1][1]}px" aria-label="${nextI < 0 ? (L < 3 ? 'Beker: naar het volgende niveau' : 'Beker: opnieuw beginnen') : 'Finish'}">` +
+    `${nextI < 0 ? `<span class="here">${myOwl('mini')}</span>🏆${L < 3 ? `<span class="wins" style="bottom:auto;top:-30px">▶️ ${'⭐'.repeat(L + 1)}</span>` : ''}` : '🏁'}${wins ? `<span class="wins">🏆 × ${wins}</span>` : ''}</button></div>`;
 }
 
 /* schermen: wie speelt er, nest */
@@ -2637,7 +2638,7 @@ function finish() {
   if (!run.includes(cur.game.id)) run.push(cur.game.id);
   const padWin = !wasDone && pl.length > 1 && pl.every(x => run.includes(x.id));
   if (padWin) { P.wins = P.wins || {}; const wk = runKey(cur.g.id, cur.L); P.wins[wk] = (P.wins[wk] || 0) + 1;
-    extra.push([5, `🏆 Het hele avonturenpad uitgespeeld! +5 ${FEATHER}`, 'Je hebt het hele avonturenpad uitgespeeld! Vijf extra veertjes. Tik op de beker op het pad om opnieuw te beginnen.']); }
+    extra.push([5, `🏆 Het hele avonturenpad uitgespeeld! +5 ${FEATHER}`, 'Je hebt het hele avonturenpad uitgespeeld! Vijf extra veertjes. ' + (cur.L < 3 ? 'Tik op de beker op het pad en ga naar ' + LVNAME[cur.L + 1] + '.' : 'Tik op de beker op het pad om opnieuw te beginnen.')]); }
   let sticker = null;
   const left = STICKERS.filter(x => !(P.stickers || []).includes(x[0]));
   if (left.length && (window.__forceSticker || Math.random() < STICKER_CHANCE)) { sticker = pick(left); P.stickers = [...(P.stickers || []), sticker[0]]; }
@@ -2659,7 +2660,7 @@ function finish() {
   $('#rewardExtra').innerHTML = ex + (news.length ? `<div class="news">${news.join('')}</div>` : '');
   const nx = nextOnPad(cur.game, cur.g.id), nb = $('#rewardNext');
   nb.dataset.next = nx ? nx.id : '';
-  nb.innerHTML = nx ? `▶️ ${nx.ico} ${nx.name}` : padComplete(cur.g.id, cur.L) ? '🏆 Naar de beker' : '🏁 Terug naar het pad';
+  nb.innerHTML = nx ? `▶️ ${nx.ico} ${nx.name}` : padComplete(cur.g.id, cur.L) ? (cur.L < 3 ? '🏆 Naar de beker en ' + '⭐'.repeat(cur.L + 1) : '🏆 Naar de beker') : '🏁 Terug naar het pad';
   $('#reward h2').textContent = padWin ? 'Proficiat!' : 'Goed gedaan!';
   nb.setAttribute('aria-label', nx ? 'Volgend spelletje: ' + nx.name : 'Terug naar het pad');
   show('reward'); sfx('win');
@@ -2746,8 +2747,11 @@ document.addEventListener('click', e => {
   if (e.target.closest('#addBack')) { whoMode = 'list'; return renderWho(); }
   if (e.target.closest('[data-nest]')) return openNest();
   if (e.target.closest('[data-flag]')) { const g = GR(settings.grade), L = levelOf(g.id), pl = padList(g.id), run = padRun(g.id, L);
-    if (pl.every(x => run.includes(x.id))) { P.run[runKey(g.id, L)] = []; saveP(); renderMenu(); show('menu'); sfx('win');
-      return say('Een nieuwe ronde! Begin weer bij de eerste halte. Je sterren blijven bewaard.', false, true); }
+    if (pl.every(x => run.includes(x.id))) {
+      if (L < 3) { settings.levels[g.id] = L + 1; save(); renderMenu(); show('menu'); sfx('win');
+        return say(`Knap! Je gaat nu naar ${LVNAME[L + 1]}. Begin bij de eerste halte.`, false, true); }
+      P.run[runKey(g.id, L)] = []; saveP(); renderMenu(); show('menu'); sfx('win');
+      return say('Een nieuwe ronde op de uitdaging! Begin weer bij de eerste halte. Je sterren blijven bewaard.', false, true); }
     const left = pl.filter(x => !run.includes(x.id)).length;
     return say(`Nog ${left === 1 ? 'één halte' : nw(left) + ' haltes'} tot de beker.`, false, true); }
   const vw = e.target.closest('[data-view]'); if (vw) { P.view = vw.dataset.view; saveP(); return renderMenu(); }
