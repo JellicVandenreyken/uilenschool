@@ -168,13 +168,82 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 .opts.ballon .opt.right{background:#c9f2da;border-color:var(--green)}
 @keyframes bob2{50%{transform:translateY(-10px)}}
 .g-test .tile{background:#fde4d0}.tag.test{background:#fde4d0}
+/* ---------- uiltjes, nest, pad, badges, herhaling ---------- */
+.fea{width:1em;height:1em;vertical-align:-.14em;display:inline-block}
+.owlsvg{display:block}.owlsvg.mini{width:46px;height:46px}.owlsvg.card{width:110px;height:110px}.owlsvg.mid{width:90px;height:90px}.owlsvg.big{width:150px;height:150px}
+.owls{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.owlcard{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 var(--line)}
+.owlcard:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.owlcard .nm{font-size:20px}.owlcard .sub{font-size:16px;color:var(--soft)}
+.owlcard.add{border-style:dashed;justify-content:center;min-height:170px}.owlcard.add .plus{font-size:60px;line-height:1}
+.mebtn{padding:0;overflow:hidden;background:#fff0c9}
+.mebtn .owlsvg{width:56px;height:56px}
+.hero .owlbtn{border-radius:24px;padding:2px;animation:bob 3s ease-in-out infinite}
+.hero .owlbtn .owlsvg{width:76px;height:76px}
+.viewsw .lvbtn{font-size:20px;padding:6px 12px}
+.review{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff7e0;border:3px dashed var(--yellow);border-radius:24px;padding:12px 14px;margin:12px 0 4px}
+.review .rtx{flex:1;min-width:170px;font-size:19px}
+.review .rtiles{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.review .tile{min-width:130px;flex:0 1 160px;background:#fff;padding:10px 8px}
+.review .tile .ico{font-size:40px}
+.pad{position:relative;margin:8px auto 30px;max-width:620px;width:100%}
+.pad svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stop{position:absolute;transform:translate(-50%,-50%);width:118px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.stop .bub{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:var(--paper);border:4px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.stop:active .bub{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.stop .nm{font-size:15px;text-align:center;line-height:1.1;background:rgba(255,244,220,.9);border-radius:8px;padding:0 4px}
+.stop .st{font-size:17px;letter-spacing:1px;color:#d8c7a8}.stop .st b{color:var(--yellow);text-shadow:0 1px 0 #c79500}
+.stop.a-wis .bub{background:var(--wis)}.stop.a-ned .bub{background:var(--ned)}.stop.a-ruimte .bub{background:var(--ruimte)}
+.stop.a-fr .bub{background:#e8e6ff}.stop.a-en .bub{background:#ffe6ef}.stop.a-de .bub{background:#fff1c7}.stop.a-test .bub{background:#fde4d0}
+.stop.done .bub{border-color:var(--green);box-shadow:0 5px 0 #1f8a56}
+.stop.next .bub{border-color:var(--orange);box-shadow:0 5px 0 #c8553a;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 5px 0 #c8553a,0 0 0 10px rgba(255,122,89,.25)}}
+.stop .here{position:absolute;left:-36px;top:18px;animation:bob 2.4s ease-in-out infinite}
+.stop .rev{position:absolute;right:6px;top:-6px;font-size:24px}
+.pad .flag{position:absolute;transform:translate(-50%,-50%);font-size:44px}
+.gain{font-size:34px;margin-top:4px}
+.prog{width:min(360px,80vw);height:18px;background:var(--paper);border:3px solid var(--line);border-radius:99px;overflow:hidden;margin:8px auto 2px}
+.prog i{display:block;height:100%;background:var(--yellow)}
+.news{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.newscard{background:var(--paper);border:3px solid var(--yellow);border-radius:22px;padding:8px 14px;display:flex;flex-direction:column;align-items:center;font-size:17px;min-width:130px;animation:pop .6s}
+.newscard .emo{font-size:60px}
+#nestScene svg{width:100%;max-width:640px;display:block;margin:10px auto;border-radius:26px}
+.nestinfo{text-align:center;font-size:20px}
+.nestinfo .fcount{font-size:40px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:6px 0}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:14px}
+.badge .medal{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:#eee6d6;border:5px solid #d8c7a8;filter:grayscale(1);opacity:.55}
+.badge.l1 .medal{background:#ffe9d1;border-color:#cd8b4e;filter:none;opacity:1}
+.badge.l2 .medal{background:#fff3b8;border-color:#e3a900;filter:none;opacity:1;box-shadow:0 0 0 4px #fff7d6}
+.badge .bn{font-size:16px}.badge .bl{color:var(--soft);font-size:13px}
+.adminrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.adminrow .owlsvg{width:44px;height:44px}
+@media (max-width:560px){.menuhead h1{flex:1;min-width:0}.menuhead .mebtn{order:2}.menuhead .lv{order:3;width:auto;margin-left:0}.menuhead .viewsw{margin-left:auto}}
 </style>
 </head>
 <body>
 
-<section id="home" class="screen on">
+<section id="who" class="screen on">
   <div class="hero">
     <div class="owl">🦉</div>
+    <div><h1>Uilenschool</h1><p>Wie speelt er? Tik op jouw uil.</p></div>
+  </div>
+  <div class="owls" id="owlList"></div>
+  <div class="foot"><button class="linkbtn" data-grown>Voor juf, meester en ouders ⚙️</button></div>
+</section>
+
+<section id="nest" class="screen">
+  <div class="bar"><button class="round" id="nestBack" aria-label="Terug">↩️</button><h2 id="nestTitle" style="margin:0 8px;flex:1"></h2><button class="round say" id="nestSay" aria-label="Nog eens horen">🔊</button></div>
+  <div id="nestScene"></div>
+  <div class="nestinfo" id="nestInfo"></div>
+  <div class="group"><h2>🏅 Mijn badges</h2></div>
+  <div id="badgeList"></div>
+  <div class="btnrow"><button class="bigbtn alt" id="switchOwl">🔄 Ander uiltje</button></div>
+</section>
+
+<section id="home" class="screen">
+  <div class="hero">
+    <button class="owlbtn mebtn2" data-nest aria-label="Mijn nest" id="homeOwl"></button>
     <div><h1>Uilenschool</h1><p>Kies je klas</p></div>
   </div>
   <div id="classList"></div>
@@ -186,6 +255,8 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
     <button class="round" id="toClasses" aria-label="Andere klas">↩️</button>
     <h1 id="menuTitle"></h1>
     <div class="lv" id="lvSwitch"></div>
+    <div class="lv viewsw" id="viewSw"></div>
+    <button class="round mebtn" data-nest id="menuOwl" aria-label="Mijn nest"></button>
   </div>
   <div id="groups"></div>
   <div class="foot"><button class="linkbtn" data-grown>Voor juf, meester en ouders ⚙️</button></div>
@@ -204,12 +275,14 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 </section>
 
 <section id="reward" class="screen">
-  <div class="big">🦉</div>
+  <div id="rewardOwl"></div>
   <h2>Goed gedaan!</h2>
   <div class="stars" id="rewardStars"></div>
+  <div id="rewardExtra"></div>
   <div class="btnrow">
     <button class="bigbtn" id="againBtn">🔁 Nog eens</button>
     <button class="bigbtn alt" id="rewardHome">🏠 Andere spelletjes</button>
+    <button class="bigbtn alt" data-nest>🪺 Mijn nest</button>
   </div>
 </section>
 
@@ -223,8 +296,20 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
     <label for="rate">Spreektempo</label>
     <input id="rate" type="range" min="0.6" max="1.2" step="0.05">
     <label><input type="checkbox" id="sfx"> Geluidjes bij goed/fout</label>
-    <p><button class="linkbtn" id="testVoice">🔊 Test de stem</button> &nbsp; <button class="linkbtn" id="resetStars">Sterren wissen</button></p>
+    <p><button class="linkbtn" id="testVoice">🔊 Test de stem</button></p>
     <p class="small">Het niveau kies je bovenaan in het spelmenu van elke klas: ⭐ = begin van het schooljaar, ⭐⭐ = einde van het schooljaar, ⭐⭐⭐ = uitdaging (in de hoogste klas van een spel een extra moeilijke versie, anders een opstap naar de volgende klas).</p>
+  </div>
+
+  <h3>Uiltjes en voortgang</h3>
+  <p class="small">Elk kind kiest bij het opstarten een eigen gekleurd uiltje (tot zes per toestel). Er worden geen namen gevraagd. Per uiltje worden de sterren, het gekozen leerjaar en het niveau apart bewaard.</p>
+  <p class="small"><b>Veertjes en nest.</b> Elke ster levert een veertje op. Met veertjes groeit de uil (ei → kuikentje → jonge uil → uil → wijze uil → meesteruil) en komen er spulletjes in het nest. Er is niets te koop en kinderen worden niet met elkaar vergeleken.<br>
+  <b>Avonturenpad.</b> In het spelmenu staan de spelletjes als haltes op een pad; de volgende halte licht op. Met 🔲 schakel je naar de gewone tegels per domein.<br>
+  <b>Badges per leerdomein.</b> <i>Ontdekker</i> (brons): elk spel van dat domein in die klas minstens één keer gespeeld. <i>Kampioen</i> (goud): elk spel 3 sterren op niveau ⭐⭐ of ⭐⭐⭐ (einde schooljaar). De domeinen volgen de tabel met minimumdoelen hieronder.<br>
+  <b>Nog eens oefenen.</b> Een spel met maar 1 ster komt na twee dagen terug bovenaan het menu. Wie het dan opnieuw speelt en 2 of 3 sterren haalt, krijgt 2 extra veertjes.</p>
+  <div class="panel"><div id="profAdmin"></div>
+    <label for="progProf">Voortgang bekijken</label>
+    <select id="progProf"></select> <select id="progGrade"></select>
+    <table class="goals" id="progTable"></table>
   </div>
 
   <h3>Spelvormen</h3>
@@ -247,7 +332,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   </div>
 
   <h3>Privacy</h3>
-  <p class="small">Alles draait lokaal. Er wordt niets naar het internet gestuurd; de sterren en instellingen worden enkel op dit toestel bewaard.</p>
+  <p class="small">Alles draait lokaal. Er wordt niets naar het internet gestuurd; de uiltjes, sterren, veertjes, badges en instellingen worden enkel op dit toestel bewaard. Let op: in Safari op iPhone of iPad kan de browser die gegevens wissen als de website een week niet gebruikt wordt. Zet Uilenschool daarom op het beginscherm of gebruik de app.</p>
 </section>
 
 <script>
@@ -2088,20 +2173,208 @@ let cur = null;
 
 const levelOf = gid => settings.levels[gid] || 1;
 const gamesFor = gid => GAMES.filter(x => x.grades[gid] && (!x.lang || settings.langs[x.lang] !== false) && (!x.test || settings.tests[x.test] !== false));
-const save = () => store.set('settings', settings);
+const save = () => { store.set('settings', settings); if (P) { P.grade = settings.grade; P.levels = settings.levels; saveP(); } };
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
 function starHTML(n) { return [0, 1, 2].map(i => i < n ? '<b>★</b>' : '★').join(''); }
+
+/* =====================================================================
+   Uiltjes: één profiel per kind (geen namen), veertjes, nest, badges, herhaling
+   ===================================================================== */
+const OWLS = [
+  { id: 'oranje', c: '#ff9f68', d: '#d9703f', n: 'oranje' }, { id: 'blauw', c: '#6aa9f0', d: '#3f7fc9', n: 'blauwe' },
+  { id: 'groen', c: '#63c27a', d: '#3d9a55', n: 'groene' }, { id: 'paars', c: '#a98be0', d: '#7d5fc0', n: 'paarse' },
+  { id: 'roze', c: '#f28bb5', d: '#cf5f8d', n: 'roze' }, { id: 'geel', c: '#f2c94c', d: '#c49a1c', n: 'gele' }];
+const OWL = id => OWLS.find(o => o.id === id) || OWLS[0];
+const owlName = id => cap(OWL(id).n) + ' uil';
+let profiles = store.get('profiles', null);
+if (!Array.isArray(profiles) || !profiles.length) {
+  /* eerste keer met uiltjes: de bestaande sterren gaan naar het oranje uiltje */
+  profiles = [{ id: 'oranje' }]; store.set('profiles', profiles);
+  if (!store.get('p_oranje', null)) store.set('p_oranje', { best, grade: settings.grade, levels: settings.levels || {} });
+}
+let P = null;
+const blankP = () => ({ best: {}, feathers: 0, badges: {}, review: {}, grade: null, levels: {}, view: null });
+const loadP = id => Object.assign(blankP(), store.get('p_' + id, {}), { id });
+function saveP() { if (P) store.set('p_' + P.id, P); }
+function selectProfile(id) {
+  P = loadP(id); best = P.best; settings.grade = P.grade && GR(P.grade) ? P.grade : null; settings.levels = P.levels;
+  store.set('cur', id); save();
+}
+/* dagnummer in lokale tijd */
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+
+/* groei en nest */
+const STAGES = [[0, 'een ei'], [5, 'een kuikentje'], [20, 'een jonge uil'], [50, 'een echte uil'], [100, 'een wijze uil'], [200, 'een meesteruil']];
+const NEST = [[3, '🍂', 'herfstblaadjes'], [10, '🍄', 'een paddenstoel'], [18, '🌸', 'een bloem'], [27, '🏮', 'een lampje'], [37, '📚', 'boekjes'],
+  [48, '🐞', 'een lieveheersbeestje'], [60, '🎈', 'een ballon'], [73, '🔭', 'een verrekijker'], [87, '🌙', 'de maan'], [102, '⭐', 'een ster'],
+  [118, '🦋', 'een vlinder'], [135, '🎀', 'een strik'], [153, '🍎', 'een appel'], [172, '🌈', 'een regenboog']];
+const NEST_POS = [[45, 240, 30], [332, 236, 34], [92, 242, 28], [300, 128, 34], [372, 240, 30], [258, 230, 22], [66, 120, 40], [352, 182, 30],
+  [345, 60, 40], [262, 46, 26], [112, 66, 30], [200, 244, 22], [150, 244, 24], [160, 50, 44]];
+const stageOf = f => STAGES.filter(x => f >= x[0]).length - 1;
+const itemsOf = f => NEST.filter(x => f >= x[0]).length;
+function nextGoal(f) {
+  const g = STAGES.find(x => x[0] > f), it = NEST.find(x => x[0] > f);
+  if (!g && !it) return null;
+  const grow = g && (!it || g[0] <= it[0]), to = grow ? g[0] : it[0];
+  const all = [0, ...STAGES.map(x => x[0]), ...NEST.map(x => x[0])].filter(x => x <= f);
+  return { need: to - f, from: Math.max(...all), to, grow };
+}
+const FEATHER = '<svg class="fea" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 2.5C12 3.5 6 9 5 17l-2 4 1 1 4-2c8-1 12.5-7 12.5-17.5z" fill="#ffc93c" stroke="#3a2e28" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.5 19.5 16 8" stroke="#3a2e28" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const veer = n => n === 1 ? 'één veertje' : nw(n) + ' veertjes';
+function goalText(f) {
+  const ng = nextGoal(f);
+  if (!ng) return ['Je uil is helemaal volgroeid. Het nest is vol!', 'Je uil is helemaal volgroeid en je nest is vol. Knap!'];
+  const w = ng.grow ? 'je uil groeit' : 'er komt iets nieuws in je nest';
+  return [`Nog ${ng.need} ${ng.need === 1 ? 'veertje' : 'veertjes'} en ${w}.`, `Nog ${veer(ng.need)} en ${w}.`];
+}
+function progHTML(f) {
+  const ng = nextGoal(f), pct = ng ? Math.round(100 * (f - ng.from) / (ng.to - ng.from)) : 100;
+  return `<div class="prog" role="img" aria-label="${goalText(f)[0]}"><i style="width:${pct}%"></i></div><div class="small">${goalText(f)[0]}</div>`;
+}
+
+/* de uil zelf: getekend in SVG, groeit mee */
+function owlSVG(id, st, cls) {
+  const o = OWL(id), ink = '#3a2e28';
+  if (st <= 0) return `<svg class="owlsvg ${cls || ''}" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="42" fill="#fff8e8" stroke="${ink}" stroke-width="3"/>` +
+    `<circle cx="46" cy="58" r="7" fill="${o.c}"/><circle cx="72" cy="80" r="9" fill="${o.c}"/><circle cx="52" cy="96" r="5" fill="${o.c}"/><circle cx="76" cy="50" r="4" fill="${o.c}"/>` +
+    `<path d="M38 70 l8 -6 l7 7 l8 -7 l7 6" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+  const sc = [0, .62, .76, .88, 1, 1][st];
+  let g = '';
+  if (st >= 2) g += `<polygon points="28,40 30,12 48,32" fill="${o.d}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><polygon points="92,40 90,12 72,32" fill="${o.d}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`;
+  else g += `<path d="M52 30 q4 -12 8 0 q4 -12 8 0" fill="${o.c}" stroke="${ink}" stroke-width="2.5"/>`;
+  g += `<ellipse cx="60" cy="68" rx="40" ry="44" fill="${o.c}" stroke="${ink}" stroke-width="3"/>`;
+  g += `<ellipse cx="22" cy="78" rx="9" ry="22" fill="${o.d}" stroke="${ink}" stroke-width="2.5" transform="rotate(12 22 78)"/><ellipse cx="98" cy="78" rx="9" ry="22" fill="${o.d}" stroke="${ink}" stroke-width="2.5" transform="rotate(-12 98 78)"/>`;
+  g += `<ellipse cx="60" cy="84" rx="25" ry="25" fill="#fff3e0" stroke="${ink}" stroke-width="2"/>`;
+  if (st >= 3) g += `<path d="M50 80 q4 4 8 0 M62 80 q4 4 8 0 M56 92 q4 4 8 0" fill="none" stroke="${o.d}" stroke-width="2.4" stroke-linecap="round"/>`;
+  g += `<circle cx="44" cy="54" r="14" fill="#fff" stroke="${ink}" stroke-width="2.5"/><circle cx="76" cy="54" r="14" fill="#fff" stroke="${ink}" stroke-width="2.5"/>`;
+  g += `<circle cx="46" cy="56" r="6.5" fill="${ink}"/><circle cx="74" cy="56" r="6.5" fill="${ink}"/><circle cx="48" cy="53" r="2.2" fill="#fff"/><circle cx="76" cy="53" r="2.2" fill="#fff"/>`;
+  if (st >= 4) g += `<circle cx="44" cy="54" r="17" fill="none" stroke="${ink}" stroke-width="3"/><circle cx="76" cy="54" r="17" fill="none" stroke="${ink}" stroke-width="3"/><path d="M59 52 q1 -3 2 0" stroke="${ink}" stroke-width="3" fill="none"/>`;
+  g += `<polygon points="53,66 67,66 60,77" fill="#ffb020" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`;
+  g += `<ellipse cx="48" cy="111" rx="7" ry="4" fill="#ffb020" stroke="${ink}" stroke-width="2"/><ellipse cx="72" cy="111" rx="7" ry="4" fill="#ffb020" stroke="${ink}" stroke-width="2"/>`;
+  if (st >= 5) g += `<polygon points="60,4 92,16 60,28 28,16" fill="${ink}"/><rect x="44" y="18" width="32" height="12" fill="${ink}"/><path d="M90 16 v14" stroke="#ffc93c" stroke-width="3"/><circle cx="90" cy="32" r="3.5" fill="#ffc93c"/>`;
+  return `<svg class="owlsvg ${cls || ''}" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(60 116) scale(${sc}) translate(-60 -116)">${g}</g></svg>`;
+}
+const myOwl = cls => owlSVG(P.id, stageOf(P.feathers), cls);
+
+/* badges per leerdomein en klas */
+const BADGE_NAME = { wis: 'Rekenuil', ruimte: 'Meetuil', ned: 'Taaluil', fr: 'Franse uil', en: 'Engelse uil', de: 'Duitse uil', test: 'Schoolklare uil' };
+const badgeName = (a, g) => a === 'ruimte' && g.k ? 'Vormenuil' : BADGE_NAME[a];
+const AREA = id => AREAS.find(a => a.id === id);
+function badgeState(gid, area, b) {
+  b = b || best;
+  const list = gamesFor(gid).filter(x => x.area === area); if (!list.length) return null;
+  const mx = (x, ls) => Math.max(0, ...ls.map(L => b[x.id + '_' + gid + '_' + L] || 0));
+  const played = list.filter(x => mx(x, [1, 2, 3]) > 0).length, gold = list.filter(x => mx(x, [2, 3]) >= 3).length;
+  return { total: list.length, played, gold, lvl: gold === list.length ? 2 : played === list.length ? 1 : 0 };
+}
+function newBadges(gid) {
+  const out = [];
+  AREAS.forEach(a => { const st = badgeState(gid, a.id), k = gid + '_' + a.id;
+    if (st && st.lvl > (P.badges[k] || 0)) { P.badges[k] = st.lvl; out.push([a.id, st.lvl]); } });
+  return out;
+}
+function badgeHTML(gid, area, lvl) {
+  const g = GR(gid);
+  return `<div class="badge l${lvl}"><span class="medal">${AREA(area).ico}</span><span class="bn">${badgeName(area, g)}</span><span class="bl">${lvl === 2 ? '🏆 Kampioen' : lvl === 1 ? 'Ontdekker' : 'nog niet'} · ${g.name}</span></div>`;
+}
+
+/* nog eens oefenen: spelletjes met 1 ster komen na twee dagen terug */
+const REVIEW_DAYS = 2;
+const dueReviews = gid => Object.values(P.review).filter(r => r.grade === gid && r.due <= today() && gamesFor(gid).some(x => x.id === r.game));
+function reviewHTML(g) {
+  const due = dueReviews(g.id).slice(0, 3); if (!due.length) return '';
+  return `<div class="review"><button class="round say" data-say="De uil wil nog eens oefenen. Tik op een spelletje en verdien extra veertjes." aria-label="Voorlezen">🦉</button>` +
+    `<div class="rtx">De uil wil nog eens oefenen!<div class="small">Speel opnieuw en verdien extra veertjes ${FEATHER}</div></div><div class="rtiles">` +
+    due.map(r => { const x = GAMES.find(y => y.id === r.game);
+      return `<button class="tile" data-game="${x.id}" data-lvl="${r.L}"><span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="small">niveau ${'⭐'.repeat(r.L)}</span></button>`; }).join('') + '</div></div>';
+}
+
+/* avonturenpad */
+function padHTML(g, L, list) {
+  const H = 156, xs = [24, 50, 76, 50], n = list.length + 1;
+  const pts = Array.from({ length: n }, (_, i) => [xs[i % 4], i * H + 80]);
+  const nextI = list.findIndex(x => !(best[x.id + '_' + g.id + '_' + L] > 0));
+  const due = new Set(dueReviews(g.id).filter(r => r.L === L).map(r => r.game));
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+  return `<div class="pad" style="height:${n * H}px"><svg viewBox="0 0 100 ${n * H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#e3cc9f" stroke-width="12" stroke-dasharray="1 18" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>` +
+    list.map((x, i) => { const s = best[x.id + '_' + g.id + '_' + L] || 0;
+      return `<button class="stop a-${x.area} ${s ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-game="${x.id}" style="left:${pts[i][0]}%;top:${pts[i][1]}px" aria-label="${x.name}">` +
+        `${i === nextI ? `<span class="here">${myOwl('mini')}</span>` : ''}${due.has(x.id) ? '<span class="rev">🔁</span>' : ''}<span class="bub">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(s)}</span></button>`; }).join('') +
+    `<div class="flag" style="left:${pts[n - 1][0]}%;top:${pts[n - 1][1]}px">${nextI < 0 ? '🏆' : '🏁'}</div></div>`;
+}
+
+/* schermen: wie speelt er, nest */
+let whoMode = 'list';
+function renderWho() {
+  const box = $('#owlList');
+  if (whoMode === 'add') {
+    const free = OWLS.filter(o => !profiles.some(p => p.id === o.id));
+    box.innerHTML = free.map(o => `<button class="owlcard" data-newowl="${o.id}">${owlSVG(o.id, 3, 'card')}<span class="nm">${owlName(o.id)}</span></button>`).join('') +
+      `<button class="owlcard add" id="addBack"><span class="plus">↩️</span><span class="nm">Terug</span></button>`;
+    return;
+  }
+  box.innerHTML = profiles.map(p => { const q = loadP(p.id);
+    return `<button class="owlcard" data-prof="${p.id}">${owlSVG(p.id, stageOf(q.feathers), 'card')}<span class="nm">${owlName(p.id)}</span><span class="sub">${FEATHER} ${q.feathers}${q.grade && GR(q.grade) ? ' · ' + GR(q.grade).name : ''}</span></button>`; }).join('') +
+    (profiles.length < OWLS.length ? `<button class="owlcard add" id="addOwl"><span class="plus">➕</span><span class="nm">Nieuw uiltje</span></button>` : '');
+}
+function chooseProfile(id) {
+  selectProfile(id);
+  say(`Dag ${OWL(id).n} uil!`);
+  if (settings.grade) { renderMenu(); show('menu'); } else { renderHome(); show('home'); }
+}
+let nestBack = 'menu';
+function nestSpeech() {
+  const f = P.feathers;
+  return `Dit is het nest van de ${OWL(P.id).n} uil. Je uil is ${STAGES[stageOf(f)][1]}. Je hebt ${veer(f)}. ${goalText(f)[1]}`;
+}
+function renderNest() {
+  const f = P.feathers, st = stageOf(f), its = itemsOf(f);
+  $('#nestTitle').textContent = 'Het nest van de ' + OWL(P.id).n + ' uil';
+  const items = NEST.slice(0, its).map((x, i) => { const p = NEST_POS[i]; return `<text x="${p[0]}" y="${p[1]}" font-size="${p[2]}" text-anchor="middle">${x[1]}</text>`; }).join('');
+  $('#nestScene').innerHTML = `<svg viewBox="0 0 400 280" role="img" aria-label="Het nest van je uil">` +
+    `<rect width="400" height="280" fill="#dff0ff"/><circle cx="60" cy="40" r="80" fill="#eef7ff"/>` +
+    `<path d="M-10 250 Q120 236 200 240 T410 232 L410 262 Q260 262 200 266 T-10 276 Z" fill="#a0703f" stroke="#7a5230" stroke-width="3"/>` +
+    `<path d="M300 240 q30 -40 70 -50" stroke="#a0703f" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="372" cy="186" rx="14" ry="8" fill="#7cc576"/>` +
+    `<ellipse cx="200" cy="226" rx="86" ry="26" fill="#b98550" stroke="#7a5230" stroke-width="3"/>` +
+    `<svg x="135" y="92" width="130" height="130" viewBox="0 0 120 120">${owlSVG(P.id, st).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>` +
+    `<path d="M118 224 q82 32 164 0 q-6 22 -82 26 q-76 -4 -82 -26z" fill="#c9965e" stroke="#7a5230" stroke-width="3"/>` +
+    `<path d="M135 236 l30 -6 M180 244 l34 -8 M230 240 l32 -10 M150 246 l24 2" stroke="#7a5230" stroke-width="2.5" stroke-linecap="round"/>` +
+    items + '</svg>';
+  $('#nestInfo').innerHTML = `<div class="fcount">${FEATHER} ${f}</div><div>Je uil is ${STAGES[st][1]}.</div>${progHTML(f)}`;
+  const g = settings.grade && GR(settings.grade);
+  let h = '';
+  if (g) h += `<div class="badges">${AREAS.map(a => { const s2 = badgeState(g.id, a.id); return s2 ? badgeHTML(g.id, a.id, Math.max(s2.lvl, P.badges[g.id + '_' + a.id] || 0)) : ''; }).join('')}</div>`;
+  const other = Object.entries(P.badges).filter(([k, v]) => v > 0 && (!g || !k.startsWith(g.id + '_')));
+  if (other.length) h += `<p class="small">Uit andere klassen:</p><div class="badges">${other.map(([k, v]) => { const [gid, a] = k.split('_'); return GR(gid) && AREA(a) ? badgeHTML(gid, a, v) : ''; }).join('')}</div>`;
+  if (!h) h = '<p class="small">Kies eerst een klas. Speel elk spelletje van een domein en verdien een badge.</p>';
+  $('#badgeList').innerHTML = h;
+}
+function openNest() {
+  if (!P) return;
+  nestBack = document.querySelector('.screen.on').id; if (nestBack === 'nest') nestBack = 'menu';
+  renderNest(); show('nest'); say(nestSpeech());
+}
 
 function renderHome() {
   const band = (title, list) => `<div class="band"><h2>${title}</h2><div class="classes">` + list.map(g =>
     `<button class="cls ${g.k ? 'k' : 'l'}" data-grade="${g.id}"><span class="ico">${g.ico}</span><span class="nm">${g.name}</span><span class="sub">${gamesFor(g.id).length} spelletjes</span></button>`).join('') + '</div></div>';
   $('#classList').innerHTML = band('Kleuterschool', GRADES.filter(g => g.k)) + band('Lagere school', GRADES.filter(g => !g.k));
+  $('#homeOwl').innerHTML = myOwl();
 }
 function renderMenu() {
   const g = GR(settings.grade), L = levelOf(g.id);
   $('#menuTitle').textContent = g.ico + ' ' + g.name;
   $('#lvSwitch').innerHTML = [1, 2, 3].map(n => `<button class="lvbtn ${n === L ? 'on' : ''}" data-level="${n}" aria-label="Niveau ${n}" title="${['', 'Begin schooljaar', 'Einde schooljaar', 'Uitdaging'][n]}">${'⭐'.repeat(n)}</button>`).join('');
-  $('#groups').innerHTML = AREAS.map(a => {
+  const view = P.view || (g.k || g.id === 'L1' ? 'pad' : 'tegels');
+  $('#viewSw').innerHTML = [['pad', '🗺️', 'Avonturenpad'], ['tegels', '🔲', 'Alle spelletjes per domein']].map(v =>
+    `<button class="lvbtn ${v[0] === view ? 'on' : ''}" data-view="${v[0]}" aria-label="${v[2]}" title="${v[2]}">${v[1]}</button>`).join('');
+  $('#menuOwl').innerHTML = myOwl();
+  if (view === 'pad') {
+    const all = []; AREAS.forEach(a => all.push(...gamesFor(g.id).filter(x => x.area === a.id)));
+    $('#groups').innerHTML = reviewHTML(g) + padHTML(g, L, all);
+    return;
+  }
+  $('#groups').innerHTML = reviewHTML(g) + AREAS.map(a => {
     const list = gamesFor(g.id).filter(x => x.area === a.id); if (!list.length) return '';
     return `<div class="group g-${a.id}"><h2>${a.ico} ${(g.k && AREAS_K[a.id]) || a.title}</h2><div class="tiles">` +
       list.map(x => `<button class="tile" data-game="${x.id}"><span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(best[x.id + '_' + g.id + '_' + L] || 0)}</span></button>`).join('') + '</div></div>';
@@ -2136,8 +2409,8 @@ function transformQ(q, form, g) {
   if (form === 'tik' && q.tap) return Object.assign({}, q, { form, tapq: true, text: q.tap.text, say: q.tap.text, stage: '' });
   return Object.assign({}, q, { form: form === 'ballon' ? 'ballon' : 'kies' });
 }
-function startGame(id) {
-  const g = GR(settings.grade), game = GAMES.find(x => x.id === id), L = levelOf(g.id);
+function startGame(id, Lover) {
+  const g = GR(settings.grade), game = GAMES.find(x => x.id === id), L = Lover || levelOf(g.id);
   const forms = formsFor(game, g, L), fk = game.id + '_' + g.id, rot = store.get('forms', {}), idx = rot[fk] || 0;
   rot[fk] = idx + 1; store.set('forms', rot);
   cur = { game, g, L, form: forms[idx % forms.length], idx: 0, score: 0, results: [], seen: new Set() };
@@ -2246,10 +2519,29 @@ function tapDone() {
 }
 function finish() {
   const s = cur.score >= 5 ? 3 : cur.score >= 3 ? 2 : 1, key = cur.game.id + '_' + cur.g.id + '_' + cur.L;
-  if (s > (best[key] || 0)) { best[key] = s; store.set('best', best); }
+  if (s > (best[key] || 0)) best[key] = s;
+  /* veertjes, herhaling, groei, nest en badges */
+  const f0 = P.feathers, rv = P.review[key]; let bonus = 0;
+  if (s === 1) { if (!rv) P.review[key] = { game: cur.game.id, grade: cur.g.id, L: cur.L, due: today() + REVIEW_DAYS }; else if (rv.due <= today()) rv.due = today() + REVIEW_DAYS; }
+  else if (rv) { if (rv.due <= today()) bonus = 2; delete P.review[key]; }
+  P.feathers += s + bonus;
+  const f1 = P.feathers, grew = stageOf(f1) > stageOf(f0), items = NEST.slice(itemsOf(f0), itemsOf(f1)), badges = newBadges(cur.g.id);
+  saveP();
+  $('#rewardOwl').innerHTML = owlSVG(P.id, stageOf(f1), 'big');
   $('#rewardStars').innerHTML = starHTML(s);
+  let ex = `<div class="gain">+${s + bonus} ${FEATHER}</div>` + (bonus ? '<div class="small">Extra veertjes omdat je nog eens oefende!</div>' : '') + progHTML(f1);
+  const news = [];
+  if (grew) news.push(`<div class="newscard">${owlSVG(P.id, stageOf(f1), 'mid')}<span>Je uil is gegroeid!</span></div>`);
+  items.forEach(x => news.push(`<div class="newscard"><span class="emo">${x[1]}</span><span>Nieuw in je nest</span></div>`));
+  badges.forEach(b => news.push(`<div class="newscard">${badgeHTML(cur.g.id, b[0], b[1])}</div>`));
+  $('#rewardExtra').innerHTML = ex + (news.length ? `<div class="news">${news.join('')}</div>` : '');
   show('reward'); sfx('win');
-  say(`Goed gedaan! Je hebt ${N[s]} ${s === 1 ? 'ster' : 'sterren'}.`);
+  let sp = `Goed gedaan! Je hebt ${N[s]} ${s === 1 ? 'ster' : 'sterren'} en ${veer(s + bonus)}.`;
+  if (bonus) sp += ' Extra veertjes, omdat je nog eens oefende!';
+  if (grew) sp += ` Hoera! Je uil is gegroeid. Het is nu ${STAGES[stageOf(f1)][1]}.`;
+  items.forEach(x => sp += ` Er is iets nieuws in je nest: ${x[2]}.`);
+  badges.forEach(b => sp += b[1] === 2 ? ` Je bent kampioen! Gouden badge: ${badgeName(b[0], cur.g)}.` : ` Je hebt een nieuwe badge: ${badgeName(b[0], cur.g)}.`);
+  say(sp);
   const bits = ['⭐', '🎉', '🌟', '🎈', '✨'];
   for (let i = 0; i < 26; i++) {
     const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(bits);
@@ -2289,14 +2581,47 @@ function renderGrown() {
   $('#rate').value = settings.rate; $('#sfx').checked = settings.sfx; fillVoiceSelect(); renderLangs(); $('#voiceHelp').textContent = VOICE_HELP;
   $('#goalGrade').innerHTML = GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
   $('#goalGrade').value = settings.grade || 'K3';
-  renderGoals();
+  renderGoals(); renderProfAdmin();
+}
+function renderProfAdmin() {
+  $('#profAdmin').innerHTML = profiles.map(p => { const q = loadP(p.id);
+    return `<div class="adminrow">${owlSVG(p.id, stageOf(q.feathers))}<b>${owlName(p.id)}</b><span class="small">${q.feathers} veertjes · ${q.grade && GR(q.grade) ? GR(q.grade).name : 'nog geen klas'}</span>` +
+      `<button class="linkbtn" data-reset="${p.id}">Voortgang wissen</button>${profiles.length > 1 ? `<button class="linkbtn" data-del="${p.id}">Uiltje verwijderen</button>` : ''}</div>`; }).join('');
+  const pp = $('#progProf'), keep = pp.value;
+  pp.innerHTML = profiles.map(p => `<option value="${p.id}">${owlName(p.id)}</option>`).join('');
+  pp.value = profiles.some(p => p.id === keep) ? keep : (P ? P.id : profiles[0].id);
+  const q = loadP(pp.value), pg = $('#progGrade');
+  if (!pg.options.length) pg.innerHTML = GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+  if (!pg.dataset.touched) pg.value = q.grade && GR(q.grade) ? q.grade : (settings.grade || 'K3');
+  renderProg();
+}
+function renderProg() {
+  const q = loadP($('#progProf').value), gid = $('#progGrade').value, g = GR(gid);
+  const rows = AREAS.map(a => { const st = badgeState(gid, a.id, q.best); if (!st) return '';
+    const lvl = Math.max(st.lvl, q.badges[gid + '_' + a.id] || 0);
+    const rv = Object.values(q.review).filter(r => r.grade === gid && GAMES.find(x => x.id === r.game && x.area === a.id))
+      .map(r => { const x = GAMES.find(y => y.id === r.game); return `${x.ico} ${x.name} (${'⭐'.repeat(r.L)}${r.due <= today() ? ', nu' : ', over ' + (r.due - today()) + ' d.'})`; });
+    return `<tr><td>${a.ico} ${(g.k && AREAS_K[a.id]) || a.title}</td><td>${lvl === 2 ? '🏆 Kampioen' : lvl === 1 ? '🥉 Ontdekker' : '–'}</td><td>${st.played}/${st.total}</td><td>${st.gold}/${st.total}</td><td class="small">${rv.join('<br>') || '–'}</td></tr>`; }).join('');
+  $('#progTable').innerHTML = `<tr><th>Domein</th><th>Badge</th><th>Gespeeld</th><th>3 sterren op ⭐⭐/⭐⭐⭐</th><th>Nog eens oefenen</th></tr>` + rows;
 }
 let grownBack = 'home';
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const gr = e.target.closest('[data-grade]'); if (gr) return openGrade(gr.dataset.grade);
-  const t = e.target.closest('[data-game]'); if (t) return startGame(t.dataset.game);
+  const pf = e.target.closest('[data-prof]'); if (pf) return chooseProfile(pf.dataset.prof);
+  const no = e.target.closest('[data-newowl]'); if (no) { profiles.push({ id: no.dataset.newowl }); store.set('profiles', profiles); whoMode = 'list'; return chooseProfile(no.dataset.newowl); }
+  if (e.target.closest('#addOwl')) { whoMode = 'add'; renderWho(); return say('Kies een kleur voor je nieuwe uiltje.'); }
+  if (e.target.closest('#addBack')) { whoMode = 'list'; return renderWho(); }
+  if (e.target.closest('[data-nest]')) return openNest();
+  const vw = e.target.closest('[data-view]'); if (vw) { P.view = vw.dataset.view; saveP(); return renderMenu(); }
+  const rs = e.target.closest('[data-reset]'); if (rs) { if (confirm('Alle sterren, veertjes en badges van de ' + OWL(rs.dataset.reset).n + ' uil wissen?')) {
+      const q = loadP(rs.dataset.reset), fresh = Object.assign(blankP(), { id: q.id, grade: q.grade, levels: q.levels }); store.set('p_' + q.id, fresh);
+      if (P && P.id === q.id) selectProfile(q.id); renderProfAdmin(); } return; }
+  const dl = e.target.closest('[data-del]'); if (dl) { const id = dl.dataset.del; if (profiles.length > 1 && confirm('De ' + OWL(id).n + ' uil en al zijn voortgang verwijderen?')) {
+      profiles = profiles.filter(p => p.id !== id); store.set('profiles', profiles); try { localStorage.removeItem('uil_p_' + id); } catch (x) {}
+      if (P && P.id === id) { P = null; selectProfile(profiles[0].id); grownBack = 'who'; } renderProfAdmin(); } return; }
+  const t = e.target.closest('[data-game]'); if (t) return startGame(t.dataset.game, t.dataset.lvl ? +t.dataset.lvl : undefined);
   const lv = e.target.closest('[data-level]'); if (lv) { settings.levels[settings.grade] = +lv.dataset.level; save(); return renderMenu(); }
   const o = e.target.closest('.opt'); if (o) return answer(+o.dataset.i, o);
   const ky = e.target.closest('[data-key]'); if (ky) return keyPress(ky.dataset.key);
@@ -2309,8 +2634,17 @@ $('#sayBtn').onclick = () => cur && say(cur.q.say || cur.q.text);
 $('#homeBtn').onclick = () => { stopSpeech(); renderMenu(); show('menu'); };
 $('#toClasses').onclick = () => { renderHome(); show('home'); };
 $('#rewardHome').onclick = () => { renderMenu(); show('menu'); };
-$('#againBtn').onclick = () => startGame(cur.game.id);
-$('#grownHome').onclick = () => { if (grownBack === 'menu') renderMenu(); else renderHome(); show(grownBack === 'menu' ? 'menu' : 'home'); };
+$('#againBtn').onclick = () => startGame(cur.game.id, cur.L);
+$('#nestBack').onclick = () => { stopSpeech(); if (nestBack === 'reward' || nestBack === 'menu') { if (settings.grade) { renderMenu(); return show('menu'); } } if (nestBack === 'home' || !settings.grade) { renderHome(); return show('home'); } renderMenu(); show('menu'); };
+$('#nestSay').onclick = () => say(nestSpeech());
+$('#switchOwl').onclick = () => { stopSpeech(); whoMode = 'list'; renderWho(); show('who'); say('Wie speelt er? Tik op jouw uil.'); };
+$('#progProf').onchange = () => { $('#progGrade').dataset.touched = ''; delete $('#progGrade').dataset.touched; renderProfAdmin(); };
+$('#progGrade').onchange = () => { $('#progGrade').dataset.touched = '1'; renderProg(); };
+$('#grownHome').onclick = () => { const b = P ? grownBack : 'who';
+  if (b === 'menu' && settings.grade) { renderMenu(); return show('menu'); }
+  if (b === 'nest') { renderNest(); return show('nest'); }
+  if (b === 'home') { renderHome(); return show('home'); }
+  whoMode = 'list'; renderWho(); show('who'); };
 $('#goalGrade').onchange = renderGoals;
 $('#vary').onchange = e => { settings.vary = e.target.checked; save(); };
 $('#tKoala').onchange = e => { settings.tests.koala = e.target.checked; save(); renderGoals(); };
@@ -2320,11 +2654,9 @@ $('#rate').oninput = e => { settings.rate = +e.target.value; save(); };
 $('#voice').onchange = e => { settings.voiceURI = e.target.value; save(); };
 $('#sfx').onchange = e => { settings.sfx = e.target.checked; save(); };
 $('#testVoice').onclick = () => say('Hallo! Ik ben de uil van de Uilenschool. Zullen we samen spelen?');
-$('#resetStars').onclick = () => { if (confirm('Alle sterren op dit toestel wissen?')) { best = {}; store.set('best', best); } };
 
-renderHome();
-if (settings.grade && GR(settings.grade)) { renderMenu(); show('menu'); }
-window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble };
+renderWho();
+window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble, owlSVG, badgeState, today, STAGES, NEST, getP: () => P };
 </script>
 <script>
 // Offline-ondersteuning als web-app (niet nodig in de Android/iPhone-app zelf).
