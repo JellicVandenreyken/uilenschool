@@ -211,9 +211,25 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 .news{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
 .newscard{background:var(--paper);border:3px solid var(--yellow);border-radius:22px;padding:8px 14px;display:flex;flex-direction:column;align-items:center;font-size:17px;min-width:130px;animation:pop .6s}
 .newscard .emo{font-size:60px}
-#nestScene svg{width:100%;max-width:640px;display:block;margin:10px auto;border-radius:26px}
-.nestinfo{text-align:center;font-size:20px}
-.nestinfo .fcount{font-size:40px}
+/* nest: kleine foto met de veertjes ernaast, badges en stickers hoger in beeld */
+.nesttop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:6px}
+#nestScene svg{width:100%;display:block;border-radius:20px}
+.nestinfo{text-align:center;font-size:16px;line-height:1.25}
+.nestinfo .fcount{font-size:30px}
+.nestinfo .prog{width:100%;height:14px;margin:6px 0 2px}
+#nest .group h2{margin:14px 0 4px;font-size:21px}
+#nest .badges{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px}
+#nest .badge .medal{width:60px;height:60px;font-size:28px;border-width:4px}
+#nest .badge .bn{font-size:14px;line-height:1.1}
+#nest .badge .bl{font-size:12px}
+#nest .badges + .small{margin:6px 0 2px}
+#nest .stickers{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+#nest .stickers span{font-size:32px;border-radius:14px}
+@media (min-width:860px){
+  .nestwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+  .nesttop{grid-template-columns:1fr}
+  .nestinfo{font-size:18px}
+}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:6px 0}
 .badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:14px}
 .badge .medal{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:#eee6d6;border:5px solid #d8c7a8;filter:grayscale(1);opacity:.55}
@@ -264,12 +280,15 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 
 <section id="nest" class="screen">
   <div class="bar"><button class="round" id="nestBack" aria-label="Terug">↩️</button><h2 id="nestTitle" style="margin:0 8px;flex:1"></h2><button class="round mutebtn" data-mute aria-label="Geluid uit"></button><button class="round say" id="nestSay" aria-label="Nog eens horen">🔊</button></div>
-  <div id="nestScene"></div>
-  <div class="nestinfo" id="nestInfo"></div>
-  <div class="group"><h2>🏅 Mijn badges</h2></div>
-  <div id="badgeList"></div>
-  <div class="group"><h2>📒 Mijn stickers</h2></div>
-  <div id="stickerList"></div>
+  <div class="nestwrap">
+    <div class="nesttop"><div id="nestScene"></div><div class="nestinfo" id="nestInfo"></div></div>
+    <div>
+      <div class="group"><h2>🏅 Mijn badges</h2></div>
+      <div id="badgeList"></div>
+      <div class="group"><h2>📒 Mijn stickers</h2></div>
+      <div id="stickerList"></div>
+    </div>
+  </div>
   <div class="btnrow"><button class="bigbtn alt" id="switchOwl">🔄 Ander uiltje</button></div>
 </section>
 
@@ -2333,9 +2352,9 @@ function newBadges(gid) {
     if (st && st.lvl > (P.badges[k] || 0)) { P.badges[k] = st.lvl; out.push([a.id, st.lvl]); } });
   return out;
 }
-function badgeHTML(gid, area, lvl) {
+function badgeHTML(gid, area, lvl, noGrade) {
   const g = GR(gid);
-  return `<div class="badge l${lvl}"><span class="medal">${AREA(area).ico}</span><span class="bn">${badgeName(area, g)}</span><span class="bl">${lvl === 2 ? '🏆 Kampioen' : lvl === 1 ? 'Ontdekker' : 'nog niet'} · ${g.name}</span></div>`;
+  return `<div class="badge l${lvl}"><span class="medal">${AREA(area).ico}</span><span class="bn">${badgeName(area, g)}</span><span class="bl">${lvl === 2 ? '🏆 Kampioen' : lvl === 1 ? 'Ontdekker' : 'nog niet'}${noGrade ? '' : ' · ' + g.name}</span></div>`;
 }
 
 /* tijdrace en combo's (4de–6de leerjaar), stickers */
@@ -2377,7 +2396,7 @@ function padRun(gid, L) {
   if (!P.run[k]) P.run[k] = padList(gid).filter(x => best[x.id + '_' + gid + '_' + L] > 0).map(x => x.id);
   return P.run[k];
 }
-const LVNAME = ['', 'niveau één, het begin van het schooljaar', 'niveau twee, het einde van het schooljaar', 'niveau drie, de uitdaging'];
+const LVNAME = ['', 'niveau één', 'niveau twee', 'niveau drie'];
 const padComplete = (gid, L) => { const run = padRun(gid, L); return padList(gid).every(x => run.includes(x.id)); };
 
 /* avonturenpad */
@@ -2435,7 +2454,7 @@ function renderNest() {
   $('#nestInfo').innerHTML = `<div class="fcount">${FEATHER} ${f}</div><div>Je uil is ${STAGES[st][1]}.</div>${progHTML(f)}`;
   const g = settings.grade && GR(settings.grade);
   let h = '';
-  if (g) h += `<div class="badges">${AREAS.map(a => { const s2 = badgeState(g.id, a.id); return s2 ? badgeHTML(g.id, a.id, Math.max(s2.lvl, P.badges[g.id + '_' + a.id] || 0)) : ''; }).join('')}</div>`;
+  if (g) h += `<div class="badges">${AREAS.map(a => { const s2 = badgeState(g.id, a.id); return s2 ? badgeHTML(g.id, a.id, Math.max(s2.lvl, P.badges[g.id + '_' + a.id] || 0), true) : ''; }).join('')}</div>`;
   const other = Object.entries(P.badges).filter(([k, v]) => v > 0 && (!g || !k.startsWith(g.id + '_')));
   if (other.length) h += `<p class="small">Uit andere klassen:</p><div class="badges">${other.map(([k, v]) => { const [gid, a] = k.split('_'); return GR(gid) && AREA(a) ? badgeHTML(gid, a, v) : ''; }).join('')}</div>`;
   if (!h) h = '<p class="small">Kies eerst een klas. Speel elk spelletje van een domein en verdien een badge.</p>';
