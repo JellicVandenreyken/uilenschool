@@ -2510,13 +2510,56 @@ function formsFor(game, g, L) {
   if (g.read >= 1 && qs.every(typAble)) f.push('typ');
   return f;
 }
+/* juist/fout: maak van de vraag een echte ja/nee-vraag over de getoonde prent */
+const tfPlural = x => { const w = x.split(' ').find(v => !/e$/.test(v)) || x; return /'s$/.test(w) || (/en$/.test(w) && !/^(kussen|deken|keuken|teken|wagen|molen|oven|regen|ijzeren)$/.test(w)); };
+const TF_RULES = [
+  [/Waar is het ((?:[^?]* )?(?:uur|half|kwart)(?: [^?]*)?)\?$/, 'Is het hier $1?'],
+  [/Waar is (?:de|het) ([^?]+)\?$/, 'Is dit een $1?'],
+  [/Waar zie je ([^?]+)\?$/, 'Zie je hier $1?'],
+  [/Luister en tik op de juiste figuur\.$/, 'Luister. Is dit de juiste figuur?'],
+  [/Tik op (de|het) ([^.?]+)\.$/, (m, a, x) => `${tfPlural(x) ? 'Zijn' : 'Is'} dit ${a} ${x}?`],
+  [/Welke prent past (bij het woord|erbij)\?$/, 'Past deze prent $1?'],
+  [/Welk getal hoor je\?$/, 'Hoor je dit getal?'],
+  [/Wat rijmt op ([^?]+)\?.*$/, 'Rijmt dit op $1?'],
+  [/Welk woord begint met dezelfde klank als ([^?]+)\?.*$/, 'Begint dit met dezelfde klank als $1?'],
+  [/Wat begint zoals ([^?]+)\?$/, 'Begint dit zoals $1?'],
+  [/Met welke letter begint ([^?]+)\?$/, 'Begint $1 met deze letter?'],
+  [/Welke letter hoor je op het einde van ([^?]+)\?$/, 'Hoor je deze letter op het einde van $1?'],
+  [/Hoe schrijf je ([^?]+)\?/, 'Schrijf je $1 zo?'],
+  [/Wat is het tegenovergestelde van ([^?]+)\?$/, 'Is dit het tegenovergestelde van $1?'],
+  [/Welke dag komt (na|vóór) ([^?]+)\?$/, 'Komt deze dag $1 $2?'],
+  [/Welk getal komt (na|vóór) ([^?]+)\?$/, 'Komt dit getal $1 $2?'],
+  [/Welk getal hoort bij de pijl\?$/, 'Hoort dit getal bij de pijl?'],
+  [/Welk woord is een ([^?]+)\?$/, 'Is dit woord een $1?'],
+  [/Welk woord past op de open plaats\?/, 'Past dit woord op de open plaats?'],
+  [/Welke vorm past op de open plaats\?/, 'Past deze vorm op de open plaats?'],
+  [/Welk leesteken hoort in het vakje\?$/, 'Hoort dit leesteken in het vakje?'],
+  [/Bij welke figuur is de stippellijn een symmetrie-as\?$/, 'Is de stippellijn bij deze figuur een symmetrie-as?'],
+  [/Wat komt er nu\?$/, 'Komt dit er nu?'],
+  [/Welke maat past\?$/, 'Past deze maat?']];
+function tfRewrite(t) {
+  for (const [re, to] of TF_RULES) if (re.test(t)) return t.replace(re, to);
+  return null;
+}
+function tfText(t) {
+  const r = tfRewrite(t); if (r) return r;
+  return t + (/…/.test(t) && !/\?\s*$/.test(t) ? ' Past dit op de open plaats?' : ' Is dit het juiste antwoord?');
+}
+function tfSay(q, text2) {
+  if (q.say === undefined || q.say === q.text) return text2;
+  if (typeof q.say === 'string') return tfText(q.say);
+  const arr = q.say.map(x => x.slice()); const i = arr.findIndex(x => (!x[1] || /^nl/.test(x[1])) && tfRewrite(x[0]));
+  if (i >= 0) { arr[i][0] = tfRewrite(arr[i][0]); return arr; }
+  return [...arr, [/…/.test(q.text) ? 'Past dit op de open plaats?' : 'Is dit het juiste antwoord?']];
+}
 function transformQ(q, form, g) {
   if (form === 'juistfout' && !q.seq && !q.noTF) {
     const cand = Math.random() < .5 ? q.options.find(o => o.correct) : pick(q.options.filter(o => !o.correct));
     /* zinsdelen: de zin bovenaan tonen, één zinsdeel beoordelen */
     if (q.cols === 'flex') q = Object.assign({}, q, { stage: `<div class="sentence">${q.options.map(o => o.html.replace(/<[^>]+>/g, '')).join(' ').replace(' .', '.')}</div>` });
     const lab = (e, w) => `<span class="emo">${e}</span>${g.read >= 2 ? `<span class="txt">&nbsp;${w}</span>` : ''}`;
-    return Object.assign({}, q, { form, text: q.text + ' Is dit juist?', say: Array.isArray(q.say) ? [...q.say, ['Is dit juist?']] : (q.say || q.text) + ' Is dit juist?',
+    const text2 = tfText(q.text);
+    return Object.assign({}, q, { form, text: text2, say: tfSay(q, text2),
       stage: (q.stage || '') + `<div class="cand">${cand.html}</div>`, cols: 2, tx: 0,
       options: [{ html: lab('✅', 'Ja, juist'), correct: !!cand.correct }, { html: lab('❌', 'Nee, fout'), correct: !cand.correct }] });
   }
