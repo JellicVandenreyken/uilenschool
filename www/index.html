@@ -2174,7 +2174,14 @@ let cur = null;
 const levelOf = gid => settings.levels[gid] || 1;
 const gamesFor = gid => GAMES.filter(x => x.grades[gid] && (!x.lang || settings.langs[x.lang] !== false) && (!x.test || settings.tests[x.test] !== false));
 const save = () => { store.set('settings', settings); if (P) { P.grade = settings.grade; P.levels = settings.levels; saveP(); } };
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0);
+  /* avonturenpad: meteen naar de halte waar het uiltje staat (tenzij de uil eerst iets wil herhalen) */
+  if (id === 'menu' && !document.querySelector('#groups .review')) {
+    const st = document.querySelector('#groups .stop.next') || (cur && document.querySelector(`#groups .stop[data-game="${cur.game.id}"]`));
+    if (st) { const r = st.getBoundingClientRect(); if (r.bottom > innerHeight - 20) window.scrollTo(0, Math.max(0, r.top + scrollY - innerHeight / 2 + r.height / 2)); }
+  }
+}
 function starHTML(n) { return [0, 1, 2].map(i => i < n ? '<b>★</b>' : '★').join(''); }
 
 /* =====================================================================
