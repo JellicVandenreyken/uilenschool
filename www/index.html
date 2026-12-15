@@ -200,7 +200,11 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 @keyframes glow{50%{box-shadow:0 5px 0 #c8553a,0 0 0 10px rgba(255,122,89,.25)}}
 .stop .here{position:absolute;left:-36px;top:18px;animation:bob 2.4s ease-in-out infinite}
 .stop .rev{position:absolute;right:6px;top:-6px;font-size:24px}
-.pad .flag{position:absolute;transform:translate(-50%,-50%);font-size:44px}
+.pad .flag{position:absolute;transform:translate(-50%,-50%);font-size:44px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:4px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.pad .flag.win{border-color:var(--yellow);box-shadow:0 5px 0 #c79500;animation:glow2 1.6s ease-in-out infinite}
+.pad .flag .wins{position:absolute;bottom:-26px;font-size:15px;white-space:nowrap;background:rgba(255,244,220,.9);border-radius:8px;padding:0 6px}
+.pad .flag .here{position:absolute;left:-40px;top:20px;animation:bob 2.4s ease-in-out infinite}
+@keyframes glow2{50%{box-shadow:0 5px 0 #c79500,0 0 0 12px rgba(255,201,60,.35)}}
 .gain{font-size:34px;margin-top:4px}
 .prog{width:min(360px,80vw);height:18px;background:var(--paper);border:3px solid var(--line);border-radius:99px;overflow:hidden;margin:8px auto 2px}
 .prog i{display:block;height:100%;background:var(--yellow)}
@@ -2366,18 +2370,28 @@ function reviewHTML(g) {
 const padList = gid => { const all = []; AREAS.forEach(a => all.push(...gamesFor(gid).filter(x => x.area === a.id))); return all; };
 function nextOnPad(game, gid) { const l = padList(gid), i = l.findIndex(x => x.id === game.id); return i >= 0 && i < l.length - 1 ? l[i + 1] : null; }
 
+/* ronde op het pad: welke haltes zijn in deze ronde al gespeeld */
+const runKey = (gid, L) => gid + '_' + L;
+function padRun(gid, L) {
+  P.run = P.run || {}; const k = runKey(gid, L);
+  if (!P.run[k]) P.run[k] = padList(gid).filter(x => best[x.id + '_' + gid + '_' + L] > 0).map(x => x.id);
+  return P.run[k];
+}
+const padComplete = (gid, L) => { const run = padRun(gid, L); return padList(gid).every(x => run.includes(x.id)); };
+
 /* avonturenpad */
 function padHTML(g, L, list) {
   const H = 156, xs = [24, 50, 76, 50], n = list.length + 1;
   const pts = Array.from({ length: n }, (_, i) => [xs[i % 4], i * H + 80]);
-  const nextI = list.findIndex(x => !(best[x.id + '_' + g.id + '_' + L] > 0));
+  const run = padRun(g.id, L), nextI = list.findIndex(x => !run.includes(x.id)), wins = (P.wins || {})[runKey(g.id, L)] || 0;
   const due = new Set(dueReviews(g.id).filter(r => r.L === L).map(r => r.game));
   const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
   return `<div class="pad" style="height:${n * H}px"><svg viewBox="0 0 100 ${n * H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#e3cc9f" stroke-width="12" stroke-dasharray="1 18" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>` +
     list.map((x, i) => { const s = best[x.id + '_' + g.id + '_' + L] || 0;
-      return `<button class="stop a-${x.area} ${s ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-game="${x.id}" style="left:${pts[i][0]}%;top:${pts[i][1]}px" aria-label="${x.name}">` +
+      return `<button class="stop a-${x.area} ${run.includes(x.id) ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-game="${x.id}" style="left:${pts[i][0]}%;top:${pts[i][1]}px" aria-label="${x.name}">` +
         `${i === nextI ? `<span class="here">${myOwl('mini')}</span>` : ''}${due.has(x.id) ? '<span class="rev">🔁</span>' : ''}${gemHTML(x, g.id)}<span class="bub">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(s)}</span></button>`; }).join('') +
-    `<div class="flag" style="left:${pts[n - 1][0]}%;top:${pts[n - 1][1]}px">${nextI < 0 ? '🏆' : '🏁'}</div></div>`;
+    `<button class="flag ${nextI < 0 ? 'win' : ''}" data-flag style="left:${pts[n - 1][0]}%;top:${pts[n - 1][1]}px" aria-label="${nextI < 0 ? 'Beker: opnieuw beginnen' : 'Finish'}">` +
+    `${nextI < 0 ? `<span class="here">${myOwl('mini')}</span>🏆` : '🏁'}${wins ? `<span class="wins">🏆 × ${wins}</span>` : ''}</button></div>`;
 }
 
 /* schermen: wie speelt er, nest */
@@ -2619,6 +2633,11 @@ function finish() {
     else extra.push([0, `⏱️ ${mmss(ms)} · Je record: ${mmss(old)}`, '']);
   } else if (cur.race) extra.push([0, '⏱️ Een reeks zonder fouten telt voor je record.', '']);
   if (cur.L === 3 && s === 3) extra.push([2, `💎 Uitdaging gehaald! +2 ${FEATHER}`, 'Uitdaging gehaald! Twee extra veertjes.']);
+  const pl = padList(cur.g.id), run = padRun(cur.g.id, cur.L), wasDone = pl.every(x => run.includes(x.id));
+  if (!run.includes(cur.game.id)) run.push(cur.game.id);
+  const padWin = !wasDone && pl.length > 1 && pl.every(x => run.includes(x.id));
+  if (padWin) { P.wins = P.wins || {}; const wk = runKey(cur.g.id, cur.L); P.wins[wk] = (P.wins[wk] || 0) + 1;
+    extra.push([5, `🏆 Het hele avonturenpad uitgespeeld! +5 ${FEATHER}`, 'Je hebt het hele avonturenpad uitgespeeld! Vijf extra veertjes. Tik op de beker op het pad om opnieuw te beginnen.']); }
   let sticker = null;
   const left = STICKERS.filter(x => !(P.stickers || []).includes(x[0]));
   if (left.length && (window.__forceSticker || Math.random() < STICKER_CHANCE)) { sticker = pick(left); P.stickers = [...(P.stickers || []), sticker[0]]; }
@@ -2632,6 +2651,7 @@ function finish() {
   const news = [];
   let ex = `<div class="gain">+${s + bonus} ${FEATHER}</div>` + (bonus - xb ? '<div class="small">Extra veertjes omdat je nog eens oefende!</div>' : '') +
     extra.map(x => `<div class="bonus">${x[1]}</div>`).join('') + progHTML(f1);
+  if (padWin) news.push(`<div class="newscard"><span class="emo">🏆</span><span>Avonturenpad uitgespeeld!</span></div>`);
   if (sticker) news.push(`<div class="newscard"><span class="emo">${sticker[0]}</span><span>Verrassing! Een sticker</span></div>`);
   if (grew) news.push(`<div class="newscard">${owlSVG(P.id, stageOf(f1), 'mid')}<span>Je uil is gegroeid!</span></div>`);
   items.forEach(x => news.push(`<div class="newscard"><span class="emo">${x[1]}</span><span>Nieuw in je nest</span></div>`));
@@ -2639,10 +2659,11 @@ function finish() {
   $('#rewardExtra').innerHTML = ex + (news.length ? `<div class="news">${news.join('')}</div>` : '');
   const nx = nextOnPad(cur.game, cur.g.id), nb = $('#rewardNext');
   nb.dataset.next = nx ? nx.id : '';
-  nb.innerHTML = nx ? `▶️ ${nx.ico} ${nx.name}` : '🏁 Terug naar het pad';
+  nb.innerHTML = nx ? `▶️ ${nx.ico} ${nx.name}` : padComplete(cur.g.id, cur.L) ? '🏆 Naar de beker' : '🏁 Terug naar het pad';
+  $('#reward h2').textContent = padWin ? 'Proficiat!' : 'Goed gedaan!';
   nb.setAttribute('aria-label', nx ? 'Volgend spelletje: ' + nx.name : 'Terug naar het pad');
   show('reward'); sfx('win');
-  let sp = `Goed gedaan! Je hebt ${N[s]} ${s === 1 ? 'ster' : 'sterren'} en ${veer(s + bonus)}.`;
+  let sp = `${padWin ? 'Proficiat' : 'Goed gedaan'}! Je hebt ${N[s]} ${s === 1 ? 'ster' : 'sterren'} en ${veer(s + bonus)}.`;
   if (bonus - xb) sp += ' Extra veertjes, omdat je nog eens oefende!';
   extra.forEach(x => { if (x[2]) sp += ' ' + x[2]; });
   if (grew) sp += ` Hoera! Je uil is gegroeid. Het is nu ${STAGES[stageOf(f1)][1]}.`;
@@ -2650,10 +2671,11 @@ function finish() {
   badges.forEach(b => sp += b[1] === 2 ? ` Je bent kampioen! Gouden badge: ${badgeName(b[0], cur.g)}.` : ` Je hebt een nieuwe badge: ${badgeName(b[0], cur.g)}.`);
   if (sticker) sp += ` Verrassing! Je krijgt een sticker: ${sticker[1]}.`;
   say(sp);
-  const ro = $('#rewardOwl'); ro.className = ''; void ro.offsetWidth; ro.className = pick(DANCES);
+  const ro = $('#rewardOwl'); ro.className = ''; void ro.offsetWidth; ro.className = padWin ? 'd-hop' : pick(DANCES);
+  if (padWin) setTimeout(() => { if (document.getElementById('reward').classList.contains('on')) { ro.className = ''; void ro.offsetWidth; ro.className = 'd-spin'; } }, 2200);
   const bits = ['⭐', '🎉', '🌟', '🎈', '✨'];
-  for (let i = 0; i < 26; i++) {
-    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(bits);
+  for (let i = 0; i < (padWin ? 70 : 26); i++) {
+    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = padWin && i % 4 === 0 ? '🏆' : pick(bits);
     c.style.left = rnd(100) + 'vw'; c.style.animationDuration = (2 + Math.random() * 2) + 's'; c.style.animationDelay = Math.random() + 's';
     document.body.appendChild(c); setTimeout(() => c.remove(), 5000);
   }
@@ -2723,6 +2745,11 @@ document.addEventListener('click', e => {
   if (e.target.closest('#addOwl')) { whoMode = 'add'; renderWho(); return say('Kies een kleur voor je nieuwe uiltje.'); }
   if (e.target.closest('#addBack')) { whoMode = 'list'; return renderWho(); }
   if (e.target.closest('[data-nest]')) return openNest();
+  if (e.target.closest('[data-flag]')) { const g = GR(settings.grade), L = levelOf(g.id), pl = padList(g.id), run = padRun(g.id, L);
+    if (pl.every(x => run.includes(x.id))) { P.run[runKey(g.id, L)] = []; saveP(); renderMenu(); show('menu'); sfx('win');
+      return say('Een nieuwe ronde! Begin weer bij de eerste halte. Je sterren blijven bewaard.', false, true); }
+    const left = pl.filter(x => !run.includes(x.id)).length;
+    return say(`Nog ${left === 1 ? 'één halte' : nw(left) + ' haltes'} tot de beker.`, false, true); }
   const vw = e.target.closest('[data-view]'); if (vw) { P.view = vw.dataset.view; saveP(); return renderMenu(); }
   const rs = e.target.closest('[data-reset]'); if (rs) { if (confirm('Alle sterren, veertjes en badges van de ' + OWL(rs.dataset.reset).n + ' uil wissen?')) {
       const q = loadP(rs.dataset.reset), fresh = Object.assign(blankP(), { id: q.id, grade: q.grade, levels: q.levels }); store.set('p_' + q.id, fresh);
