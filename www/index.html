@@ -2348,7 +2348,7 @@ const NEST = [[3, '🍂', 'herfstblaadjes'], [10, '🍄', 'een paddenstoel'], [1
   [48, '🐞', 'een lieveheersbeestje'], [60, '🎈', 'een ballon'], [73, '🔭', 'een verrekijker'], [87, '🌙', 'de maan'], [102, '⭐', 'een ster'],
   [118, '🦋', 'een vlinder'], [135, '🎀', 'een strik'], [153, '🍎', 'een appel'], [172, '🌈', 'een regenboog']];
 const NEST_POS = [[45, 240, 30], [332, 236, 34], [92, 242, 28], [300, 128, 34], [372, 240, 30], [258, 230, 22], [66, 120, 40], [352, 182, 30],
-  [345, 60, 40], [262, 46, 26], [112, 66, 30], [200, 244, 22], [150, 244, 24], [160, 50, 44]];
+  [292, 72, 36], [236, 40, 26], [112, 66, 30], [200, 244, 22], [150, 244, 24], [160, 50, 44]];
 const stageOf = f => STAGES.filter(x => f >= x[0]).length - 1;
 const itemsOf = f => NEST.filter(x => f >= x[0]).length;
 function nextGoal(f) {
@@ -2570,7 +2570,8 @@ function renderNest() {
     `<path d="M-10 250 Q120 236 200 240 T410 232 L410 262 Q260 262 200 266 T-10 276 Z" fill="#a0703f" stroke="#7a5230" stroke-width="3"/>` +
     `<path d="M300 240 q30 -40 70 -50" stroke="#a0703f" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="372" cy="186" rx="14" ry="8" fill="#7cc576"/>` +
     `<ellipse cx="200" cy="226" rx="86" ry="26" fill="#b98550" stroke="#7a5230" stroke-width="3"/>` +
-    `<svg x="135" y="92" width="130" height="130" viewBox="0 0 120 120">${owlSVG(P.id, st).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>` +
+    `<svg x="135" y="92" width="130" height="130" viewBox="0 0 120 120">${owlBody(P.id, st).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>` +
+    (symOf(P.id) ? `<circle cx="358" cy="46" r="34" fill="#fff" stroke="#3a2e28" stroke-width="3"/><text x="358" y="61" font-size="42" text-anchor="middle">${symOf(P.id)[0]}</text>` : '') +
     `<path d="M118 224 q82 32 164 0 q-6 22 -82 26 q-76 -4 -82 -26z" fill="#c9965e" stroke="#7a5230" stroke-width="3"/>` +
     `<path d="M135 236 l30 -6 M180 244 l34 -8 M230 240 l32 -10 M150 246 l24 2" stroke="#7a5230" stroke-width="2.5" stroke-linecap="round"/>` +
     items + '</svg>';
