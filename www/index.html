@@ -2698,21 +2698,38 @@ const TF_RULES = [
   [/Bij welke figuur is de stippellijn een symmetrie-as\?$/, 'Is de stippellijn bij deze figuur een symmetrie-as?'],
   [/Wat komt er nu\?$/, 'Komt dit er nu?'],
   [/Welke maat past\?$/, 'Past deze maat?']];
-function tfRewrite(t) {
+/* is het getoonde antwoord een getal, zet het dan in de vraag: "Zijn dit drie appels?" */
+const tfNum = (t, v) => /\d/.test(t) ? String(v).replace('.', ',') : nw(v);
+const sgOf = pl => { const it = ITEMS.find(i => i.pl === pl); return it ? it.sg : null; };
+const TF_NUM = [
+  [/Hoeveel ([^?]+) zie je\?$/, (t, m, v) => v === 1 ? (sgOf(m[1]) ? `Is dit één ${sgOf(m[1])}?` : null) : `Zijn dit ${tfNum(t, v)} ${m[1]}?`],
+  [/Hoeveel zijn het er nu\?$/, (t, m, v) => v === 1 ? 'Is het er nu één?' : `Zijn het er nu ${tfNum(t, v)}?`],
+  [/Hoeveel blijven er over\?$/, (t, m, v) => v === 0 ? 'Blijft er niets over?' : v === 1 ? 'Blijft er één over?' : `Blijven er ${tfNum(t, v)} over?`],
+  [/Welk getal komt (na|vóór) ([^?]+)\?$/, (t, m, v) => `Komt ${tfNum(t, v)} ${m[1]} ${m[2]}?`],
+  [/Welk getal hoort op de plaats van het vraagteken\?$/, (t, m, v) => `Hoort ${tfNum(t, v)} op de plaats van het vraagteken?`],
+  [/Welk getal hoort bij de pijl\?$/, (t, m, v) => `Hoort ${tfNum(t, v)} bij de pijl?`],
+  [/^(\S+) is (\S+) en hoeveel\?$/, (t, m, v) => `Is ${m[1].toLowerCase()} ${m[2]} en ${tfNum(t, v)}?`],
+  [/Hoeveel is ([^?]+)\?$/, (t, m, v) => `Is ${m[1]} gelijk aan ${tfNum(t, v)}?`],
+  [/Wat is de waarde van het oranje cijfer\?$/, (t, m, v) => `Is de waarde van het oranje cijfer ${tfNum(t, v)}?`],
+  [/Hoeveel kinderen meer kozen ([^?]+) dan ([^?]+)\?$/, (t, m, v) => v === 1 ? `Koos er één kind meer ${m[1]} dan ${m[2]}?` : `Kozen er ${tfNum(t, v)} kinderen meer ${m[1]} dan ${m[2]}?`],
+  [/Hoeveel kinderen kozen ([^?]+)\?$/, (t, m, v) => v === 1 ? `Koos één kind ${m[1]}?` : `Kozen ${tfNum(t, v)} kinderen ${m[1]}?`]];
+function tfRewrite(t, cand) {
+  if (cand && typeof cand.val === 'number' && Number.isFinite(cand.val))
+    for (const [re, fn] of TF_NUM) { const m = t.match(re); if (m) { const r = fn(t, m, cand.val); if (r) return t.slice(0, m.index) + r; } }
   for (const [re, to] of TF_RULES) if (re.test(t)) return t.replace(re, to);
   return null;
 }
-function tfText(t) {
-  const r = tfRewrite(t); if (r) return r;
+function tfText(t, cand) {
+  const r = tfRewrite(t, cand); if (r) return r;
   return t + (/…/.test(t) && !/\?\s*$/.test(t) ? ' Past dit op de open plaats?' : ' Klopt dit?');
 }
-function tfSay(q, text2) {
+function tfSay(q, text2, cand) {
   if (q.say === undefined || q.say === q.text) return text2;
-  if (typeof q.say === 'string') return tfText(q.say);
-  const arr = q.say.map(x => x.slice()); const i = arr.findIndex(x => (!x[1] || /^nl/.test(x[1])) && tfRewrite(x[0]));
+  if (typeof q.say === 'string') return tfText(q.say, cand);
+  const arr = q.say.map(x => x.slice()); const i = arr.findIndex(x => (!x[1] || /^nl/.test(x[1])) && tfRewrite(x[0], cand));
   if (i >= 0) {
     /* eerst de inleiding en het woord of de zin in de andere taal, pas daarna de ja/nee-vraag */
-    const r = tfRewrite(arr[i][0]), m = r.match(/^(.*?[.!])?\s*([^.!]*\?)$/), lead = m && m[1] ? m[1].trim() : '', ask = m ? m[2].trim() : r;
+    const r = tfRewrite(arr[i][0], cand), m = r.match(/^(.*?[.!])?\s*([^.!]*\?)$/), lead = m && m[1] ? m[1].trim() : '', ask = m ? m[2].trim() : r;
     const rest = arr.slice(i + 1);
     if (!rest.length || !/\?$/.test(r)) { arr[i][0] = r; return arr; }
     return [...arr.slice(0, i), ...(lead ? [[lead]] : []), ...rest, [ask]];
@@ -2725,8 +2742,8 @@ function transformQ(q, form, g) {
     /* zinsdelen: de zin bovenaan tonen, één zinsdeel beoordelen */
     if (q.cols === 'flex') q = Object.assign({}, q, { stage: `<div class="sentence">${q.options.map(o => o.html.replace(/<[^>]+>/g, '')).join(' ').replace(' .', '.')}</div>` });
     const lab = (e, w) => `<span class="emo">${e}</span>${g.read >= 2 ? `<span class="txt">&nbsp;${w}</span>` : ''}`;
-    const text2 = q.tf || tfText(q.text);
-    return Object.assign({}, q, { form, text: text2, say: q.tf || tfSay(q, text2),
+    const text2 = q.tf || tfText(q.text, cand);
+    return Object.assign({}, q, { form, text: text2, say: q.tf || tfSay(q, text2, cand),
       stage: (q.stage || '') + `<div class="cand">${cand.html}</div>`, cols: 2, tx: 0,
       options: [{ html: lab('✅', 'Ja, juist'), correct: !!cand.correct }, { html: lab('❌', 'Nee, fout'), correct: !cand.correct }] });
   }
