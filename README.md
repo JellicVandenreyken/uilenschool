@@ -14,7 +14,8 @@ Educatieve game voor de **kleuterschool (1ste–3de kleuterklas)** en de **lager
 - **Tijdrace en combo's (4de–6de leerjaar)**: een klokje en een eigen record per spel, extra veertjes voor een nieuw record en voor 3+ juist op rij. Nooit vergelijken met anderen; uit te zetten.
 - **Uitdaging**: 3 sterren op niveau ⭐⭐⭐ geeft 💎 en 2 extra veertjes.
 - **Naar de volgende klas**: wie een klas op de drie niveaus uitspeelt, ziet zijn uiltje naar de volgende klas wandelen en groter worden (+10 veertjes).
-- **Verrassingen**: telkens een ander uilendansje en af en toe een sticker voor het stickerboek (24 stickers).
+- **Het bos**: het avonturenpad is een bospad met bomen, struiken en bloemen. Bij sommige haltes wacht een bosvriendje (vosje, egeltje, hertje, …): speel dat spelletje uit en het komt als sticker in je stickerboek. Aan het einde van het pad staat een kampvuur (⭐), tentje (⭐⭐) of kasteel (⭐⭐⭐). Elke klas heeft een eigen bos; het stickerboek (in het nest) toont nog te vinden stickers als silhouet.
+- **Dansjes**: de uil doet na elke reeks een ander dansje.
 - Volledig **offline**: één HTML-bestand, geen externe bibliotheken, geen tracking.
 
 Eén spel, vier manieren om het te gebruiken. Ze delen allemaal dezelfde map `www/`.

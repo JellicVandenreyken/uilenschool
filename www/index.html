@@ -202,7 +202,28 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 .review .rtiles{display:flex;flex-wrap:wrap;gap:10px;width:100%}
 .review .tile{min-width:130px;flex:0 1 160px;background:#fff;padding:10px 8px}
 .review .tile .ico{font-size:40px}
-.pad{position:relative;margin:8px auto 30px;max-width:620px;width:100%}
+.pad{position:relative;margin:8px auto 30px;max-width:620px;width:100%;border-radius:34px;border:4px solid #8fbf6a;
+  background:radial-gradient(circle at 20% 12%,#d9f0c4 0 8%,transparent 9%),radial-gradient(circle at 80% 46%,#d9f0c4 0 7%,transparent 8%),
+  radial-gradient(circle at 30% 78%,#d9f0c4 0 9%,transparent 10%),linear-gradient(#c6e6a8,#b5dc93);overflow:hidden}
+.pad .deco{position:absolute;transform:translate(-50%,-50%);pointer-events:none;line-height:1;filter:drop-shadow(0 3px 0 rgba(60,90,40,.25))}
+.pad .gate{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#8a5a2b;color:#fff6e0;border:3px solid #5e3a17;border-radius:12px;padding:3px 12px;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 #5e3a17}
+.pad .friend{position:absolute;transform:translate(-50%,-50%);font-size:46px;line-height:1;background:none;border:0;padding:0;filter:drop-shadow(0 3px 0 rgba(60,90,40,.3));z-index:2}
+.pad .friend.got{filter:none}
+.pad .friend .bub2{position:absolute;right:-12px;top:-14px;font-size:15px;background:var(--yellow);border:2px solid #3a2e28;border-radius:12px;padding:0 5px;font-weight:800}
+.pad .friend.got .bub2{background:#2bb673;color:#fff;border-color:#1f8a56}
+.pad .friend.wait{animation:bob 2.6s ease-in-out infinite}
+.pad .land{position:absolute;transform:translate(-50%,-50%);font-size:54px;line-height:1;background:none;border:0;padding:0;z-index:2}
+.pad .land .bub2{position:absolute;right:-10px;top:-8px;font-size:15px;background:var(--yellow);border:2px solid #3a2e28;border-radius:12px;padding:0 5px;font-weight:800}
+.pad .land.got .bub2{background:#2bb673;color:#fff;border-color:#1f8a56}
+.stop .nm{background:rgba(255,253,247,.92)}
+.tile .fr{position:absolute;right:6px;top:4px;font-size:24px}
+.tile{position:relative}
+.album h3{margin:10px 0 4px;font-size:17px}
+.album .stickers span.no{font-size:20px}
+.album .stickers span.no .sil{font-style:normal;font-size:32px;filter:brightness(0);opacity:.16}
+.albumnav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.albumnav button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:4px 8px;font:inherit;font-size:14px}
+.albumnav button.on{border-color:var(--orange);background:#ffe2d6}
 .pad svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .stop{position:absolute;transform:translate(-50%,-50%);width:118px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .stop .bub{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:var(--paper);border:4px solid var(--line);box-shadow:0 5px 0 var(--line)}
@@ -214,7 +235,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 .stop.done .bub{border-color:var(--green);box-shadow:0 5px 0 #1f8a56}
 .stop.next .bub{border-color:var(--orange);box-shadow:0 5px 0 #c8553a;animation:glow 1.6s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 5px 0 #c8553a,0 0 0 10px rgba(255,122,89,.25)}}
-.stop .here{position:absolute;left:-36px;top:18px;animation:bob 2.4s ease-in-out infinite}
+.stop .here{position:absolute;left:calc(50% - 23px);top:-46px;animation:bob 2.4s ease-in-out infinite;z-index:3}
 .stop .rev{position:absolute;right:6px;top:-6px;font-size:24px}
 
 /* ---------- tocht naar de volgende klas ---------- */
@@ -329,7 +350,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
     <div>
       <div class="group"><h2>🏅 Mijn badges</h2></div>
       <div id="badgeList"></div>
-      <div class="group"><h2>📒 Mijn stickers</h2></div>
+      <div class="group"><h2>📒 Stickers uit het bos</h2></div>
       <div id="stickerList"></div>
     </div>
   </div>
@@ -408,7 +429,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   <b>Avonturenpad.</b> In het spelmenu staan de spelletjes als haltes op een pad; de volgende halte licht op. Met 🔲 schakel je naar de gewone tegels per domein.<br>
   <b>Badges per leerdomein.</b> <i>Ontdekker</i> (brons): elk spel van dat domein in die klas minstens één keer gespeeld. <i>Kampioen</i> (goud): elk spel 3 sterren op niveau ⭐⭐ of ⭐⭐⭐ (einde schooljaar). De domeinen volgen de tabel met minimumdoelen hieronder.<br>
   <b>Uitdaging.</b> Wie op niveau ⭐⭐⭐ 3 sterren haalt, krijgt 2 extra veertjes en een 💎 op dat spel.<br>
-  <b>Verrassingen.</b> De uil doet telkens een ander dansje en geeft af en toe (ongeveer één reeks op vier) een sticker voor het stickerboek in het nest. Er zijn 24 stickers.<br>
+  <b>Het bos en de stickers.</b> Het avonturenpad is een bospad. Bij sommige haltes wacht een bosvriendje (vosje, egeltje, hertje, …): wie dat spelletje uitspeelt, krijgt het vriendje als sticker. Aan het einde van het pad staat per niveau een kampvuur (⭐), een tentje (⭐⭐) of een kasteel (⭐⭐⭐), ook een sticker. Elke klas heeft zijn eigen bos; het stickerboek staat in het nest. De uil doet na elke reeks een ander dansje.<br>
   <b>Naar de volgende klas.</b> Wie het avonturenpad van een klas op de drie niveaus heeft uitgespeeld, tikt op de beker en ziet zijn uiltje naar de volgende klas wandelen. Het uiltje wordt in elke klas groter en krijgt 10 veertjes klasbonus. <button class="linkbtn" id="previewJourney">🎬 Tocht bekijken</button><br>
   <b>Nog eens oefenen.</b> Een spel met maar 1 ster komt na twee dagen terug bovenaan het menu. Wie het dan opnieuw speelt en 2 of 3 sterren haalt, krijgt 2 extra veertjes.</p>
   <div class="panel"><b>Klasmodus</b>
@@ -2527,14 +2548,58 @@ function journeyTo(nx, preview, from) {
     say(`Dit is het avonturenpad van ${deHet(nx)} ${nx.name}. Begin bij de eerste halte.`); };
 }
 
-/* avonturenpad */
+/* ============ het bos: vaste bosvriendjes en een eindpunt per niveau, elk een sticker ============ */
+const FRIENDS = [['🦊', 'het vosje'], ['🦔', 'het egeltje'], ['🐿️', 'het eekhoorntje'], ['🐻', 'het beertje'], ['🦌', 'het hertje'], ['🐇', 'het konijntje'],
+  ['🐸', 'het kikkertje'], ['🐞', 'het lieveheersbeestje'], ['🦋', 'de vlinder'], ['🐌', 'het slakje'], ['🐝', 'het bijtje'], ['🦡', 'de das'],
+  ['🐗', 'het everzwijntje'], ['🐦', 'het vogeltje'], ['🦆', 'het eendje'], ['🐢', 'het schildpadje'], ['🐛', 'het rupsje'], ['🐁', 'het muisje'],
+  ['🍄', 'de paddenstoel'], ['🌰', 'de kastanje'], ['🍓', 'de bosaardbei'], ['🐜', 'het miertje'], ['🦎', 'de hagedis'], ['🐟', 'het visje']];
+const LANDMARK = [null, ['🔥', 'het kampvuur'], ['⛺', 'het tentje'], ['🏰', 'het kasteel']];
+const DECOS = ['🌲', '🌳', '🌲', '🌿', '🌼', '🌷', '🍄', '🌾', '🍀', '🌲', '🌳', '🌻'];
+/* vaste willekeur: elk bos ziet er altijd hetzelfde uit */
+const seedRng = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const stickerId = (gid, L, slot) => gid + '_' + L + '_' + slot;
+function forestOf(gid, L) {
+  const list = padList(gid), n = list.length, f = Math.max(2, Math.min(6, Math.round(n / 4)));
+  const r = seedRng('bos' + gid + L), pool = FRIENDS.slice();
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const spots = [], used = new Set();
+  for (let k = 1; k <= f && k <= n; k++) { let i = Math.min(n - 1, Math.max(0, Math.round(k * n / (f + 1)) - 1)); while (used.has(i) && i < n - 1) i++;
+    if (used.has(i)) continue; used.add(i); spots.push({ i, game: list[i].id, slot: k, e: pool[k - 1][0], name: pool[k - 1][1], id: stickerId(gid, L, k) }); }
+  return { spots, fin: { e: LANDMARK[L][0], name: LANDMARK[L][1], id: stickerId(gid, L, 'f') } };
+}
+const hasSticker = id => (P.forest || []).includes(id);
+function friendSay(name, got, fin) {
+  return got ? `Hallo! Ik ben ${name}. Ik zit al in je stickerboek.` :
+    fin ? `Hier staat ${name}. Speel het hele pad uit en ${name} komt in je stickerboek.` : `Hallo! Ik ben ${name}. Speel dit spelletje uit en ik kom in je stickerboek.`;
+}
+
+/* avonturenpad als bospad */
 function padHTML(g, L, list) {
   const H = 156, xs = [24, 50, 76, 50], n = list.length + 1;
-  const pts = Array.from({ length: n }, (_, i) => [xs[i % 4], i * H + 80]);
+  const pts = Array.from({ length: n }, (_, i) => [xs[i % 4], i * H + 170]);
   const run = padRun(g.id, L), nextI = list.findIndex(x => !run.includes(x.id)), wins = (P.wins || {})[runKey(g.id, L)] || 0;
   const due = new Set(dueReviews(g.id).filter(r => r.L === L).map(r => r.game));
-  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
-  return `<div class="pad" style="height:${n * H}px"><svg viewBox="0 0 100 ${n * H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#e3cc9f" stroke-width="12" stroke-dasharray="1 18" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>` +
+  /* kronkelend aarden pad met zachte bochten */
+  const d = `M50 10 C50 40 ${pts[0][0]} ${pts[0][1] - 60} ${pts[0][0]} ${pts[0][1]} ` + pts.slice(1).map((p, i) => { const q = pts[i];
+    return `C${q[0]} ${q[1] + H * .55} ${p[0]} ${p[1] - H * .55} ${p[0]} ${p[1]}`; }).join(' ');
+  const ns = 'fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"';
+  /* bomen, struiken en bloemen aan de kant waar geen halte of vriendje staat */
+  const r = seedRng('deco' + g.id), forest = forestOf(g.id, L), spotAt = {}; forest.spots.forEach(sp => spotAt[sp.i] = sp);
+  let deco = '';
+  pts.forEach((p, i) => { const fx = p[0] <= 50 ? p[0] + 19 : p[0] - 19, free = p[0] === 24 ? [66, 96] : p[0] === 76 ? [4, 34] : (spotAt[i] || i === n - 1 ? [4, 30] : [70, 96]);
+    const k = 3 + Math.floor(r() * 2);
+    for (let j = 0; j < k; j++) { const x = free[0] + r() * (free[1] - free[0]), y = p[1] - H / 2 + 18 + r() * (H - 36), e = DECOS[Math.floor(r() * DECOS.length)];
+      if (Math.abs(x - fx) < 10 && Math.abs(y - p[1]) < 40) continue;
+      deco += `<span class="deco" style="left:${x.toFixed(1)}%;top:${y.toFixed(0)}px;font-size:${(28 + r() * 18).toFixed(0)}px">${e}</span>`; } });
+  const fr = forest.spots.map(sp => { const p = pts[sp.i], x = p[0] <= 50 ? p[0] + 19 : p[0] - 19, got = hasSticker(sp.id);
+    return `<button class="friend ${got ? 'got' : 'wait'}" data-friend="${encodeURIComponent(friendSay(sp.name, got))}" style="left:${x}%;top:${p[1] + 6}px" aria-label="${sp.name}">${sp.e}<span class="bub2">${got ? '✓' : '!'}</span></button>`; }).join('');
+  const lp = pts[n - 1], lx = lp[0] <= 50 ? lp[0] + 22 : lp[0] - 22, lgot = hasSticker(forest.fin.id);
+  const land = `<button class="land ${lgot ? 'got' : ''}" data-friend="${encodeURIComponent(friendSay(forest.fin.name, lgot, true))}" style="left:${lx}%;top:${lp[1] + 4}px" aria-label="${forest.fin.name}">${forest.fin.e}<span class="bub2">${lgot ? '✓' : '!'}</span></button>`;
+  return `<div class="pad" style="height:${n * H + 120}px"><svg viewBox="0 0 100 ${n * H + 120}" preserveAspectRatio="none" aria-hidden="true">` +
+    `<path d="${d}" ${ns} stroke="#9c6b3a" stroke-width="30"/><path d="${d}" ${ns} stroke="#d9b27a" stroke-width="22"/>` +
+    `<path d="${d}" ${ns} stroke="#ecd3a3" stroke-width="5" stroke-dasharray="2 22"/></svg>` +
+    `<div class="gate">🌲 Het bos van ${deHet(g)} ${g.name} 🌲</div>` + deco + fr + land +
     list.map((x, i) => { const s = best[x.id + '_' + g.id + '_' + L] || 0;
       return `<button class="stop a-${x.area} ${run.includes(x.id) ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-game="${x.id}" style="left:${pts[i][0]}%;top:${pts[i][1]}px" aria-label="${x.name}">` +
         `${i === nextI ? `<span class="here">${myOwl('mini')}</span>` : ''}${due.has(x.id) ? '<span class="rev">🔁</span>' : ''}${gemHTML(x, g.id)}<span class="bub">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(s)}</span></button>`; }).join('') +
@@ -2596,14 +2661,25 @@ function renderNest() {
   const gems = Object.entries(P.best).filter(([k, v]) => k.endsWith('_3') && v === 3).length;
   if (gems) h += `<p class="nestinfo">💎 ${gems} ${gems === 1 ? 'uitdaging' : 'uitdagingen'} gehaald</p>`;
   $('#badgeList').innerHTML = h;
-  const got = P.stickers || [];
-  $('#stickerList').innerHTML = `<div class="small">${got.length} van de ${STICKERS.length} stickers</div><div class="stickers">` +
-    STICKERS.map(x => got.includes(x[0]) ? `<span title="${x[1]}">${x[0]}</span>` : '<span class="no">?</span>').join('') + '</div>';
+  renderAlbum();
+}
+let albumGrade = null;
+function renderAlbum() {
+  const gid = albumGrade || settings.grade || 'K1', g = GR(gid);
+  const lv = [1, 2, 3].map(L => forestOf(gid, L)), all = lv.flatMap(f => [...f.spots, f.fin]), got = all.filter(x => hasSticker(x.id)).length;
+  const cell = x => hasSticker(x.id) ? `<span title="${x.name}">${x.e}</span>` : `<span class="no" title="Nog te vinden"><i class="sil">${x.e}</i></span>`;
+  const counts = GRADES.map(x => { const n = [1, 2, 3].flatMap(L => { const f = forestOf(x.id, L); return [...f.spots, f.fin]; }).filter(y => hasSticker(y.id)).length; return [x, n]; });
+  let h = `<div class="album"><div class="small">${got} van de ${all.length} stickers uit het bos van ${deHet(g)} ${g.name}</div>`;
+  h += [1, 2, 3].map(L => `<h3>${'⭐'.repeat(L)} ${L === 1 ? 'Begin' : L === 2 ? 'Einde schooljaar' : 'Uitdaging'}</h3><div class="stickers">${[...lv[L - 1].spots, lv[L - 1].fin].map(cell).join('')}</div>`).join('');
+  h += `<div class="small" style="margin-top:8px">Andere bossen:</div><div class="albumnav">${counts.map(([x, n]) => `<button data-album="${x.id}" class="${x.id === gid ? 'on' : ''}">${x.ico} ${n}</button>`).join('')}</div>`;
+  const old = P.stickers || [];
+  if (old.length) h += `<h3>🎁 Verrassingsstickers</h3><div class="stickers">${old.map(e => `<span>${e}</span>`).join('')}</div>`;
+  $('#stickerList').innerHTML = h + '</div>';
 }
 function openNest() {
   if (!P) return;
   nestBack = document.querySelector('.screen.on').id; if (nestBack === 'nest') nestBack = 'menu';
-  renderNest(); show('nest'); say(nestSpeech());
+  albumGrade = null; renderNest(); show('nest'); say(nestSpeech());
 }
 
 function renderHome() {
@@ -2627,7 +2703,7 @@ function renderMenu() {
   $('#groups').innerHTML = reviewHTML(g) + AREAS.map(a => {
     const list = gamesFor(g.id).filter(x => x.area === a.id); if (!list.length) return '';
     return `<div class="group g-${a.id}"><h2>${a.ico} ${(g.k && AREAS_K[a.id]) || a.title}</h2><div class="tiles">` +
-      list.map(x => `<button class="tile" data-game="${x.id}"><span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(best[x.id + '_' + g.id + '_' + L] || 0)}${gemHTML(x, g.id)}</span></button>`).join('') + '</div></div>';
+      list.map(x => `<button class="tile" data-game="${x.id}">${(sp => sp && !hasSticker(sp.id) ? `<span class="fr" title="${sp.name}">${sp.e}</span>` : '')(forestOf(g.id, L).spots.find(sp => sp.game === x.id))}<span class="ico">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(best[x.id + '_' + g.id + '_' + L] || 0)}${gemHTML(x, g.id)}</span></button>`).join('') + '</div></div>';
   }).join('');
 }
 function openGrade(id) { settings.grade = id; save(); renderMenu(); show('menu'); }
@@ -2885,9 +2961,11 @@ function finish() {
   const padWin = !wasDone && pl.length > 1 && pl.every(x => run.includes(x.id));
   if (padWin) { P.wins = P.wins || {}; const wk = runKey(cur.g.id, cur.L); P.wins[wk] = (P.wins[wk] || 0) + 1;
     extra.push([5, `🏆 Het hele avonturenpad uitgespeeld! +5 ${FEATHER}`, 'Je hebt het hele avonturenpad uitgespeeld! Vijf extra veertjes. ' + (t => t.lv ? 'Tik op de beker op het pad en ga naar ' + LVNAME[t.lv] + '.' : t.gr ? 'Tik op de beker op het pad en wandel naar ' + deHet(t.gr) + ' ' + t.gr.name + '!' : 'Je hebt alle klassen uitgespeeld! Tik op de beker om opnieuw te beginnen.')(trophyTarget(cur.g.id, cur.L))]); }
-  let sticker = null;
-  const left = STICKERS.filter(x => !(P.stickers || []).includes(x[0]));
-  if (left.length && (window.__forceSticker || Math.random() < STICKER_CHANCE)) { sticker = pick(left); P.stickers = [...(P.stickers || []), sticker[0]]; }
+  /* stickers uit het bos: het vriendje bij deze halte, en het eindpunt als het pad uitgespeeld is */
+  const forest = forestOf(cur.g.id, cur.L), found = [];
+  P.forest = P.forest || [];
+  forest.spots.filter(sp => sp.game === cur.game.id && !P.forest.includes(sp.id)).forEach(sp => { P.forest.push(sp.id); found.push(sp); });
+  if (padWin && !P.forest.includes(forest.fin.id)) { P.forest.push(forest.fin.id); found.push(Object.assign({ fin: true }, forest.fin)); }
   const xb = extra.reduce((a, x) => a + x[0], 0);
   bonus += xb;
   P.feathers += s + bonus;
@@ -2899,7 +2977,7 @@ function finish() {
   let ex = `<div class="gain">+${s + bonus} ${FEATHER}</div>` + (bonus - xb ? '<div class="small">Extra veertjes omdat je nog eens oefende!</div>' : '') +
     extra.map(x => `<div class="bonus">${x[1]}</div>`).join('') + progHTML(f1);
   if (padWin) news.push(`<div class="newscard"><span class="emo">🏆</span><span>Avonturenpad uitgespeeld!</span></div>`);
-  if (sticker) news.push(`<div class="newscard"><span class="emo">${sticker[0]}</span><span>Verrassing! Een sticker</span></div>`);
+  found.forEach(sp => news.push(`<div class="newscard"><span class="emo">${sp.e}</span><span>Sticker: ${sp.name}</span></div>`));
   if (grew) news.push(`<div class="newscard">${owlSVG(P.id, stageOf(f1), 'mid')}<span>Je uil is gegroeid!</span></div>`);
   items.forEach(x => news.push(`<div class="newscard"><span class="emo">${x[1]}</span><span>Nieuw in je nest</span></div>`));
   badges.forEach(b => news.push(`<div class="newscard">${badgeHTML(cur.g.id, b[0], b[1])}</div>`));
@@ -2916,7 +2994,7 @@ function finish() {
   if (grew) sp += ` Hoera! Je uil is gegroeid. Het is nu ${STAGES[stageOf(f1)][1]}.`;
   items.forEach(x => sp += ` Er is iets nieuws in je nest: ${x[2]}.`);
   badges.forEach(b => sp += b[1] === 2 ? ` Je bent kampioen! Gouden badge: ${badgeName(b[0], cur.g)}.` : ` Je hebt een nieuwe badge: ${badgeName(b[0], cur.g)}.`);
-  if (sticker) sp += ` Verrassing! Je krijgt een sticker: ${sticker[1]}.`;
+  found.forEach(f => sp += f.fin ? ` Je bent bij ${f.name} aangekomen! ${cap(f.name)} zit nu in je stickerboek.` : ` Je hebt ${f.name} gevonden! ${cap(f.name)} zit nu in je stickerboek.`);
   say(sp);
   const ro = $('#rewardOwl'); ro.className = ''; void ro.offsetWidth; ro.className = padWin ? 'd-hop' : pick(DANCES);
   if (padWin) setTimeout(() => { if (document.getElementById('reward').classList.contains('on')) { ro.className = ''; void ro.offsetWidth; ro.className = 'd-spin'; } }, 2200);
@@ -2994,6 +3072,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('#addOwl')) { whoMode = 'add'; renderWho(); return say('Kies een kleur voor je nieuwe uiltje.'); }
   if (e.target.closest('#addBack')) { whoMode = 'list'; return renderWho(); }
   if (e.target.closest('[data-nest]')) return openNest();
+  const fd = e.target.closest('[data-friend]'); if (fd) return say(decodeURIComponent(fd.dataset.friend), false, true);
+  const ab = e.target.closest('[data-album]'); if (ab) { albumGrade = ab.dataset.album; return renderAlbum(); }
   if (e.target.closest('[data-flag]')) { const g = GR(settings.grade), L = levelOf(g.id), pl = padList(g.id), run = padRun(g.id, L);
     if (pl.every(x => run.includes(x.id))) {
       const t = trophyTarget(g.id, L);
@@ -3085,7 +3165,7 @@ $('#muteAll').onchange = e => { if (!!settings.mute !== e.target.checked) toggle
 $('#testVoice').onclick = () => say('Hallo! Ik ben de uil van de Uilenschool. Zullen we samen spelen?', false, true);
 
 renderWho(); updateMute();
-window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble, owlSVG, badgeState, today, STAGES, NEST, getP: () => P, STICKERS, journeyTo, trophyTarget };
+window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble, owlSVG, badgeState, today, STAGES, NEST, getP: () => P, STICKERS, forestOf, journeyTo, trophyTarget };
 </script>
 <script>
 // Offline-ondersteuning als web-app (niet nodig in de Android/iPhone-app zelf).
