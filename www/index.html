@@ -180,6 +180,7 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
 .owls.many .owlsvg.card{width:78px;height:78px}
 .owls.many .owlcard .nm{font-size:14px;max-width:100%;overflow-wrap:anywhere;hyphens:auto;line-height:1.1;text-align:center}.owls.many .owlcard .sub{font-size:13px}
 .owls.many .owlcard.add{min-height:120px}.owls.many .owlcard.add .plus{font-size:40px}
+.owls .pickhead{grid-column:1/-1;font-size:18px;margin:6px 2px 0}
 #printSheet{display:none}
 /* eigen vraagvenster (de pop-ups van de browser worden in sommige vensters geblokkeerd) */
 .dlg{position:fixed;inset:0;z-index:80;background:rgba(58,46,40,.45);display:grid;place-items:center;padding:16px}
@@ -424,17 +425,17 @@ table.goals th,table.goals td{text-align:left;padding:8px;border-bottom:1px soli
   </div>
 
   <h3>Uiltjes en voortgang</h3>
-  <p class="small">Elk kind kiest bij het opstarten zijn eigen uiltje: een kleur én een prentje (tractor, ijsje, beertje, trein, …). Zo kunnen er tot 32 uiltjes op één toestel, genoeg voor een hele klas. Het uiltje zelf groeit mee; het prentje is het kenteken waaraan het kind zijn uiltje herkent. Er worden geen namen gevraagd. Per uiltje worden de sterren, het gekozen leerjaar en het niveau apart bewaard.</p>
+  <p class="small">Elk kind kiest bij het opstarten zijn eigen uiltje: een kleur én een prentje (tractor, ijsje, beertje, trein, …). Vanaf het 1ste leerjaar krijgt elk uiltje een klasnummer in plaats van een prentje (aan te passen hieronder bij "nr."). Zo kunnen er tot 40 uiltjes op één toestel, genoeg voor een hele klas. Het uiltje zelf groeit mee; het prentje is het kenteken waaraan het kind zijn uiltje herkent. Er worden geen namen gevraagd. Per uiltje worden de sterren, het gekozen leerjaar en het niveau apart bewaard.</p>
   <p class="small"><b>Veertjes en nest.</b> Elke ster levert een veertje op. Met veertjes groeit de uil (ei → kuikentje → jonge uil → uil → wijze uil → meesteruil) en komen er spulletjes in het nest. Er is niets te koop en kinderen worden niet met elkaar vergeleken.<br>
   <b>Avonturenpad.</b> In het spelmenu staan de spelletjes als haltes op een pad; de volgende halte licht op. Met 🔲 schakel je naar de gewone tegels per domein.<br>
   <b>Badges per leerdomein.</b> <i>Ontdekker</i> (brons): elk spel van dat domein in die klas minstens één keer gespeeld. <i>Kampioen</i> (goud): elk spel 3 sterren op niveau ⭐⭐ of ⭐⭐⭐ (einde schooljaar). De domeinen volgen de tabel met minimumdoelen hieronder.<br>
   <b>Uitdaging.</b> Wie op niveau ⭐⭐⭐ 3 sterren haalt, krijgt 2 extra veertjes en een 💎 op dat spel.<br>
-  <b>Het bos en de stickers.</b> Het avonturenpad is een bospad. Bij sommige haltes wacht een bosvriendje (vosje, egeltje, hertje, …): wie dat spelletje uitspeelt, krijgt het vriendje als sticker. Aan het einde van het pad staat per niveau een kampvuur (⭐), een tentje (⭐⭐) of een kasteel (⭐⭐⭐), ook een sticker. Elke klas heeft zijn eigen bos; het stickerboek staat in het nest. De uil doet na elke reeks een ander dansje.<br>
+  <b>Het bos en de stickers.</b> Het avonturenpad is een bospad. Bij sommige haltes wacht een sticker: wie dat spelletje uitspeelt, krijgt hem. In de kleuterklas zijn dat bosvriendjes (vosje, egeltje, hertje, …); vanaf het 1ste leerjaar heeft elk leerjaar een eigen bos met stickers die bij de leeftijd passen: dino's (1ste), ridders en sprookjes (2de), piraten (3de), sport (4de), de ruimte (5de) en uitvindingen, muziek en technologie (6de). Aan het einde van het pad staat per niveau een kampvuur (⭐), een tentje (⭐⭐) of een kasteel (⭐⭐⭐), ook een sticker. Elke klas heeft zijn eigen bos; het stickerboek staat in het nest. De uil doet na elke reeks een ander dansje.<br>
   <b>Naar de volgende klas.</b> Wie het avonturenpad van een klas op de drie niveaus heeft uitgespeeld, tikt op de beker en ziet zijn uiltje naar de volgende klas wandelen. Het uiltje wordt in elke klas groter en krijgt 10 veertjes klasbonus. <button class="linkbtn" id="previewJourney">🎬 Tocht bekijken</button><br>
   <b>Nog eens oefenen.</b> Een spel met maar 1 ster komt na twee dagen terug bovenaan het menu. Wie het dan opnieuw speelt en 2 of 3 sterren haalt, krijgt 2 extra veertjes.</p>
   <div class="panel"><b>Klasmodus</b>
-    <p class="small" style="margin:4px 0 8px">Maak in één keer een uiltje voor elke leerling: elk uiltje krijgt een eigen prentje en een kleur. Druk daarna de kaartjes af en schrijf er de naam van het kind op; zo vindt elk kind zijn uiltje terug. De namen staan alleen op papier, niet in het spel.</p>
-    <label>Aantal leerlingen <input type="number" id="classN" min="1" max="32" value="20" style="width:80px;font:inherit;padding:6px;border-radius:10px;border:2px solid var(--line)"></label>
+    <p class="small" style="margin:4px 0 8px">Maak in één keer een uiltje voor elke leerling. In de kleuterklas krijgt elk uiltje een eigen prentje, vanaf het 1ste leerjaar een klasnummer. Druk daarna de kaartjes af en schrijf er de naam van het kind op; zo vindt elk kind zijn uiltje terug. De namen staan alleen op papier, niet in het spel.</p>
+    <label>Aantal leerlingen <input type="number" id="classN" min="1" max="40" value="20" style="width:80px;font:inherit;padding:6px;border-radius:10px;border:2px solid var(--line)"></label>
     <label>Klas <select id="classGrade"></select></label>
     <div class="btnrow" style="justify-content:flex-start;margin-top:8px"><button class="bigbtn" id="makeClass">🦉 Uiltjes aanmaken</button><button class="bigbtn alt" id="printCards">🖨️ Kaartjes afdrukken</button></div>
     <p class="small" style="margin-top:8px"><button class="linkbtn" id="clearAll">Alle uiltjes wissen (nieuw schooljaar)</button></p>
@@ -2325,7 +2326,9 @@ let cur = null;
 
 const levelOf = gid => settings.levels[gid] || 1;
 const gamesFor = gid => GAMES.filter(x => x.grades[gid] && (!x.lang || settings.langs[x.lang] !== false) && (!x.test || settings.tests[x.test] !== false));
-const save = () => { store.set('settings', settings); if (P) { P.grade = settings.grade; P.levels = settings.levels; saveP(); } };
+const save = () => { store.set('settings', settings); if (P) { P.grade = settings.grade; P.levels = settings.levels; saveP();
+  try { const e = profiles.find(x => x.id === P.id);
+    if (e && (e.grade !== P.grade || (!e.nr && P.grade && GR(P.grade) && !GR(P.grade).k))) { e.grade = P.grade; ensureNr(e); store.set('profiles', profiles); } } catch (x) {} } };
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0);
   /* avonturenpad: meteen naar de halte waar het uiltje staat (tenzij de uil eerst iets wil herhalen) */
@@ -2353,10 +2356,29 @@ const profOf = pid => (typeof profiles !== 'undefined' && profiles ? profiles : 
 const colOf = pid => { const p = profOf(pid); return (p && p.col) || pid; };
 const symOf = pid => { const p = profOf(pid); return p && p.sym ? SYMS.find(x => x[0] === p.sym) || null : null; };
 const OWL = id => OWLS.find(o => o.id === colOf(id)) || OWLS[0];
-const owlName = id => cap(OWL(id).n) + ' uil' + (symOf(id) ? ' ' + symOf(id)[0] : '');
-const owlSpeak = id => OWL(id).n + ' uil' + (symOf(id) ? ' met ' + symOf(id)[1] : '');
+/* kleuters herkennen hun uiltje aan een prentje, vanaf het 1ste leerjaar aan hun klasnummer */
+const MAX_NR = 40;
+const isLager = pid => { const p = profOf(pid), g = p && p.grade && GR(p.grade); return !!(g && !g.k); };
+function badgeOf(pid) {
+  const p = profOf(pid); if (!p) return null;
+  if (p.nr && (isLager(pid) || !p.sym)) return { t: 'nr', v: p.nr };
+  const sy = symOf(pid); if (sy) return { t: 'sym', v: sy[0], name: sy[1] };
+  return p.nr ? { t: 'nr', v: p.nr } : null;
+}
+const freeNrs = () => { const used = new Set(profiles.map(p => p.nr).filter(Boolean)); return Array.from({ length: MAX_NR }, (_, i) => i + 1).filter(n => !used.has(n)); };
+function ensureNr(e) { const g = e && e.grade && GR(e.grade); if (g && !g.k && !e.nr) e.nr = freeNrs()[0]; }
+const owlName = id => { const b = badgeOf(id); return cap(OWL(id).n) + ' uil' + (b ? (b.t === 'nr' ? ' nr. ' + b.v : ' ' + b.v) : ''); };
+const owlSpeak = id => { const b = badgeOf(id); return OWL(id).n + ' uil' + (b ? (b.t === 'nr' ? ' nummer ' + nw(b.v) : ' met ' + b.name) : ''); };
 const freeSyms = () => SYMS.filter(x => !profiles.some(p => p.sym === x[0]));
-const MAX_OWLS = SYMS.length;
+const MAX_OWLS = MAX_NR;
+/* het kenteken op het uiltje: een prentje of een nummer */
+function badgeSVG(b, cx, cy, r, big) {
+  const ink = '#3a2e28';
+  const txt = b.t === 'nr'
+    ? `<text x="${cx}" y="${cy + r * .36}" font-size="${(String(b.v).length > 1 ? 1.02 : 1.2) * r}" font-weight="900" font-family="Nunito,Trebuchet MS,system-ui,sans-serif" fill="${ink}" text-anchor="middle">${b.v}</text>`
+    : `<text x="${cx}" y="${cy + r * .42}" font-size="${r * 1.17}" text-anchor="middle">${b.v}</text>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${b.t === 'nr' ? '#fff3b8' : '#fff'}" stroke="${ink}" stroke-width="${big ? 3 : 2.5}"/>` + txt;
+}
 let profiles = store.get('profiles', null);
 if (!Array.isArray(profiles) || !profiles.length) {
   /* eerste keer met uiltjes: de bestaande sterren gaan naar het oranje uiltje */
@@ -2405,15 +2427,13 @@ function progHTML(f) {
 
 /* de uil zelf: getekend in SVG, groeit mee */
 function owlSVG(id, st, cls, symE) {
-  const sym = symE || (symOf(id) || [])[0], ink = '#3a2e28';
-  const badge = sym ? `<circle cx="97" cy="97" r="20" fill="#fff" stroke="${ink}" stroke-width="2.5"/><text x="97" y="105.5" font-size="23" text-anchor="middle">${sym}</text>` : '';
-  /* keuzekaartjes: kleiner uiltje, groot prentje, zodat kinderen hun uiltje snel herkennen */
-  if (sym && /\bcard\b/.test(cls || '')) {
+  const b = symE !== undefined ? (typeof symE === 'number' ? { t: 'nr', v: symE } : { t: 'sym', v: symE }) : badgeOf(id);
+  /* keuzekaartjes: kleiner uiltje, groot kenteken, zodat kinderen hun uiltje snel herkennen */
+  if (b && /\bcard\b/.test(cls || '')) {
     const inner = owlBody(id, st).replace(/^<svg[^>]*>|<\/svg>$/g, '');
-    return `<svg class="owlsvg ${cls}" viewBox="0 0 120 120" aria-hidden="true"><svg x="0" y="4" width="80" height="80" viewBox="0 0 120 120">${inner}</svg>` +
-      `<circle cx="84" cy="84" r="33" fill="#fff" stroke="${ink}" stroke-width="3"/><text x="84" y="98" font-size="40" text-anchor="middle">${sym}</text></svg>`;
+    return `<svg class="owlsvg ${cls}" viewBox="0 0 120 120" aria-hidden="true"><svg x="0" y="4" width="80" height="80" viewBox="0 0 120 120">${inner}</svg>${badgeSVG(b, 84, 84, 33, true)}</svg>`;
   }
-  return owlBody(id, st, cls).replace(/<\/svg>$/, badge + '</svg>');
+  return owlBody(id, st, cls).replace(/<\/svg>$/, (b ? badgeSVG(b, 97, 97, 20) : '') + '</svg>');
 }
 function owlBody(id, st, cls) {
   const o = OWL(id), ink = '#3a2e28';
@@ -2553,6 +2573,27 @@ const FRIENDS = [['🦊', 'het vosje'], ['🦔', 'het egeltje'], ['🐿️', 'he
   ['🐸', 'het kikkertje'], ['🐞', 'het lieveheersbeestje'], ['🦋', 'de vlinder'], ['🐌', 'het slakje'], ['🐝', 'het bijtje'], ['🦡', 'de das'],
   ['🐗', 'het everzwijntje'], ['🐦', 'het vogeltje'], ['🦆', 'het eendje'], ['🐢', 'het schildpadje'], ['🐛', 'het rupsje'], ['🐁', 'het muisje'],
   ['🍄', 'de paddenstoel'], ['🌰', 'de kastanje'], ['🍓', 'de bosaardbei'], ['🐜', 'het miertje'], ['🦎', 'de hagedis'], ['🐟', 'het visje']];
+/* vanaf het 1ste leerjaar: per leerjaar een eigen bos met stickers die bij de leeftijd passen; kleuters houden de bosvriendjes */
+const THEMES = {
+  L1: ['het dinobos', [['🦕', 'de brontosaurus'], ['🦖', 'de T-rex'], ['🥚', 'het dino-ei'], ['🌋', 'de vulkaan'], ['🦴', 'het dinobot'], ['🐊', 'de krokodil'],
+    ['🦎', 'de hagedis'], ['🐢', 'de schildpad'], ['🌴', 'de palmboom'], ['🐉', 'de draak'], ['👣', 'de voetafdruk'], ['🌿', 'de varen'],
+    ['🐸', 'de kikker'], ['🐍', 'de slang'], ['🏝️', 'het eiland'], ['☄️', 'de komeet'], ['🦜', 'de papegaai'], ['🐒', 'het aapje']]],
+  L2: ['het ridderbos', [['🐉', 'de draak'], ['👑', 'de kroon'], ['🛡️', 'het schild'], ['🐴', 'het paard'], ['🗝️', 'de sleutel'], ['🧙', 'de tovenaar'],
+    ['🧚', 'de fee'], ['🦄', 'de eenhoorn'], ['💎', 'de edelsteen'], ['📜', 'de perkamentrol'], ['🧝', 'de elf'], ['🐸', 'de kikkerprins'],
+    ['🍎', 'de toverappel'], ['🕯️', 'de kaars'], ['🔮', 'de glazen bol'], ['⚗️', 'het toverdrankje'], ['🧜', 'de zeemeermin'], ['🧞', 'de geest uit de lamp']]],
+  L3: ['het piratenbos', [['🏴‍☠️', 'de piratenvlag'], ['🦜', 'de papegaai'], ['🧭', 'het kompas'], ['💰', 'de buidel goud'], ['🗺️', 'de schatkaart'], ['⚓', 'het anker'],
+    ['🐙', 'de octopus'], ['🦀', 'de krab'], ['🏝️', 'het eiland'], ['🔭', 'de verrekijker'], ['⛵', 'het zeilschip'], ['🐚', 'de schelp'],
+    ['🦈', 'de haai'], ['🐳', 'de walvis'], ['🍍', 'de ananas'], ['🥥', 'de kokosnoot'], ['🌊', 'de golf'], ['🐠', 'de tropische vis']]],
+  L4: ['het sportbos', [['⚽', 'de voetbal'], ['🏀', 'de basketbal'], ['🏐', 'de volleybal'], ['🎾', 'de tennisbal'], ['🏓', 'het pingpongbatje'], ['🏸', 'de shuttle'],
+    ['🥅', 'het doel'], ['🛹', 'het skateboard'], ['🚴', 'de wielrenner'], ['🏊', 'de zwemmer'], ['⛸️', 'de schaats'], ['🎿', 'de ski'],
+    ['🥇', 'de gouden medaille'], ['🥈', 'de zilveren medaille'], ['🥉', 'de bronzen medaille'], ['🤸', 'de radslag'], ['🧗', 'de klimmer'], ['🛶', 'de kano']]],
+  L5: ['het ruimtebos', [['🚀', 'de raket'], ['🛸', 'de vliegende schotel'], ['🪐', 'de ringplaneet'], ['🌍', 'de aarde'], ['🌙', 'de maan'], ['☄️', 'de komeet'],
+    ['👽', 'het ruimtewezentje'], ['🛰️', 'de satelliet'], ['🔭', 'de telescoop'], ['⭐', 'de ster'], ['👩‍🚀', 'de astronaut'], ['🌞', 'de zon'],
+    ['🌌', 'de melkweg'], ['🌠', 'de vallende ster'], ['🤖', 'de ruimterobot'], ['📡', 'de schotelantenne'], ['🌗', 'de halve maan'], ['🌑', 'de nieuwe maan']]],
+  L6: ['het uitvindersbos', [['🎧', 'de koptelefoon'], ['🎸', 'de elektrische gitaar'], ['🎮', 'de spelcomputer'], ['🤖', 'de robot'], ['📷', 'het fototoestel'], ['🔬', 'de microscoop'],
+    ['🧪', 'de proefbuis'], ['💡', 'de lamp'], ['🎬', 'de filmklapper'], ['🎤', 'de microfoon'], ['🥁', 'de drum'], ['🎹', 'het keyboard'],
+    ['💻', 'de laptop'], ['🧲', 'de magneet'], ['⚙️', 'het tandwiel'], ['🧬', 'de DNA-streng'], ['🔋', 'de batterij'], ['🎨', 'het verfpalet']]]};
+const forestName = gid => (THEMES[gid] || ['het bos'])[0];
 const LANDMARK = [null, ['🔥', 'het kampvuur'], ['⛺', 'het tentje'], ['🏰', 'het kasteel']];
 const DECOS = ['🌲', '🌳', '🌲', '🌿', '🌼', '🌷', '🍄', '🌾', '🍀', '🌲', '🌳', '🌻'];
 /* vaste willekeur: elk bos ziet er altijd hetzelfde uit */
@@ -2561,15 +2602,19 @@ const seedRng = str => { let h = 2166136261; for (const c of str) h = Math.imul(
 const stickerId = (gid, L, slot) => gid + '_' + L + '_' + slot;
 function forestOf(gid, L) {
   const list = padList(gid), n = list.length, f = Math.max(2, Math.min(6, Math.round(n / 4)));
-  const r = seedRng('bos' + gid + L), pool = FRIENDS.slice();
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const th = THEMES[gid], r = seedRng('bos' + gid + L), pool = (th ? th[1] : FRIENDS).slice();
+  /* kleuters: bosvriendjes in vaste willekeurige volgorde; leerjaren: de reeks in volgorde (de bekendste eerst), elk niveau verder in de reeks */
+  if (!th) for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const pk = k => th ? pool[((L - 1) * f + k - 1) % pool.length] : pool[k - 1];
   const spots = [], used = new Set();
   for (let k = 1; k <= f && k <= n; k++) { let i = Math.min(n - 1, Math.max(0, Math.round(k * n / (f + 1)) - 1)); while (used.has(i) && i < n - 1) i++;
-    if (used.has(i)) continue; used.add(i); spots.push({ i, game: list[i].id, slot: k, e: pool[k - 1][0], name: pool[k - 1][1], id: stickerId(gid, L, k) }); }
+    if (used.has(i)) continue; used.add(i); spots.push({ i, game: list[i].id, slot: k, e: pk(k)[0], name: pk(k)[1], id: stickerId(gid, L, k), obj: !!th }); }
   return { spots, fin: { e: LANDMARK[L][0], name: LANDMARK[L][1], id: stickerId(gid, L, 'f') } };
 }
 const hasSticker = id => (P.forest || []).includes(id);
-function friendSay(name, got, fin) {
+function friendSay(name, got, fin, obj) {
+  if (obj || fin) return got ? `${cap(name)} zit al in je stickerboek.` :
+    fin ? `Hier staat ${name}. Speel het hele pad uit en ${name} komt in je stickerboek.` : `Hier wacht ${name}. Speel dit spelletje uit en ${name} komt in je stickerboek.`;
   return got ? `Hallo! Ik ben ${name}. Ik zit al in je stickerboek.` :
     fin ? `Hier staat ${name}. Speel het hele pad uit en ${name} komt in je stickerboek.` : `Hallo! Ik ben ${name}. Speel dit spelletje uit en ik kom in je stickerboek.`;
 }
@@ -2593,13 +2638,13 @@ function padHTML(g, L, list) {
       if (Math.abs(x - fx) < 10 && Math.abs(y - p[1]) < 40) continue;
       deco += `<span class="deco" style="left:${x.toFixed(1)}%;top:${y.toFixed(0)}px;font-size:${(28 + r() * 18).toFixed(0)}px">${e}</span>`; } });
   const fr = forest.spots.map(sp => { const p = pts[sp.i], x = p[0] <= 50 ? p[0] + 19 : p[0] - 19, got = hasSticker(sp.id);
-    return `<button class="friend ${got ? 'got' : 'wait'}" data-friend="${encodeURIComponent(friendSay(sp.name, got))}" style="left:${x}%;top:${p[1] + 6}px" aria-label="${sp.name}">${sp.e}<span class="bub2">${got ? '✓' : '!'}</span></button>`; }).join('');
+    return `<button class="friend ${got ? 'got' : 'wait'}" data-friend="${encodeURIComponent(friendSay(sp.name, got, false, sp.obj))}" style="left:${x}%;top:${p[1] + 6}px" aria-label="${sp.name}">${sp.e}<span class="bub2">${got ? '✓' : '!'}</span></button>`; }).join('');
   const lp = pts[n - 1], lx = lp[0] <= 50 ? lp[0] + 22 : lp[0] - 22, lgot = hasSticker(forest.fin.id);
   const land = `<button class="land ${lgot ? 'got' : ''}" data-friend="${encodeURIComponent(friendSay(forest.fin.name, lgot, true))}" style="left:${lx}%;top:${lp[1] + 4}px" aria-label="${forest.fin.name}">${forest.fin.e}<span class="bub2">${lgot ? '✓' : '!'}</span></button>`;
   return `<div class="pad" style="height:${n * H + 120}px"><svg viewBox="0 0 100 ${n * H + 120}" preserveAspectRatio="none" aria-hidden="true">` +
     `<path d="${d}" ${ns} stroke="#9c6b3a" stroke-width="30"/><path d="${d}" ${ns} stroke="#d9b27a" stroke-width="22"/>` +
     `<path d="${d}" ${ns} stroke="#ecd3a3" stroke-width="5" stroke-dasharray="2 22"/></svg>` +
-    `<div class="gate">🌲 Het bos van ${deHet(g)} ${g.name} 🌲</div>` + deco + fr + land +
+    `<div class="gate">🌲 ${cap(forestName(g.id))} van ${deHet(g)} ${g.name} 🌲</div>` + deco + fr + land +
     list.map((x, i) => { const s = best[x.id + '_' + g.id + '_' + L] || 0;
       return `<button class="stop a-${x.area} ${run.includes(x.id) ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-game="${x.id}" style="left:${pts[i][0]}%;top:${pts[i][1]}px" aria-label="${x.name}">` +
         `${i === nextI ? `<span class="here">${myOwl('mini')}</span>` : ''}${due.has(x.id) ? '<span class="rev">🔁</span>' : ''}${gemHTML(x, g.id)}<span class="bub">${x.ico}</span><span class="nm">${x.name}</span><span class="st">${starHTML(s)}</span></button>`; }).join('') +
@@ -2619,13 +2664,18 @@ function renderWho() {
     return;
   }
   if (whoMode === 'sym') {
-    box.innerHTML = freeSyms().map(x => `<button class="owlcard" data-newsym="${x[0]}">${owlSVG(newCol, 3, 'card', x[0])}<span class="nm">${cap(x[1].replace(/^(de|het) /, ''))}</span></button>`).join('') +
+    box.innerHTML = `<div class="pickhead">🧸 Kleuters: kies een prentje</div>` +
+      freeSyms().map(x => `<button class="owlcard" data-newsym="${x[0]}">${owlSVG(newCol, 3, 'card', x[0])}<span class="nm">${cap(x[1].replace(/^(de|het) /, ''))}</span></button>`).join('') +
+      `<div class="pickhead">🔢 Lagere school: kies je klasnummer</div>` +
+      freeNrs().map(n => `<button class="owlcard nrcard" data-newnr="${n}">${owlSVG(newCol, 3, 'card', n)}<span class="nm">Nummer ${n}</span></button>`).join('') +
       `<button class="owlcard add" id="addBack"><span class="plus">↩️</span><span class="nm">Terug</span></button>`;
     return;
   }
-  box.innerHTML = profiles.map(p => { const q = loadP(p.id);
+  const order = profiles.slice().sort((a, b) => ((badgeOf(a.id) || {}).t === 'nr' ? 1 : 0) - ((badgeOf(b.id) || {}).t === 'nr' ? 1 : 0) ||
+    (((badgeOf(a.id) || {}).t === 'nr' && (badgeOf(b.id) || {}).t === 'nr') ? a.nr - b.nr : 0));
+  box.innerHTML = order.map(p => { const q = loadP(p.id);
     return `<button class="owlcard" data-prof="${p.id}">${owlSVG(p.id, stageOf(q.feathers), 'card')}<span class="nm">${owlName(p.id)}</span><span class="sub">${FEATHER} ${q.feathers}${q.grade && GR(q.grade) ? ' · ' + GR(q.grade).name : ''}</span></button>`; }).join('') +
-    (profiles.length < MAX_OWLS && freeSyms().length ? `<button class="owlcard add" id="addOwl"><span class="plus">➕</span><span class="nm">Nieuw uiltje</span></button>` : '');
+    (profiles.length < MAX_OWLS && (freeSyms().length || freeNrs().length) ? `<button class="owlcard add" id="addOwl"><span class="plus">➕</span><span class="nm">Nieuw uiltje</span></button>` : '');
 }
 function chooseProfile(id) {
   selectProfile(id);
@@ -2639,7 +2689,7 @@ function nestSpeech() {
 }
 function renderNest() {
   const f = P.feathers, st = stageOf(f), its = itemsOf(f);
-  $('#nestTitle').textContent = 'Het nest van de ' + OWL(P.id).n + ' uil' + (symOf(P.id) ? ' ' + symOf(P.id)[0] : '');
+  $('#nestTitle').textContent = 'Het nest van de ' + owlName(P.id).replace(/^./, c => c.toLowerCase());
   const items = NEST.slice(0, its).map((x, i) => { const p = NEST_POS[i]; return `<text x="${p[0]}" y="${p[1]}" font-size="${p[2]}" text-anchor="middle">${x[1]}</text>`; }).join('');
   $('#nestScene').innerHTML = `<svg viewBox="0 0 400 280" role="img" aria-label="Het nest van je uil">` +
     `<rect width="400" height="280" fill="#dff0ff"/><circle cx="60" cy="40" r="80" fill="#eef7ff"/>` +
@@ -2647,7 +2697,7 @@ function renderNest() {
     `<path d="M300 240 q30 -40 70 -50" stroke="#a0703f" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="372" cy="186" rx="14" ry="8" fill="#7cc576"/>` +
     `<ellipse cx="200" cy="226" rx="86" ry="26" fill="#b98550" stroke="#7a5230" stroke-width="3"/>` +
     `<svg x="135" y="92" width="130" height="130" viewBox="0 0 120 120">${owlBody(P.id, st).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>` +
-    (symOf(P.id) ? `<circle cx="358" cy="46" r="34" fill="#fff" stroke="#3a2e28" stroke-width="3"/><text x="358" y="61" font-size="42" text-anchor="middle">${symOf(P.id)[0]}</text>` : '') +
+    (badgeOf(P.id) ? badgeSVG(badgeOf(P.id), 358, 46, 34, true) : '') +
     `<path d="M118 224 q82 32 164 0 q-6 22 -82 26 q-76 -4 -82 -26z" fill="#c9965e" stroke="#7a5230" stroke-width="3"/>` +
     `<path d="M135 236 l30 -6 M180 244 l34 -8 M230 240 l32 -10 M150 246 l24 2" stroke="#7a5230" stroke-width="2.5" stroke-linecap="round"/>` +
     items + '</svg>';
@@ -2669,7 +2719,7 @@ function renderAlbum() {
   const lv = [1, 2, 3].map(L => forestOf(gid, L)), all = lv.flatMap(f => [...f.spots, f.fin]), got = all.filter(x => hasSticker(x.id)).length;
   const cell = x => hasSticker(x.id) ? `<span title="${x.name}">${x.e}</span>` : `<span class="no" title="Nog te vinden"><i class="sil">${x.e}</i></span>`;
   const counts = GRADES.map(x => { const n = [1, 2, 3].flatMap(L => { const f = forestOf(x.id, L); return [...f.spots, f.fin]; }).filter(y => hasSticker(y.id)).length; return [x, n]; });
-  let h = `<div class="album"><div class="small">${got} van de ${all.length} stickers uit het bos van ${deHet(g)} ${g.name}</div>`;
+  let h = `<div class="album"><div class="small">${got} van de ${all.length} stickers uit ${forestName(gid)} van ${deHet(g)} ${g.name}</div>`;
   h += [1, 2, 3].map(L => `<h3>${'⭐'.repeat(L)} ${L === 1 ? 'Begin' : L === 2 ? 'Einde schooljaar' : 'Uitdaging'}</h3><div class="stickers">${[...lv[L - 1].spots, lv[L - 1].fin].map(cell).join('')}</div>`).join('');
   h += `<div class="small" style="margin-top:8px">Andere bossen:</div><div class="albumnav">${counts.map(([x, n]) => `<button data-album="${x.id}" class="${x.id === gid ? 'on' : ''}">${x.ico} ${n}</button>`).join('')}</div>`;
   const old = P.stickers || [];
@@ -3042,7 +3092,9 @@ function renderGrown() {
 }
 function renderProfAdmin() {
   $('#profAdmin').innerHTML = profiles.map(p => { const q = loadP(p.id);
-    return `<div class="adminrow">${owlSVG(p.id, stageOf(q.feathers))}<b>${owlName(p.id)}</b><span class="small">${q.feathers} veertjes · ${q.grade && GR(q.grade) ? GR(q.grade).name : 'nog geen klas'}</span>` +
+    const nrs = [p.nr, ...freeNrs()].filter(Boolean).sort((a, b) => a - b);
+    return `<div class="adminrow">${owlSVG(p.id, stageOf(q.feathers))}<b>${owlName(p.id)}</b>` +
+      `<label class="small">nr. <select data-nrsel="${p.id}"><option value="">–</option>${nrs.map(n => `<option ${n === p.nr ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span class="small">${q.feathers} veertjes · ${q.grade && GR(q.grade) ? GR(q.grade).name : 'nog geen klas'}</span>` +
       `<button class="linkbtn" data-reset="${p.id}">Voortgang wissen</button>${profiles.length > 1 ? `<button class="linkbtn" data-del="${p.id}">Uiltje verwijderen</button>` : ''}</div>`; }).join('');
   const pp = $('#progProf'), keep = pp.value;
   pp.innerHTML = profiles.map(p => `<option value="${p.id}">${owlName(p.id)}</option>`).join('');
@@ -3068,6 +3120,7 @@ document.addEventListener('click', e => {
   const gr = e.target.closest('[data-grade]'); if (gr) return openGrade(gr.dataset.grade);
   const pf = e.target.closest('[data-prof]'); if (pf) return chooseProfile(pf.dataset.prof);
   const no = e.target.closest('[data-newowl]'); if (no) { newCol = no.dataset.newowl; whoMode = 'sym'; renderWho(); return say('Kies nu een prentje voor je uiltje.'); }
+  const nn = e.target.closest('[data-newnr]'); if (nn) { const id = newId(); profiles.push({ id, col: newCol, nr: +nn.dataset.newnr }); store.set('profiles', profiles); whoMode = 'list'; return chooseProfile(id); }
   const ns = e.target.closest('[data-newsym]'); if (ns) { const id = newId(); profiles.push({ id, col: newCol, sym: ns.dataset.newsym }); store.set('profiles', profiles); whoMode = 'list'; return chooseProfile(id); }
   if (e.target.closest('#addOwl')) { whoMode = 'add'; renderWho(); return say('Kies een kleur voor je nieuwe uiltje.'); }
   if (e.target.closest('#addBack')) { whoMode = 'list'; return renderWho(); }
@@ -3124,12 +3177,13 @@ function ask(text, yes = 'Ja', danger = false, pid = null, noBtn = true) {
 }
 const tell = text => ask(text, 'OK', false, null, false);
 $('#makeClass').onclick = async () => {
-  const free = freeSyms(), gid = $('#classGrade').value;
-  if (!free.length) return tell('Alle 32 prentjes zijn al in gebruik. Verwijder eerst uiltjes die niet meer nodig zijn.');
-  const n = Math.max(1, Math.min(+$('#classN').value || 0, free.length));
-  if (!await ask(`${n} nieuwe uiltjes maken voor ${deHet(GR(gid))} ${GR(gid).name}?`, 'Ja, maak ze')) return;
-  for (let i = 0; i < n; i++) { const id = newId() + 'k' + i; profiles.push({ id, col: OWLS[profiles.length % OWLS.length].id, sym: free[i][0] });
-    store.set('p_' + id, Object.assign(blankP(), { id, grade: gid, levels: {} })); }
+  const gid = $('#classGrade').value, lager = !GR(gid).k, free = lager ? freeNrs() : freeSyms();
+  if (!free.length || profiles.length >= MAX_OWLS) return tell(lager ? 'Er zijn geen vrije klasnummers meer. Verwijder eerst uiltjes die niet meer nodig zijn.' : 'Alle 32 prentjes zijn al in gebruik. Verwijder eerst uiltjes die niet meer nodig zijn.');
+  const n = Math.max(1, Math.min(+$('#classN').value || 0, free.length, MAX_OWLS - profiles.length));
+  if (!await ask(`${n} nieuwe uiltjes maken voor ${deHet(GR(gid))} ${GR(gid).name}?${lager ? ' Ze krijgen de klasnummers ' + free[0] + ' tot ' + free[n - 1] + '.' : ''}`, 'Ja, maak ze')) return;
+  for (let i = 0; i < n; i++) { const id = newId() + 'k' + i, e = { id, col: OWLS[profiles.length % OWLS.length].id, grade: gid };
+    if (lager) e.nr = free[i]; else e.sym = free[i][0];
+    profiles.push(e); store.set('p_' + id, Object.assign(blankP(), { id, grade: gid, levels: {} })); }
   store.set('profiles', profiles); renderProfAdmin(); tell(`${n} uiltjes gemaakt. Druk nu de kaartjes af en schrijf er de namen op.`);
 };
 $('#printCards').onclick = () => {
@@ -3145,6 +3199,10 @@ $('#clearAll').onclick = async () => {
 $('#previewJourney').onclick = () => { if (!P) return; const g0 = GR(settings.grade) || GRADES[0], i = GRADES.indexOf(g0), nx = GRADES[Math.min(i + 1, GRADES.length - 1)]; journeyTo(nx, true, nx === g0 ? GRADES[i - 1] : g0); };
 $('#nestSay').onclick = () => say(nestSpeech(), false, true);
 $('#switchOwl').onclick = () => { stopSpeech(); whoMode = 'list'; renderWho(); show('who'); say('Wie speelt er? Tik op jouw uil.'); };
+document.addEventListener('change', e => { const sel = e.target.closest('[data-nrsel]'); if (!sel) return;
+  const pr = profOf(sel.dataset.nrsel); if (!pr) return;
+  if (sel.value) pr.nr = +sel.value; else delete pr.nr;
+  store.set('profiles', profiles); renderProfAdmin(); });
 $('#progProf').onchange = () => { $('#progGrade').dataset.touched = ''; delete $('#progGrade').dataset.touched; renderProfAdmin(); };
 $('#progGrade').onchange = () => { $('#progGrade').dataset.touched = '1'; renderProg(); };
 $('#grownHome').onclick = () => { const b = P ? grownBack : 'who';
@@ -3164,6 +3222,8 @@ $('#sfx').onchange = e => { settings.sfx = e.target.checked; save(); };
 $('#muteAll').onchange = e => { if (!!settings.mute !== e.target.checked) toggleMute(); };
 $('#testVoice').onclick = () => say('Hallo! Ik ben de uil van de Uilenschool. Zullen we samen spelen?', false, true);
 
+/* bestaande uiltjes: klas overnemen in de lijst en een klasnummer geven vanaf het 1ste leerjaar */
+profiles.forEach(e => { if (e.grade === undefined) e.grade = store.get('p_' + e.id, {}).grade || null; ensureNr(e); }); store.set('profiles', profiles);
 renderWho(); updateMute();
 window.__uil = { GAMES, GRADES, makeQ, paramsFor, n3Text, formsFor, transformQ, typAble, owlSVG, badgeState, today, STAGES, NEST, getP: () => P, STICKERS, forestOf, journeyTo, trophyTarget };
 </script>
