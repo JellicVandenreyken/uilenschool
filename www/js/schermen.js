@@ -1,11 +1,20 @@
 "use strict";
 /* Uilenschool – Schermen: wie speelt er, nest, stickerboek, klaskeuze, spelmenu */
 /* schermen: wie speelt er, nest */
-let whoMode = 'list', newCol = 'oranje';
+let whoMode = 'list', newCol = 'oranje', reId = null;
 const newId = () => 'u' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
 function renderWho() {
   const box = $('#owlList');
-  box.classList.toggle('many', whoMode === 'sym' || profiles.length > 8);
+  box.classList.toggle('many', whoMode === 'sym' || whoMode === 're' || profiles.length > 8);
+  $('#who .hero p').textContent = whoMode === 're' ? 'Nieuwe klas! Kies een nieuw prentje of nummer.' : 'Wie speelt er? Tik op jouw uil.';
+  /* na een nieuwe klas: zelf een nieuw kenteken kiezen (prentje of nummer), of het houden */
+  if (whoMode === 're') {
+    const st = stageOf(loadP(reId).feathers), card = (b, attr, label, extra) => `<button class="owlcard ${extra || ''}" ${attr}>${owlSVG(reId, st, 'card', b)}<span class="nm">${label}</span></button>`;
+    box.innerHTML = `<button class="owlcard" data-rekeep>${owlSVG(reId, st, 'card')}<span class="nm">Zo houden</span></button>` +
+      `<div class="pickhead">🧸 Een prentje</div>` + freeSyms().map(x => card(x[0], `data-resym="${x[0]}"`, cap(x[1].replace(/^(de|het) /, '')))).join('') +
+      `<div class="pickhead">🔢 Een nummer</div>` + freeNrs().map(n => card(n, `data-renr="${n}"`, 'Nummer ' + n, 'nrcard')).join('');
+    return;
+  }
   if (whoMode === 'add') {
     box.innerHTML = OWLS.map(o => `<button class="owlcard" data-newowl="${o.id}">${owlBody(o.id, 3, 'card')}<span class="nm">${cap(o.n)} uil</span></button>`).join('') +
       `<button class="owlcard add" id="addBack"><span class="plus">↩️</span><span class="nm">Terug</span></button>`;

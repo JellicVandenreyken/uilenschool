@@ -19,7 +19,7 @@ function journeyTo(nx, preview, from) {
     `<div class="jsign" style="left:16%"><span>${g0.ico}</span>${g0.name}</div>` +
     `<div class="jsign next" style="left:84%"><span>${nx.ico}</span>${nx.name}</div>` +
     `<div class="jowl" style="left:${jx0}px;--s:${classScale(i0)}"><div class="jstep">${owlSVG(P.id, st0, 'big')}</div></div>` +
-    `<div class="jbottom"><div class="jbonus"></div><button class="bigbtn" id="jGo" style="visibility:hidden">▶️ Verder</button></div>`;
+    `<div class="jbottom"><div class="jbonus"></div><div class="jbtns"><button class="bigbtn" id="jGo" style="visibility:hidden">▶️ Verder</button>${preview ? '' : '<button class="bigbtn alt" id="jBadge" style="visibility:hidden">🎨 Ander prentje of nummer</button>'}</div></div>`;
   document.body.appendChild(ov);
   stopSpeech(); say(`Op weg naar ${deHet(nx)} ${nx.name}!`);
   const owl = ov.querySelector('.jowl');
@@ -30,12 +30,14 @@ function journeyTo(nx, preview, from) {
     owl.classList.add('arrived'); ov.querySelector('.jsign.next').classList.add('pop');
     ov.querySelector('.jtitle').textContent = `Welkom in ${deHet(nx)} ${nx.name}!`;
     ov.querySelector('.jbonus').innerHTML = preview ? 'Voorbeeld: er is niets veranderd.' : `+${CLASS_BONUS} ${FEATHER} klasbonus`;
-    ov.querySelector('#jGo').style.visibility = 'visible'; sfx('win');
+    ov.querySelector('#jGo').style.visibility = 'visible'; if (!preview) ov.querySelector('#jBadge').style.visibility = 'visible'; sfx('win');
     const bits = ['⭐', '🎉', '🪶', nx.ico, '✨'];
     for (let i = 0; i < 40; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(bits);
       c.style.left = rnd(100) + 'vw'; c.style.animationDuration = (2 + Math.random() * 2) + 's'; c.style.animationDelay = Math.random() + 's'; ov.appendChild(c); }
-    say(`Welkom in ${deHet(nx)} ${nx.name}! Je uil is weer wat groter geworden.${st1 > st0 ? ' Hij is nu ' + STAGES[st1][1] + '.' : ''} Tien extra veertjes!`);
+    say(`Welkom in ${deHet(nx)} ${nx.name}! Je uil is weer wat groter geworden.${st1 > st0 ? ' Hij is nu ' + STAGES[st1][1] + '.' : ''} Tien extra veertjes!${preview ? '' : ' Wil je een nieuw prentje of nummer? Tik dan op de knop.'}`);
   }, 4300);
   ov.querySelector('#jGo').onclick = () => { clearTimeout(arrive); ov.remove(); stopSpeech(); if (preview) return; renderMenu(); show('menu');
     say(`Dit is het avonturenpad van ${deHet(nx)} ${nx.name}. Begin bij de eerste halte.`); };
+  if (!preview) ov.querySelector('#jBadge').onclick = () => { clearTimeout(arrive); ov.remove(); stopSpeech();
+    reId = P.id; whoMode = 're'; renderWho(); show('who'); say('Je bent in een nieuwe klas! Kies een nieuw prentje of nummer voor je uiltje, of houd het zoals het is.'); };
 }

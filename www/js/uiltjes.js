@@ -22,12 +22,15 @@ const MAX_NR = 40;
 const isLager = pid => { const p = profOf(pid), g = p && p.grade && GR(p.grade); return !!(g && !g.k); };
 function badgeOf(pid) {
   const p = profOf(pid); if (!p) return null;
+  /* zelf gekozen na een nieuwe klas (of door de juf): dat kenteken gaat voor */
+  if (p.pref === 'sym' && symOf(pid)) { const sy = symOf(pid); return { t: 'sym', v: sy[0], name: sy[1] }; }
+  if (p.pref === 'nr' && p.nr) return { t: 'nr', v: p.nr };
   if (p.nr && (isLager(pid) || !p.sym)) return { t: 'nr', v: p.nr };
   const sy = symOf(pid); if (sy) return { t: 'sym', v: sy[0], name: sy[1] };
   return p.nr ? { t: 'nr', v: p.nr } : null;
 }
 const freeNrs = () => { const used = new Set(profiles.map(p => p.nr).filter(Boolean)); return Array.from({ length: MAX_NR }, (_, i) => i + 1).filter(n => !used.has(n)); };
-function ensureNr(e) { const g = e && e.grade && GR(e.grade); if (g && !g.k && !e.nr) e.nr = freeNrs()[0]; }
+function ensureNr(e) { const g = e && e.grade && GR(e.grade); if (g && !g.k && !e.nr && e.pref !== 'sym') e.nr = freeNrs()[0]; }
 const owlName = id => { const b = badgeOf(id); return cap(OWL(id).n) + ' uil' + (b ? (b.t === 'nr' ? ' nr. ' + b.v : ' ' + b.v) : ''); };
 const owlSpeak = id => { const b = badgeOf(id); return OWL(id).n + ' uil' + (b ? (b.t === 'nr' ? ' nummer ' + nw(b.v) : ' met ' + b.name) : ''); };
 const freeSyms = () => SYMS.filter(x => !profiles.some(p => p.sym === x[0]));

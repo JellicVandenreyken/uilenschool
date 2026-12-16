@@ -5,6 +5,11 @@ document.addEventListener('click', e => {
   const gr = e.target.closest('[data-grade]'); if (gr) return openGrade(gr.dataset.grade);
   const pf = e.target.closest('[data-prof]'); if (pf) return chooseProfile(pf.dataset.prof);
   const no = e.target.closest('[data-newowl]'); if (no) { newCol = no.dataset.newowl; whoMode = 'sym'; renderWho(); return say('Kies nu een prentje voor je uiltje.'); }
+  const rk = e.target.closest('[data-rekeep],[data-resym],[data-renr]'); if (rk && reId) { const pr = profOf(reId), keep = rk.hasAttribute('data-rekeep');
+    if (rk.dataset.resym) { pr.sym = rk.dataset.resym; pr.pref = 'sym'; delete pr.nr; }
+    else if (rk.dataset.renr) { pr.nr = +rk.dataset.renr; pr.pref = 'nr'; delete pr.sym; }
+    store.set('profiles', profiles); whoMode = 'list'; renderMenu(); show('menu');
+    return say(keep ? `Oké, je blijft de ${owlSpeak(reId)}. Begin bij de eerste halte.` : `Mooi! Je bent nu de ${owlSpeak(reId)}. Begin bij de eerste halte.`); }
   const nn = e.target.closest('[data-newnr]'); if (nn) { const id = newId(); profiles.push({ id, col: newCol, nr: +nn.dataset.newnr }); store.set('profiles', profiles); whoMode = 'list'; return chooseProfile(id); }
   const ns = e.target.closest('[data-newsym]'); if (ns) { const id = newId(); profiles.push({ id, col: newCol, sym: ns.dataset.newsym }); store.set('profiles', profiles); whoMode = 'list'; return chooseProfile(id); }
   if (e.target.closest('#addOwl')) { whoMode = 'add'; renderWho(); return say('Kies een kleur voor je nieuwe uiltje.'); }
@@ -86,7 +91,7 @@ $('#nestSay').onclick = () => say(nestSpeech(), false, true);
 $('#switchOwl').onclick = () => { stopSpeech(); whoMode = 'list'; renderWho(); show('who'); say('Wie speelt er? Tik op jouw uil.'); };
 document.addEventListener('change', e => { const sel = e.target.closest('[data-nrsel]'); if (!sel) return;
   const pr = profOf(sel.dataset.nrsel); if (!pr) return;
-  if (sel.value) pr.nr = +sel.value; else delete pr.nr;
+  if (sel.value) { pr.nr = +sel.value; pr.pref = 'nr'; } else { delete pr.nr; if (pr.pref === 'nr') delete pr.pref; }
   store.set('profiles', profiles); renderProfAdmin(); });
 $('#progProf').onchange = () => { $('#progGrade').dataset.touched = ''; delete $('#progGrade').dataset.touched; renderProfAdmin(); };
 $('#progGrade').onchange = () => { $('#progGrade').dataset.touched = '1'; renderProg(); };
