@@ -6,7 +6,7 @@ Educatieve game voor de **kleuterschool (1ste–3de kleuterklas)** en de **lager
 - Elk spel: 5 vragen, alles wordt **voorgelezen**, 1–3 sterren, drie niveaus (⭐ begin / ⭐⭐ einde schooljaar / ⭐⭐⭐ uitdaging).
 - **Afwisselende spelvormen**: bij elke nieuwe reeks een andere vorm (kiezen, ballonnen, juist of fout, zelf intypen, zelf aantikken).
 - **Optionele oefentesten in de 3de kleuterklas**: luisteren in KOALA-stijl en taal- en rekenvoorwaarden in TOETER-stijl (geen officiële testitems, aan/uit te zetten).
-- **Uiltjes per kind** (kleur + prentje, tot 32 per toestel, geen namen): elk kind heeft eigen sterren, klas en niveau. **Klasmodus**: een uiltje voor elke leerling in één keer, kaartjes afdrukken om de namen op te schrijven, alles wissen voor een nieuw schooljaar.
+- **Uiltjes per kind** (kleur + prentje voor kleuters, klasnummer vanaf het 1ste leerjaar; tot 40 per toestel, geen namen): elk kind heeft eigen sterren, klas en niveau. **Klasmodus**: een uiltje voor elke leerling in één keer, kaartjes afdrukken om de namen op te schrijven, alles wissen voor een nieuw schooljaar.
 - **Veertjes en uilennest**: elke ster is een veertje; de uil groeit van ei tot meesteruil en het nest krijgt spulletjes.
 - **Avonturenpad**: de spelletjes van een klas als haltes op een pad (of de gewone tegels per domein).
 - **Badges per leerdomein**: Ontdekker (alles gespeeld) en Kampioen (alles 3 sterren op niveau ⭐⭐/⭐⭐⭐).
@@ -14,7 +14,8 @@ Educatieve game voor de **kleuterschool (1ste–3de kleuterklas)** en de **lager
 - **Tijdrace en combo's (4de–6de leerjaar)**: een klokje en een eigen record per spel, extra veertjes voor een nieuw record en voor 3+ juist op rij. Nooit vergelijken met anderen; uit te zetten.
 - **Uitdaging**: 3 sterren op niveau ⭐⭐⭐ geeft 💎 en 2 extra veertjes.
 - **Naar de volgende klas**: wie een klas op de drie niveaus uitspeelt, ziet zijn uiltje naar de volgende klas wandelen en groter worden (+10 veertjes).
-- **Verrassingen**: telkens een ander uilendansje en af en toe een sticker voor het stickerboek (24 stickers).
+- **Het bos**: het avonturenpad is een bospad met bomen, struiken en bloemen. Bij sommige haltes wacht een bosvriendje (vosje, egeltje, hertje, …): speel dat spelletje uit en het komt als sticker in je stickerboek. Aan het einde van het pad staat een kampvuur (⭐), tentje (⭐⭐) of kasteel (⭐⭐⭐). Kleuters vinden bosvriendjes; vanaf het 1ste leerjaar heeft elk leerjaar een eigen bos met stickers voor die leeftijd: dino's, ridders, piraten, sport, ruimte, uitvindingen. Het stickerboek (in het nest) toont nog te vinden stickers als silhouet.
+- **Dansjes**: de uil doet na elke reeks een ander dansje.
 - Volledig **offline**: één HTML-bestand, geen externe bibliotheken, geen tracking.
 
 Eén spel, vier manieren om het te gebruiken. Ze delen allemaal dezelfde map `www/`.
