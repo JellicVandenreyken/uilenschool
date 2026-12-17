@@ -1,8 +1,28 @@
 // Service worker: bewaart het spel op het toestel zodat het offline werkt.
 // Verhoog VERSION bij elke wijziging zodat toestellen de nieuwe versie ophalen.
-const VERSION = 'uilenschool-v5';
+const VERSION = 'uilenschool-v7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg',
-  './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+  './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+  // stijl en code (zelfde volgorde als in index.html)
+  './css/basis.css',
+  './css/uiltjes.css',
+  './js/kern.js',
+  './js/inhoud.js',
+  './js/spellen-rekenen.js',
+  './js/spellen-ruimte.js',
+  './js/spellen-taal.js',
+  './js/spellen-vreemde-talen.js',
+  './js/spellen-oefenmodules.js',
+  './js/niveau3.js',
+  './js/motor.js',
+  './js/uiltjes.js',
+  './js/tocht.js',
+  './js/bos.js',
+  './js/schermen.js',
+  './js/spel.js',
+  './js/volwassenen.js',
+  './js/start.js',
+  './js/offline.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

@@ -1,0 +1,168 @@
+/* Uilenschool – Uiltjes, nest, avonturenpad (bos), badges, tocht, tijdrace, stickers, vraagvenster */
+/* ---------- uiltjes, nest, pad, badges, herhaling ---------- */
+.fea{width:1em;height:1em;vertical-align:-.14em;display:inline-block}
+.owlsvg{display:block}.owlsvg.mini{width:46px;height:46px}.owlsvg.card{width:110px;height:110px}.owlsvg.mid{width:90px;height:90px}.owlsvg.big{width:150px;height:150px}
+.owls{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.owlcard{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 var(--line)}
+.owlcard:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.owlcard .nm{font-size:20px}.owlcard .sub{font-size:16px;color:var(--soft)}
+.owls.many{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.owls.many .owlcard{padding:8px 4px;border-radius:20px}
+.owls.many .owlsvg.card{width:78px;height:78px}
+.owls.many .owlcard .nm{font-size:14px;max-width:100%;overflow-wrap:anywhere;hyphens:auto;line-height:1.1;text-align:center}.owls.many .owlcard .sub{font-size:13px}
+.owls.many .owlcard.add{min-height:120px}.owls.many .owlcard.add .plus{font-size:40px}
+.owls .pickhead{grid-column:1/-1;font-size:18px;margin:6px 2px 0}
+#printSheet{display:none}
+/* eigen vraagvenster (de pop-ups van de browser worden in sommige vensters geblokkeerd) */
+.dlg{position:fixed;inset:0;z-index:80;background:rgba(58,46,40,.45);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlgbox{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:20px 18px 10px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:pop .3s}
+.dlgimg .owlsvg{width:110px;height:110px;margin:0 auto}
+.dlgtx{font-size:19px;margin:8px 0 6px}
+.dlgbox .bigbtn.danger{background:#e5533d;box-shadow:0 6px 0 #a83524;color:#fff}
+@media print{body>*:not(#printSheet){display:none!important}#printSheet{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px}
+  .pcard{border:2px dashed #999;border-radius:14px;padding:10px;text-align:center;break-inside:avoid}.pcard .owlsvg{width:110px;height:110px;margin:0 auto}
+  .pcard .ln{margin-top:14px;border-bottom:1.5px solid #555;height:22px;text-align:left;font-size:12px;color:#555}}
+.owlcard.add{border-style:dashed;justify-content:center;min-height:170px}.owlcard.add .plus{font-size:60px;line-height:1}
+.mebtn{padding:0;overflow:hidden;background:#fff0c9}
+.mebtn .owlsvg{width:56px;height:56px}
+.hero .owlbtn{border-radius:24px;padding:2px;animation:bob 3s ease-in-out infinite}
+.hero .owlbtn .owlsvg{width:76px;height:76px}
+.viewsw .lvbtn{font-size:20px;padding:6px 12px}
+.review{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff7e0;border:3px dashed var(--yellow);border-radius:24px;padding:12px 14px;margin:12px 0 4px}
+.review .rtx{flex:1;min-width:170px;font-size:19px}
+.review .rtiles{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.review .tile{min-width:130px;flex:0 1 160px;background:#fff;padding:10px 8px}
+.review .tile .ico{font-size:40px}
+.pad{position:relative;margin:8px auto 30px;max-width:620px;width:100%;border-radius:34px;border:4px solid #8fbf6a;
+  background:radial-gradient(circle at 20% 12%,#d9f0c4 0 8%,transparent 9%),radial-gradient(circle at 80% 46%,#d9f0c4 0 7%,transparent 8%),
+  radial-gradient(circle at 30% 78%,#d9f0c4 0 9%,transparent 10%),linear-gradient(#c6e6a8,#b5dc93);overflow:hidden}
+.pad .deco{position:absolute;transform:translate(-50%,-50%);pointer-events:none;line-height:1;filter:drop-shadow(0 3px 0 rgba(60,90,40,.25))}
+.pad .gate{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#8a5a2b;color:#fff6e0;border:3px solid #5e3a17;border-radius:12px;padding:3px 12px;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 #5e3a17}
+.pad .friend{position:absolute;transform:translate(-50%,-50%);font-size:46px;line-height:1;background:none;border:0;padding:0;filter:drop-shadow(0 3px 0 rgba(60,90,40,.3));z-index:2}
+.pad .friend.got{filter:none}
+.pad .friend .bub2{position:absolute;right:-12px;top:-14px;font-size:15px;background:var(--yellow);border:2px solid #3a2e28;border-radius:12px;padding:0 5px;font-weight:800}
+.pad .friend.got .bub2{background:#2bb673;color:#fff;border-color:#1f8a56}
+.pad .friend.wait{animation:bob 2.6s ease-in-out infinite}
+.pad .land{position:absolute;transform:translate(-50%,-50%);font-size:54px;line-height:1;background:none;border:0;padding:0;z-index:2}
+.pad .land .bub2{position:absolute;right:-10px;top:-8px;font-size:15px;background:var(--yellow);border:2px solid #3a2e28;border-radius:12px;padding:0 5px;font-weight:800}
+.pad .land.got .bub2{background:#2bb673;color:#fff;border-color:#1f8a56}
+.stop .nm{background:rgba(255,253,247,.92)}
+.tile .fr{position:absolute;right:6px;top:4px;font-size:24px}
+.tile{position:relative}
+.album h3{margin:10px 0 4px;font-size:17px}
+.album .stickers span.no{font-size:20px}
+.album .stickers span.no .sil{font-style:normal;font-size:32px;filter:brightness(0);opacity:.16}
+.albumnav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.albumnav button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:4px 8px;font:inherit;font-size:14px}
+.albumnav button.on{border-color:var(--orange);background:#ffe2d6}
+.pad svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stop{position:absolute;transform:translate(-50%,-50%);width:118px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.stop .bub{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:var(--paper);border:4px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.stop:active .bub{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.stop .nm{font-size:15px;text-align:center;line-height:1.1;background:rgba(255,244,220,.9);border-radius:8px;padding:0 4px}
+.stop .st{font-size:17px;letter-spacing:1px;color:#d8c7a8}.stop .st b{color:var(--yellow);text-shadow:0 1px 0 #c79500}
+.stop.a-wis .bub{background:var(--wis)}.stop.a-ned .bub{background:var(--ned)}.stop.a-ruimte .bub{background:var(--ruimte)}
+.stop.a-fr .bub{background:#e8e6ff}.stop.a-en .bub{background:#ffe6ef}.stop.a-de .bub{background:#fff1c7}.stop.a-test .bub{background:#fde4d0}
+.stop.done .bub{border-color:var(--green);box-shadow:0 5px 0 #1f8a56}
+.stop.next .bub{border-color:var(--orange);box-shadow:0 5px 0 #c8553a;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 5px 0 #c8553a,0 0 0 10px rgba(255,122,89,.25)}}
+.stop .here{position:absolute;left:calc(50% - 23px);top:-46px;animation:bob 2.4s ease-in-out infinite;z-index:3}
+.stop .rev{position:absolute;right:6px;top:-6px;font-size:24px}
+
+/* ---------- tocht naar de volgende klas ---------- */
+#journey{position:fixed;inset:0;z-index:50;background:linear-gradient(#cfe9ff 0%,#eaf6ff 55%,#bfe3a5 55%,#9fd08a 100%);overflow:hidden;font-weight:800}
+#journey .jtop{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px;z-index:3}
+#journey .jtitle{text-align:center;font-size:clamp(24px,5vw,40px);line-height:1.15}
+#journey .jtrack{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#journey .jtrack span{font-size:24px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.55);opacity:.55}
+#journey .jtrack span.past{opacity:1;background:#fff}
+#journey .jtrack span.to{opacity:1;background:var(--yellow);box-shadow:0 0 0 4px #fff7d6;animation:pop .6s 4.2s}
+#journey .jsun{position:absolute;right:8%;top:24%;font-size:64px;animation:bob 4s ease-in-out infinite}
+#journey .jcloud{position:absolute;left:-20%;font-size:72px;opacity:.9;animation:drift linear infinite}
+@keyframes drift{to{transform:translateX(140vw)}}
+#journey .jowl.arrived .jstep svg{animation:growpop .9s ease-out}
+@keyframes growpop{40%{transform:scale(1.18)}100%{transform:scale(1)}}
+#journey .jroad{position:absolute;left:-5%;right:-5%;bottom:24%;height:46px;background:#d9b884;border-top:4px solid #b48c55;border-bottom:4px solid #b48c55}
+#journey .jroad::after{content:'';position:absolute;left:0;right:0;top:19px;border-top:5px dashed #fff3d6}
+#journey .jsign{position:absolute;bottom:calc(24% + 46px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:15px;text-align:center;width:120px}
+#journey .jsign span{font-size:46px;width:84px;height:84px;display:grid;place-items:center;background:var(--paper);border:4px solid #b48c55;border-radius:18px}
+#journey .jsign::after{content:'';width:8px;height:40px;background:#b48c55}
+#journey .jsign.pop span{animation:pop .6s;border-color:var(--yellow);box-shadow:0 0 0 6px #fff7d6}
+#journey .jowl{position:absolute;bottom:calc(24% + 20px);transform:translateX(-50%) scale(var(--s));transform-origin:bottom center;transition:left 4s ease-in-out,transform 4s ease-in-out;z-index:2}
+#journey .jstep{animation:waddle .45s ease-in-out infinite;transform-origin:bottom center}
+#journey .jowl.arrived .jstep{animation:hop .5s ease-in-out 4}
+@keyframes waddle{25%{transform:rotate(-7deg) translateY(-8px)}50%{transform:rotate(0)}75%{transform:rotate(7deg) translateY(-8px)}}
+#journey .jbottom{position:absolute;left:0;right:0;bottom:calc(5% + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px}
+#journey .jbonus{font-size:24px;min-height:30px}
+#journey .confetti{z-index:60}
+.pad .flag .wins.go{bottom:auto;top:-30px}
+.pad .flag{position:absolute;transform:translate(-50%,-50%);font-size:44px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:4px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.pad .flag.win{border-color:var(--yellow);box-shadow:0 5px 0 #c79500;animation:glow2 1.6s ease-in-out infinite}
+.pad .flag .wins{position:absolute;bottom:-26px;font-size:15px;white-space:nowrap;background:rgba(255,244,220,.9);border-radius:8px;padding:0 6px}
+.pad .flag .here{position:absolute;left:-40px;top:20px;animation:bob 2.4s ease-in-out infinite}
+@keyframes glow2{50%{box-shadow:0 5px 0 #c79500,0 0 0 12px rgba(255,201,60,.35)}}
+.gain{font-size:34px;margin-top:4px}
+.prog{width:min(360px,80vw);height:18px;background:var(--paper);border:3px solid var(--line);border-radius:99px;overflow:hidden;margin:8px auto 2px}
+.prog i{display:block;height:100%;background:var(--yellow)}
+.news{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.newscard{background:var(--paper);border:3px solid var(--yellow);border-radius:22px;padding:8px 14px;display:flex;flex-direction:column;align-items:center;font-size:17px;min-width:130px;animation:pop .6s}
+.newscard .emo{font-size:60px}
+/* nest: kleine foto met de veertjes ernaast, badges en stickers hoger in beeld */
+.nesttop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:6px}
+#nestScene svg{width:100%;display:block;border-radius:20px}
+.nestinfo{text-align:center;font-size:16px;line-height:1.25}
+.nestinfo .fcount{font-size:30px}
+.nestinfo .prog{width:100%;height:14px;margin:6px 0 2px}
+#nest .group h2{margin:14px 0 4px;font-size:21px}
+#nest .badges{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px}
+#nest .badge .medal{width:60px;height:60px;font-size:28px;border-width:4px}
+#nest .badge .bn{font-size:14px;line-height:1.1}
+#nest .badge .bl{font-size:12px}
+#nest .badges + .small{margin:6px 0 2px}
+#nest .stickers{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+#nest .stickers span{font-size:32px;border-radius:14px}
+@media (min-width:860px){
+  .nestwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+  .nesttop{grid-template-columns:1fr}
+  .nestinfo{font-size:18px}
+}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:6px 0}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:14px}
+.badge .medal{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:#eee6d6;border:5px solid #d8c7a8;filter:grayscale(1);opacity:.55}
+.badge.l1 .medal{background:#ffe9d1;border-color:#cd8b4e;filter:none;opacity:1}
+.badge.l2 .medal{background:#fff3b8;border-color:#e3a900;filter:none;opacity:1;box-shadow:0 0 0 4px #fff7d6}
+.badge .bn{font-size:16px}.badge .bl{color:var(--soft);font-size:13px}
+.adminrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.adminrow .owlsvg{width:44px;height:44px}
+
+/* ---------- tijdrace, combo, uitdaging, dansjes, stickers ---------- */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.chips .formchip{margin-top:0}
+.formchip.race{color:var(--ink);font-variant-numeric:tabular-nums}
+.formchip.combo{color:#fff;background:var(--orange);border-color:#c8553a;animation:pop .4s}
+.formchip:empty{display:none}
+.bonus{font-size:17px;margin:2px 0}
+.gem{font-size:15px;margin-left:2px}
+.stop .gem{position:absolute;left:4px;top:-6px;font-size:22px}
+#rewardOwl{display:flex;justify-content:center}
+#rewardOwl.d-hop .owlsvg{animation:hop .5s ease-in-out 4}
+#rewardOwl.d-spin .owlsvg{animation:spin 1s ease-in-out 2}
+#rewardOwl.d-wiggle .owlsvg{animation:wiggle .4s ease-in-out 5}
+#rewardOwl.d-flap .owlsvg{animation:flap .45s ease-in-out 4}
+@keyframes hop{50%{transform:translateY(-26px)}}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes flap{25%{transform:scale(1.12,.9)}75%{transform:scale(.92,1.1)}}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:6px 0 10px}
+.stickers span{aspect-ratio:1;display:grid;place-items:center;font-size:40px;background:var(--paper);border:3px solid var(--line);border-radius:18px}
+.mutebtn{width:52px;height:52px;font-size:26px}
+.mutebtn.off{background:#ffe2d6;border-color:var(--orange);box-shadow:0 4px 0 #c8553a}
+.hero .mutebtn{margin-left:auto;align-self:flex-start}
+.stickers span.no{font-size:24px;color:#d8c7a8;border-style:dashed}
+@media (max-width:560px){.menuhead h1{flex:1;min-width:0}.menuhead .mebtn{order:2}.menuhead .lv{order:3;width:auto;margin-left:0}.menuhead .viewsw{margin-left:auto}}
+
+/* tocht: knoppen naast elkaar, zodat de tekst niet over het weggetje valt */
+#journey .jbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 10px}
+#journey .jbtns .bigbtn{font-size:19px;padding:10px 18px}
+#journey .jbonus{background:rgba(255,253,247,.85);border-radius:14px;padding:2px 12px}

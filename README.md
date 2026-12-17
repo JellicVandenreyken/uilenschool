@@ -13,7 +13,7 @@ Educatieve game voor de **kleuterschool (1ste–3de kleuterklas)** en de **lager
 - **Nog eens oefenen**: een spel met 1 ster komt na twee dagen terug, met extra veertjes.
 - **Tijdrace en combo's (4de–6de leerjaar)**: een klokje en een eigen record per spel, extra veertjes voor een nieuw record en voor 3+ juist op rij. Nooit vergelijken met anderen; uit te zetten.
 - **Uitdaging**: 3 sterren op niveau ⭐⭐⭐ geeft 💎 en 2 extra veertjes.
-- **Naar de volgende klas**: wie een klas op de drie niveaus uitspeelt, ziet zijn uiltje naar de volgende klas wandelen en groter worden (+10 veertjes).
+- **Naar de volgende klas**: wie een klas op de drie niveaus uitspeelt, ziet zijn uiltje naar de volgende klas wandelen en groter worden (+10 veertjes); daarna kan het kind een ander prentje of nummer kiezen voor zijn uiltje.
 - **Het bos**: het avonturenpad is een bospad met bomen, struiken en bloemen. Bij sommige haltes wacht een bosvriendje (vosje, egeltje, hertje, …): speel dat spelletje uit en het komt als sticker in je stickerboek. Aan het einde van het pad staat een kampvuur (⭐), tentje (⭐⭐) of kasteel (⭐⭐⭐). Kleuters vinden bosvriendjes; vanaf het 1ste leerjaar heeft elk leerjaar een eigen bos met stickers voor die leeftijd: dino's, ridders, piraten, sport, ruimte, uitvindingen. Het stickerboek (in het nest) toont nog te vinden stickers als silhouet.
 - **Dansjes**: de uil doet na elke reeks een ander dansje.
 - Volledig **offline**: één HTML-bestand, geen externe bibliotheken, geen tracking.
@@ -28,7 +28,7 @@ Eén spel, vier manieren om het te gebruiken. Ze delen allemaal dezelfde map `ww
 | 🏠 **NAS (VM of Docker)** | thuis- of klasnetwerk | `install-vm.sh` of `docker compose` |
 
 ```
-www/          ← het spel (index.html) + web-app-bestanden — pas inhoud HIER aan
+www/          ← het spel: index.html (schermen), css/ (stijl), js/ (code) + web-app-bestanden — pas inhoud HIER aan
 android/      ← Android-project (Capacitor)
 ios/          ← Xcode-project (Capacitor)
 assets/       ← bron voor app-icoon en opstartscherm
@@ -87,8 +87,34 @@ docker compose up -d --build   # daarna op http://IP:8080
 
 ## Aanpassen
 
-- **Inhoud** (woordjes, rijmparen, beginklanken): bovenaan het script in `www/index.html` (`VOCAB`, `RHYMES`, `SOUNDS`, `ITEMS`). Pushen naar GitHub = web-app en Android-app worden automatisch bijgewerkt.
-- Verhoog bij een wijziging `VERSION` in `www/sw.js`, zodat geïnstalleerde web-apps de nieuwe versie ophalen.
+- **Inhoud** (woordjes, rijmparen, beginklanken): `www/js/inhoud.js` (`ITEMS`, `VOCAB`, `RHYMES`, `SOUNDS`, …). Pushen naar GitHub = web-app en Android-app worden automatisch bijgewerkt.
+- Verhoog bij een wijziging `VERSION` in `www/sw.js`, zodat geïnstalleerde web-apps de nieuwe versie ophalen. Voeg je een nieuw css- of js-bestand toe, zet het dan ook in de lijst `FILES` in `www/sw.js` (voor offline gebruik) en in `www/index.html`.
+
+### Opbouw van de code
+
+Alles werkt nog steeds offline en zonder externe bibliotheken. `index.html` bevat alleen de schermen; de stijl en de code staan in aparte bestanden. De scripts worden in deze volgorde geladen en delen dezelfde globale namen: een bestand mag bij het laden alleen gebruiken wat in een eerder bestand staat (binnen functies mag alles).
+
+| Bestand | Wat staat erin |
+|---|---|
+| `css/basis.css` | Kleuren, schermen, knoppen, spelletjes, hulpklassen |
+| `css/uiltjes.css` | Uiltjes, nest, avonturenpad (bos), badges, tocht, tijdrace, stickers, vraagvenster |
+| `js/kern.js` | Hulpjes, instellingen, voorlezen, geluidjes, tekenfuncties |
+| `js/inhoud.js` | Woorden, beelden, kleuren en vormen voor de spelletjes |
+| `js/spellen-rekenen.js` | Registratie van spelletjes (`G(...)`) en alle rekenspelletjes |
+| `js/spellen-ruimte.js` | Ruimte en vormen (kleuterklas) |
+| `js/spellen-taal.js` | Nederlands |
+| `js/spellen-vreemde-talen.js` | Frans, Engels, Duits |
+| `js/spellen-oefenmodules.js` | KOALA- en TOETER-stijl (3de kleuterklas) |
+| `js/niveau3.js` | Niveau 3 (uitdaging) |
+| `js/motor.js` | Klassen, domeinen, bewaren, schermen wisselen |
+| `js/uiltjes.js` | Profielen, kenteken (prentje/klasnummer), veertjes, nest, badges, tijdrace, herhaling, rondes op het pad |
+| `js/tocht.js` | Tocht naar de volgende klas |
+| `js/bos.js` | Het bos: bosvriendjes, stickers per leeftijd, avonturenpad tekenen |
+| `js/schermen.js` | Wie speelt er, nest, stickerboek, klaskeuze, spelmenu |
+| `js/spel.js` | Spelvormen, juist/fout-vragen, vragen tonen, antwoorden, beloning |
+| `js/volwassenen.js` | Voor juf, meester en ouders |
+| `js/start.js` | Knoppen, vraagvenster, klasmodus, opstarten |
+| `js/offline.js` | Offline-ondersteuning registreren (service worker) |
 - **App-naam / ID**: `capacitor.config.json`. **Icoon / opstartscherm**: vervang de PNG's in `assets/` en voer `npm run icons` uit.
 
 ## Tips
